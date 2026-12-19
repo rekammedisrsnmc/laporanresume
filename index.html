@@ -44,6 +44,7 @@
         .btn-success:disabled { background: #a3d9b1; cursor: not-allowed; }
         .btn-tampil { background: var(--primary-blue); color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
         .btn-export { background: #0f766e; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-massal { background: #7c3aed; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
         .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 15px; padding: 12px 15px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); }
         .filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.25rem; }
         .filter-bar label { font-weight: 600; font-size: 0.7rem; color: var(--gray-600); text-transform: uppercase; }
@@ -87,6 +88,7 @@
         td.text-left { text-align: left; }
         tbody tr:hover td { background: var(--gray-50); }
         td input[type="checkbox"] { width: 16px; height: 16px; cursor: not-allowed; accent-color: var(--primary-blue); }
+        td input[type="checkbox"].row-check { cursor: pointer; }
         .ket-cell { font-size: 0.72rem; color: var(--gray-600); max-width: 140px; text-align: left; white-space: normal; line-height: 1.3; }
         .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.82rem; color: var(--gray-600); }
         .pagination-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -126,6 +128,7 @@
         .badge-sudah { background: #e6f8ec; color: var(--green); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-menunggu { background: #fff8e1; color: #b7791f; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; border: 1px dashed #e2c26a; }
         .badge-pr-ruangan { background: #fff3e0; color: #b7791f; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; border: 1px dashed #f0b35c; }
+        .badge-tidak-ada-pr { background: #e0e7ff; color: #3730a3; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .cell-empty { color: #cbd5e1; font-style: italic; font-size: 0.75rem; }
         .cell-date { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.78rem; }
         .alert { padding: 15px; border-radius: 8px; font-size: 14px; margin-bottom: 15px; display: none; }
@@ -169,7 +172,17 @@
                                 <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
                             </select>
                         </div>
-                        <div class="form-group"><label>PENJAMIN <span style="color:red">*</span></label><input type="text" id="penjamin" required></div>
+                        <div class="form-group"><label>PENJAMIN <span style="color:red">*</span></label>
+                            <select id="penjamin" required>
+                                <option value="">-- Pilih Penjamin --</option>
+                                <option value="BPJS-PBI">BPJS-PBI</option>
+                                <option value="BPJS-NON PBI">BPJS-NON PBI</option>
+                                <option value="BPJS KETENAGAKERJAAN">BPJS KETENAGAKERJAAN</option>
+                                <option value="BAYAR SENDIRI">BAYAR SENDIRI</option>
+                                <option value="JASA RAHARJA">JASA RAHARJA</option>
+                                <option value="ASURANSI">ASURANSI</option>
+                            </select>
+                        </div>
                         <div class="form-group"><label>DPJP <span style="color:red">*</span></label><input type="text" id="dpjp" required></div>
                         <div class="form-group"><label>TANGGAL PASIEN PULANG <span style="color:red">*</span></label><input type="date" id="tanggalPulang" required></div>
                         <div class="form-group"><label>TANGGAL SETOR DRM <span style="color:red">*</span></label><input type="date" id="tanggalSetor" required></div>
@@ -202,6 +215,7 @@
                         <option value="Belum Dikerjakan">Belum Dikerjakan</option>
                         <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
                         <option value="Sudah Diverifikasi">Sudah Diverifikasi</option>
+                        <option value="Tidak Ada PR">Tidak Ada PR</option>
                     </select>
                 </div>
                 <div class="filter-group"><label>Ruangan</label>
@@ -220,6 +234,7 @@
                 <div class="filter-group"><label>Bulan Pasien Pulang</label><input type="month" id="filterBulan" value=""></div>
                 <button type="button" class="btn-tampil" onclick="applyFilter()"><i class="fa-solid fa-filter"></i> Tampilkan</button>
                 <button type="button" class="btn-export" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
+                <button type="button" class="btn-massal" onclick="openVerifBerkasMassal()"><i class="fa-solid fa-layer-group"></i> Verifikasi Berkas Terpilih</button>
             </div>
 
             <div class="table-info-bar">
@@ -246,18 +261,23 @@
         </div>
     </div>
 
-    <!-- MODAL KERJAKAN PR -->
+    <!-- MODAL KERJAKAN PR (disederhanakan) -->
     <div class="modal-overlay" id="editModal">
         <div class="modal">
             <div class="modal-header"><h3><i class="fas fa-edit"></i> Kerjakan PR</h3><button class="modal-close" onclick="closeEditModal()">✕</button></div>
-            <div class="modal-info">Isi kelengkapan berkas, keterangan PR, &amp; petugas. Status berkas dihitung otomatis dari kelengkapan item.</div>
+            <div class="modal-info">Isi <strong>Status Berkas</strong>, <strong>Keterangan PR</strong>, tanggal &amp; petugas. Status berkas final diubah saat <strong>Verifikasi PR</strong>.</div>
             <form id="editForm">
                 <input type="hidden" id="editRowIndex"><input type="hidden" id="editSheetName"><input type="hidden" id="editTanggalPulang">
-                <div class="section-divider">Kelengkapan Berkas</div>
-                <div class="item-grid" id="editItems"></div>
-                <div class="form-group" style="margin-top:12px;"><label>Keterangan Tambahan</label><textarea id="editKeteranganUmum"></textarea></div>
-                <div class="form-group" style="margin-top:12px;"><label>Keterangan PR</label><textarea id="editKeteranganPR" placeholder="Catatan dari perawat/petugas ruangan..."></textarea></div>
-                <div class="form-group" style="margin-top:12px;"><label>Tanggal &amp; Jam Dikerjakan <span style="color:red">*</span></label><input type="datetime-local" id="editTglDikerjakan" required></div>
+                <div class="form-group">
+                    <label>Status Berkas <span style="color:red">*</span></label>
+                    <select id="editStatusBerkas" required>
+                        <option value="">-- Pilih Status --</option>
+                        <option value="Sudah Lengkap">Sudah Lengkap</option>
+                        <option value="Belum Lengkap">Belum Lengkap</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Keterangan PR</label><textarea id="editKeteranganPR" placeholder="Catatan dari petugas ruangan..."></textarea></div>
+                <div class="form-group"><label>Tanggal &amp; Jam Dikerjakan <span style="color:red">*</span></label><input type="datetime-local" id="editTglDikerjakan" required></div>
                 <div class="form-group"><label>Petugas yang Mengerjakan <span style="color:red">*</span></label><input type="text" id="editPetugas" required></div>
                 <div class="btn-group">
                     <button type="button" class="btn-outline" onclick="closeEditModal()">Batal</button>
@@ -337,9 +357,61 @@
                         <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
                     </select>
                 </div>
+
+                <div id="verifyBerkasItemsSection" style="display:none;">
+                    <div class="section-divider">Kelengkapan Berkas (Tidak Lengkap)</div>
+                    <div class="item-grid" id="verifyBerkasItems"></div>
+                    <div class="form-group" style="margin-top:12px;"><label>Keterangan PR</label><textarea id="verifyBerkasKeteranganPR"></textarea></div>
+                </div>
+
                 <div class="btn-group">
                     <button type="button" class="btn-outline" onclick="closeVerifyBerkasModal()">Batal</button>
                     <button type="submit" class="btn-success" id="btnVerifyBerkasSubmit"><i class="fas fa-check"></i> Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL VERIFIKASI BERKAS MASSAL -->
+    <div class="modal-overlay" id="verifyBerkasMassalModal">
+        <div class="modal">
+            <div class="modal-header"><h3><i class="fas fa-layer-group"></i> Verifikasi Berkas Terpilih</h3><button class="modal-close" onclick="closeVerifBerkasMassal()">✕</button></div>
+            <div class="modal-info" id="verifyBerkasMassalInfo"></div>
+            <form id="verifyBerkasMassalForm">
+                <div class="form-group">
+                    <label>Status Berkas untuk Semua <span style="color:red">*</span></label>
+                    <select id="massalStatus" required>
+                        <option value="">-- Pilih Status --</option>
+                        <option value="Lengkap">Lengkap</option>
+                        <option value="Tidak Lengkap">Tidak Lengkap</option>
+                    </select>
+                </div>
+                <div class="form-group" id="massalTglGroup"><label>Tanggal &amp; Jam Verifikasi Berkas <span style="color:red">*</span></label><input type="datetime-local" id="massalTgl" required></div>
+                <div class="form-group" id="massalPetugasGroup">
+                    <label>Petugas yang Verifikasi <span style="color:red">*</span></label>
+                    <select id="massalPetugas" required>
+                        <option value="">-- Pilih Petugas --</option>
+                        <option value="Yoga Dwi Aditya, A.Md.RMIK">Yoga Dwi Aditya, A.Md.RMIK</option>
+                        <option value="Fatimatuzzahroh, A.Md.Kes">Fatimatuzzahroh, A.Md.Kes</option>
+                    </select>
+                </div>
+                <div class="form-group" id="massalRuanganGroup">
+                    <label>Ruangan PR Tujuan <span style="color:red">*</span></label>
+                    <select id="massalRuangan" required>
+                        <option value="">-- Pilih Ruangan --</option>
+                        <option value="Mawadah 3">Mawadah 3</option><option value="Rahmah 3">Rahmah 3</option>
+                        <option value="Mawadah 4">Mawadah 4</option><option value="Rahmah 4">Rahmah 4</option>
+                        <option value="IBS">IBS</option><option value="VK">VK</option>
+                        <option value="ICU">ICU</option><option value="HCU">HCU</option>
+                        <option value="Isolasi ICU">Isolasi ICU</option><option value="Rahmah 2 Isolasi">Rahmah 2 Isolasi</option>
+                        <option value="Perinatologi">Perinatologi</option><option value="PICU">PICU</option>
+                        <option value="NICU">NICU</option><option value="Sakinah 3">Sakinah 3</option>
+                        <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn-outline" onclick="closeVerifBerkasMassal()">Batal</button>
+                    <button type="submit" class="btn-success" id="btnMassalSubmit"><i class="fas fa-check"></i> Proses</button>
                 </div>
             </form>
         </div>
@@ -383,19 +455,20 @@
     </div>
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbyPxDuoQj57YInIK4GWj196otHOg1_S_rIHAkDbFiRY4pG0q7ZJF1neDWIgMZ8wWcV0/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbyiEUnRmoOHuou-A1phUF7LVATuAIq4Meqy38NUj6LtkBKSavwBCIrqWTOlqsJ_oe8/exec";
 
         const ITEM_DEFS = [
-            { key: "resume", label: "Resume Medis", tipeWajib: true, options: ["TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG"] },
-            { key: "informedConsent", label: "Informed Consent", tipeWajib: false, options: ["SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","TTD DOKTER/PPA KOSONG","TTD PASIEN KOSONG","TANDA CEKLIST KOSONG","TIDAK ADA IC","HASIL UPLOAD ERROR"] },
-            { key: "ekg", label: "EKG", tipeWajib: false, options: ["SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","BELUM ADA BACAAN","TIDAK ADA EKG","HASIL UPLOAD ERROR"] },
-            { key: "kronologi", label: "Kronologi", tipeWajib: false, options: ["SUDAH UPLOAD","BELUM UPLOAD","TTD YANG MENYATAKAN KOSONG","TIDAK ADA KRONOLOGI"] },
-            { key: "tihOp", label: "TIH OP", tipeWajib: false, options: ["TTD SIMRS PENERIMA KOSONG","TTD SIMRS PERAWAT RR KOSONG","TIDAK ADA TIH OP"] },
-            { key: "aps", label: "APS", tipeWajib: false, options: ["TTD SIMRS KOSONG SEMUA","TTD SIMRS SAKSI 1 KOSONG","TTD SIMRS SAKSI 2 KOSONG","TTD SIMRS YANG MEMBUAT PERNYATAAN KOSONG","TIDAK APS"] }
+            { key: "resume", label: "Resume Medis", tipeWajib: true, options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG"] },
+            { key: "informedConsent", label: "Informed Consent", tipeWajib: false, options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","TTD DOKTER/PPA KOSONG","TTD PASIEN KOSONG","TANDA CEKLIST KOSONG","TIDAK ADA IC","HASIL UPLOAD ERROR"] },
+            { key: "ekg", label: "EKG", tipeWajib: false, options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","BELUM ADA BACAAN","TIDAK ADA EKG","HASIL UPLOAD ERROR"] },
+            { key: "kronologi", label: "Kronologi", tipeWajib: false, options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","TTD YANG MENYATAKAN KOSONG","TIDAK ADA KRONOLOGI"] },
+            { key: "tihOp", label: "TIH OP", tipeWajib: false, options: ["SUDAH LENGKAP","TTD SIMRS PENERIMA KOSONG","TTD SIMRS PERAWAT RR KOSONG","TIDAK ADA TIH OP"] },
+            { key: "aps", label: "APS", tipeWajib: false, options: ["SUDAH LENGKAP","TTD SIMRS KOSONG SEMUA","TTD SIMRS SAKSI 1 KOSONG","TTD SIMRS SAKSI 2 KOSONG","TTD SIMRS YANG MEMBUAT PERNYATAAN KOSONG","TIDAK APS"] }
         ];
 
         let allData = [], filteredData = [], sortedData = [];
         let alertTimer = null, currentPage = 1, pageSize = 25, sortField = null, sortDir = 'asc';
+        let selectedRows = new Map(); // key = rowIndex|sheetName|tanggalPulang -> row
 
         function showAlert(msg, type = 'success') { const el = document.getElementById('alertBox'); el.textContent = msg; el.className = `alert alert-${type}`; el.style.display = 'block'; if (alertTimer) clearTimeout(alertTimer); alertTimer = setTimeout(() => el.style.display = 'none', 5000); }
         function escapeHtml(str) { if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -404,7 +477,16 @@
         function nowLocalISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
         function hitungDurasi(mulaiStr, selesaiStr) { if (!mulaiStr || !selesaiStr) return ''; const start = new Date(mulaiStr), end = new Date(selesaiStr); if (isNaN(start) || isNaN(end)) return ''; let diff = end - start; if (diff < 0) return '-'; const hari = Math.floor(diff / 86400000); diff -= hari * 86400000; const jam = Math.floor(diff / 3600000); diff -= jam * 3600000; const menit = Math.floor(diff / 60000); if (hari > 0) return `${hari} hari ${jam} jam`; if (jam > 0) return `${jam} jam ${menit} menit`; return `${menit} menit`; }
 
-        function getStatusPR(row) { const verif = row.verifikasiPR || 'Belum Diverifikasi'; const sb = row.statusBerkas || ''; if (verif === 'Sudah Diverifikasi') return 'Sudah Diverifikasi'; if (sb === 'Menunggu Verifikasi') return 'Menunggu Verifikasi'; if (sb === 'Tidak Lengkap' || sb === 'Lengkap') return 'Menunggu Verifikasi'; return 'Belum Dikerjakan'; }
+        function rowKey(row) { return `${row.rowIndex}|${row.sheetName}|${row.tanggalPulang}`; }
+        function getStatusPR(row) {
+            const verif = row.verifikasiPR || 'Belum Diverifikasi';
+            if (verif === 'Tidak Ada PR') return 'Tidak Ada PR';
+            if (verif === 'Sudah Diverifikasi') return 'Sudah Diverifikasi';
+            const sb = row.statusBerkas || '';
+            if (sb === 'Menunggu Verifikasi') return 'Menunggu Verifikasi';
+            if (sb === 'Tidak Lengkap' || sb === 'Lengkap') return 'Menunggu Verifikasi';
+            return 'Belum Dikerjakan';
+        }
         function isVerifBerkas(row) { const v = row.verifikasiBerkas || ''; return v === 'Verifikasi Lengkap' || v.indexOf('PR Ruangan') === 0 || !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas); }
         function findRow(rowIndex, sheetName, tanggalPulang) { return allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName && (tanggalPulang ? r.tanggalPulang === tanggalPulang : true)) || allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName); }
 
@@ -504,12 +586,13 @@
                 data.forEach(row => { const v = row.items && row.items[def.key] ? (row.items[def.key].tipe || '').toUpperCase() : ''; if (v === 'L') l++; else if (v === 'TL') tl++; });
                 return `<div class="summary-item"><div class="item-title">${def.label.toUpperCase()}</div><div class="item-counts"><span class="count-pill l">L: ${l}</span><span class="count-pill tl">TL: ${tl}</span></div></div>`;
             }).join('');
-            let cb = 0, cm = 0, cs = 0;
-            data.forEach(row => { const s = getStatusPR(row); if (s === 'Belum Dikerjakan') cb++; else if (s === 'Menunggu Verifikasi') cm++; else if (s === 'Sudah Diverifikasi') cs++; });
+            let cb = 0, cm = 0, cs = 0, ctap = 0;
+            data.forEach(row => { const s = getStatusPR(row); if (s === 'Belum Dikerjakan') cb++; else if (s === 'Menunggu Verifikasi') cm++; else if (s === 'Sudah Diverifikasi') cs++; else if (s === 'Tidak Ada PR') ctap++; });
             document.getElementById('summaryStatusPRList').innerHTML = `
                 <div class="status-row"><span class="status-label">Belum Dikerjakan</span><span class="status-val">${cb}</span></div>
                 <div class="status-row"><span class="status-label">Menunggu Verifikasi</span><span class="status-val">${cm}</span></div>
-                <div class="status-row"><span class="status-label">Sudah Diverifikasi</span><span class="status-val">${cs}</span></div>`;
+                <div class="status-row"><span class="status-label">Sudah Diverifikasi</span><span class="status-val">${cs}</span></div>
+                <div class="status-row"><span class="status-label">Tidak Ada PR</span><span class="status-val">${ctap}</span></div>`;
             const statusDefs = ['Menunggu Verifikasi', 'Lengkap', 'Tidak Lengkap']; const sc = {}; statusDefs.forEach(s => sc[s] = 0);
             data.forEach(row => { const s = row.statusBerkas || 'Menunggu Verifikasi'; sc[s] = (sc[s] || 0) + 1; });
             const list = document.getElementById('summaryStatusList'); list.innerHTML = '';
@@ -542,7 +625,9 @@
 
         function renderTableHeader() {
             const thead = document.getElementById('tableHead');
-            let r1 = `<tr><th rowspan="2">AKSI</th><th rowspan="2">NO</th>
+            let r1 = `<tr>
+                <th rowspan="2" style="width:34px;"><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"></th>
+                <th rowspan="2">AKSI</th><th rowspan="2">NO</th>
                 <th rowspan="2" class="sortable" data-sort="noRm" onclick="sortBy('noRm')">NO RM</th>
                 <th rowspan="2" class="sortable" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
                 <th rowspan="2" class="sortable" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN</th>
@@ -572,9 +657,29 @@
             thead.innerHTML = r1 + r2;
         }
 
+        function toggleCheckAll(cb) {
+            const checks = document.querySelectorAll('.row-check');
+            checks.forEach(c => {
+                c.checked = cb.checked;
+                if (cb.checked) {
+                    const r = JSON.parse(c.dataset.row);
+                    selectedRows.set(rowKey(r), r);
+                } else {
+                    const r = JSON.parse(c.dataset.row);
+                    selectedRows.delete(rowKey(r));
+                }
+            });
+        }
+
+        function toggleRowCheck(cb) {
+            const r = JSON.parse(cb.dataset.row);
+            if (cb.checked) selectedRows.set(rowKey(r), r);
+            else selectedRows.delete(rowKey(r));
+        }
+
         function renderTable(data, startIndex) {
             const tbody = document.getElementById('tbody-data'); tbody.innerHTML = '';
-            const totalCols = 9 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 7 + 3;
+            const totalCols = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 7 + 3;
             if (!data || data.length === 0) { tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`; return; }
             data.forEach((row, index) => {
                 const tr = document.createElement('tr');
@@ -586,9 +691,12 @@
                 else if (statusBerkas === 'Lengkap') statusBadge = '<span class="badge-lengkap">Lengkap</span>';
                 else statusBadge = '<span class="badge-menunggu">Menunggu Verifikasi</span>';
 
-                const verifPRBadge = (row.verifikasiPR || '') === 'Sudah Diverifikasi' ? '<span class="badge-sudah">Sudah Diverifikasi</span>' : '<span class="badge-belum">Belum Diverifikasi</span>';
+                const verifPRText = row.verifikasiPR || 'Belum Diverifikasi';
+                let verifPRBadge;
+                if (verifPRText === 'Tidak Ada PR') verifPRBadge = '<span class="badge-tidak-ada-pr">Tidak Ada PR</span>';
+                else if (verifPRText === 'Sudah Diverifikasi') verifPRBadge = '<span class="badge-sudah">Sudah Diverifikasi</span>';
+                else verifPRBadge = '<span class="badge-belum">Belum Diverifikasi</span>';
 
-                // Badge Verifikasi Berkas
                 const vb = row.verifikasiBerkas || 'Belum Diverifikasi';
                 let verifBerkasBadge;
                 if (vb === 'Verifikasi Lengkap') verifBerkasBadge = '<span class="badge-sudah">Verifikasi Lengkap</span>';
@@ -601,13 +709,13 @@
                 const verifBerkasDone = isVerifBerkas(row);
 
                 let actionMenu = '';
-                if (statusPR !== 'Sudah Diverifikasi') {
+                if (statusPR !== 'Sudah Diverifikasi' && statusPR !== 'Tidak Ada PR') {
                     actionMenu += `<button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-edit"></i> Kerjakan PR</button>`;
                 }
-                if (statusPR !== 'Sudah Diverifikasi' && (statusBerkas === 'Menunggu Verifikasi' || statusBerkas === 'Tidak Lengkap')) {
+                if (statusPR !== 'Sudah Diverifikasi' && statusPR !== 'Tidak Ada PR' && (statusBerkas === 'Menunggu Verifikasi' || statusBerkas === 'Tidak Lengkap')) {
                     actionMenu += `<button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>`;
                 }
-                if ((statusBerkas === 'Lengkap' || statusBerkas === 'Tidak Lengkap') && statusPR !== 'Sudah Diverifikasi') {
+                if ((statusBerkas === 'Lengkap' || statusBerkas === 'Tidak Lengkap') && statusPR !== 'Sudah Diverifikasi' && statusPR !== 'Tidak Ada PR') {
                     actionMenu += `<button class="review-btn" onclick="openReviewModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-check-circle"></i> Verifikasi PR</button>`;
                 }
                 if (!verifBerkasDone) {
@@ -637,7 +745,11 @@
                 const tglSetor = row.tanggalSetor ? `<span class="cell-date">${escapeHtml(formatDate(row.tanggalSetor))}</span>` : '<span class="cell-empty">-</span>';
                 const ketUmum = row.keteranganUmum ? `<div class="ket-cell">${escapeHtml(row.keteranganUmum)}</div>` : '<span class="cell-empty">-</span>';
 
+                const isSelected = selectedRows.has(rowKey(row));
+                const rowJson = escapeHtml(JSON.stringify({ rowIndex, sheetName, tanggalPulang: tp, nama: row.nama, noRm: row.noRm }));
+
                 tr.innerHTML = `
+                    <td style="text-align:center;"><input type="checkbox" class="row-check" data-row="${rowJson}" ${isSelected ? 'checked' : ''} onchange="toggleRowCheck(this)"></td>
                     <td style="text-align:center;"><div class="action-dropdown">
                         <button class="action-btn" onclick="toggleDropdown('drop-${gi}', this)">Aksi <i class="fas fa-caret-down"></i></button>
                         <div class="dropdown-content" id="drop-${gi}">${actionMenu}</div>
@@ -662,7 +774,7 @@
         function toggleDropdown(id) { const drop = document.getElementById(id); const isOpen = drop && drop.classList.contains('show'); document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show')); if (drop && !isOpen) drop.classList.add('show'); }
         document.addEventListener('click', e => { if (!e.target.closest('.action-dropdown')) document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show')); });
 
-        // ==================== MODAL KERJAKAN PR ====================
+        // ==================== MODAL KERJAKAN PR (disederhanakan) ====================
         function openEditModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
             document.getElementById('editRowIndex').value = rowIndex;
@@ -670,29 +782,29 @@
             document.getElementById('editTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
             document.getElementById('editTglDikerjakan').value = row.tglDikerjakan || nowLocalISO();
             document.getElementById('editPetugas').value = row.petugasMengerjakan || '';
-            document.getElementById('editKeteranganUmum').value = row.keteranganUmum || '';
             document.getElementById('editKeteranganPR').value = row.keteranganPR || '';
-            renderItemForm('editItems', row.items || {});
+            // Status Berkas: kalau sebelumnya Tidak Lengkap -> Belum Lengkap; kalau Lengkap -> Sudah Lengkap
+            const sb = row.statusBerkas || '';
+            document.getElementById('editStatusBerkas').value = sb === 'Lengkap' ? 'Sudah Lengkap' : sb === 'Tidak Lengkap' ? 'Belum Lengkap' : '';
             document.getElementById('editModal').classList.add('show');
         }
         function closeEditModal() { document.getElementById('editModal').classList.remove('show'); }
 
         document.getElementById('editForm').addEventListener('submit', async function(e) {
-            e.preventDefault(); if (!validateItems('editItems')) return;
-            const items = collectItemsFromForm('editItems');
+            e.preventDefault();
             const payload = {
                 rowIndex: parseInt(document.getElementById('editRowIndex').value),
                 sheetName: document.getElementById('editSheetName').value,
                 tanggalPulang: document.getElementById('editTanggalPulang').value,
-                items, keteranganUmum: document.getElementById('editKeteranganUmum').value.trim(),
                 keteranganPR: document.getElementById('editKeteranganPR').value.trim(),
                 tglDikerjakan: document.getElementById('editTglDikerjakan').value,
-                petugasMengerjakan: document.getElementById('editPetugas').value.trim()
+                petugasMengerjakan: document.getElementById('editPetugas').value.trim(),
+                statusBerkasPilihan: document.getElementById('editStatusBerkas').value
             };
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "editDataPasien", record: payload }) });
                 const json = await res.json();
-                if (json.success) { showAlert('✅ Data disimpan!', 'success'); closeEditModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
+                if (json.success) { showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success'); closeEditModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         });
 
@@ -743,6 +855,9 @@
             document.getElementById('verifyBerkasTgl').value = nowLocalISO();
             document.getElementById('verifyBerkasPetugas').value = '';
             document.getElementById('verifyBerkasRuangan').value = row.ruanganPR || row.ruangan || '';
+            // render item form (untuk kemungkinan pilih Tidak Lengkap)
+            renderItemForm('verifyBerkasItems', row.items || {});
+            document.getElementById('verifyBerkasKeteranganPR').value = row.keteranganPR || '';
             toggleVerifyBerkasFields();
             document.getElementById('verifyBerkasModal').classList.add('show');
         }
@@ -757,6 +872,9 @@
             document.getElementById('verifyBerkasPetugas').required = isLengkap;
             document.getElementById('verifyBerkasRuanganGroup').style.display = isTidak ? 'flex' : 'none';
             document.getElementById('verifyBerkasRuangan').required = isTidak;
+            document.getElementById('verifyBerkasItemsSection').style.display = isTidak ? 'block' : 'none';
+            const btn = document.getElementById('btnVerifyBerkasSubmit');
+            if (btn) btn.innerHTML = isTidak ? '<i class="fas fa-save"></i> Buat PR' : '<i class="fas fa-check"></i> Simpan';
         }
         document.getElementById('verifyBerkasStatus').addEventListener('change', toggleVerifyBerkasFields);
 
@@ -773,13 +891,16 @@
                 payload.tglVerifikasiBerkas = document.getElementById('verifyBerkasTgl').value;
                 payload.petugasVerifikasiBerkas = document.getElementById('verifyBerkasPetugas').value;
             } else if (status === 'Tidak Lengkap') {
+                if (!validateItems('verifyBerkasItems')) return;
                 payload.tglPembuatanPR = nowLocalISO();
                 payload.ruanganPR = document.getElementById('verifyBerkasRuangan').value;
+                payload.items = collectItemsFromForm('verifyBerkasItems');
+                payload.keteranganPR = document.getElementById('verifyBerkasKeteranganPR').value.trim();
             }
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkas", record: payload }) });
                 const json = await res.json();
-                if (json.success) { showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) tersimpan.', 'success'); closeVerifyBerkasModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
+                if (json.success) { showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success'); closeVerifyBerkasModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         });
 
@@ -792,6 +913,58 @@
                 if (json.success) { showAlert('✅ Verifikasi berkas dibatalkan!', 'success'); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal batal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
+
+        // ==================== MODAL VERIFIKASI BERKAS MASSAL ====================
+        function openVerifBerkasMassal() {
+            if (selectedRows.size === 0) { showAlert('❌ Pilih minimal 1 baris dulu (checkbox di kolom paling kiri).', 'error'); return; }
+            document.getElementById('verifyBerkasMassalInfo').innerHTML = `<strong>${selectedRows.size}</strong> baris terpilih akan diverifikasi berkas.`;
+            document.getElementById('massalStatus').value = '';
+            document.getElementById('massalTgl').value = nowLocalISO();
+            document.getElementById('massalPetugas').value = '';
+            document.getElementById('massalRuangan').value = '';
+            toggleMassalFields();
+            document.getElementById('verifyBerkasMassalModal').classList.add('show');
+        }
+        function closeVerifBerkasMassal() { document.getElementById('verifyBerkasMassalModal').classList.remove('show'); }
+
+        function toggleMassalFields() {
+            const status = document.getElementById('massalStatus').value;
+            const isLengkap = status === 'Lengkap'; const isTidak = status === 'Tidak Lengkap';
+            document.getElementById('massalTglGroup').style.display = isLengkap ? 'flex' : 'none';
+            document.getElementById('massalPetugasGroup').style.display = isLengkap ? 'flex' : 'none';
+            document.getElementById('massalTgl').required = isLengkap;
+            document.getElementById('massalPetugas').required = isLengkap;
+            document.getElementById('massalRuanganGroup').style.display = isTidak ? 'flex' : 'none';
+            document.getElementById('massalRuangan').required = isTidak;
+        }
+        document.getElementById('massalStatus').addEventListener('change', toggleMassalFields);
+
+        document.getElementById('verifyBerkasMassalForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const status = document.getElementById('massalStatus').value;
+            const records = [];
+            selectedRows.forEach(r => {
+                const rec = { rowIndex: r.rowIndex, sheetName: r.sheetName, tanggalPulang: r.tanggalPulang, statusBerkas: status };
+                if (status === 'Lengkap') {
+                    rec.tglVerifikasiBerkas = document.getElementById('massalTgl').value;
+                    rec.petugasVerifikasiBerkas = document.getElementById('massalPetugas').value;
+                } else if (status === 'Tidak Lengkap') {
+                    rec.tglPembuatanPR = nowLocalISO();
+                    rec.ruanganPR = document.getElementById('massalRuangan').value;
+                }
+                records.push(rec);
+            });
+            try {
+                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkasMassal", records }) });
+                const json = await res.json();
+                if (json.success) {
+                    showAlert('✅ Verifikasi berkas massal selesai: ' + (json.message || ''), 'success');
+                    selectedRows.clear();
+                    closeVerifBerkasMassal();
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal proses massal'), 'error');
+            } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+        });
 
         // ==================== MODAL BUAT PR ====================
         function openBuatPrModal(rowIndex, sheetName, tanggalPulang) {
