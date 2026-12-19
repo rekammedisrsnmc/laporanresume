@@ -262,6 +262,11 @@
                         </div>
 
                         <div class="form-group">
+                            <label>PASIEN PULANG <span style="color:red">*</span></label>
+                            <input type="date" id="tanggalPulang" required>
+                        </div>
+
+                        <div class="form-group">
                             <label>RESUME <span style="color:red">*</span></label>
                             <select id="resume" required>
                                 <option value="">-- Pilih --</option>
@@ -338,6 +343,10 @@
                         <option value="SAKINAH 4">SAKINAH 4</option>
                     </select>
                 </div>
+                <div class="filter-group">
+                    <label>Bulan Pasien Pulang</label>
+                    <input type="month" id="filterBulan" value="">
+                </div>
                 <button type="button" class="btn-tampil" onclick="applyFilter()">
                     <i class="fa-solid fa-filter"></i> Tampilkan
                 </button>
@@ -358,6 +367,7 @@
                                 <th rowspan="2" class="sortable" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN <span class="sort-icon"><i class="fa-solid fa-sort"></i></span></th>
                                 <th rowspan="2" class="sortable" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN <span class="sort-icon"><i class="fa-solid fa-sort"></i></span></th>
                                 <th rowspan="2" class="sortable" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP <span class="sort-icon"><i class="fa-solid fa-sort"></i></span></th>
+                                <th rowspan="2" class="sortable" data-sort="tanggalPulang" onclick="sortBy('tanggalPulang')">PASIEN PULANG <span class="sort-icon"><i class="fa-solid fa-sort"></i></span></th>
                                 <th colspan="2" class="resume-parent">RESUME</th>
                                 <th rowspan="2" class="sortable" data-sort="statusBerkas" onclick="sortBy('statusBerkas')">STATUS BERKAS <span class="sort-icon"><i class="fa-solid fa-sort"></i></span></th>
                                 <th colspan="5" class="pr-parent">PR RUANGAN</th>
@@ -373,7 +383,7 @@
                             </tr>
                         </thead>
                         <tbody id="tbody-data">
-                            <tr><td colspan="15">
+                            <tr><td colspan="16">
                                 <div class="table-loading">
                                     <div class="spinner-ring"></div>
                                     <div class="loading-msg">Memuat data...</div>
@@ -415,6 +425,7 @@
             </div>
             <form id="editForm">
                 <input type="hidden" id="editRowIndex">
+                <input type="hidden" id="editSheetName">
                 <div class="form-group">
                     <label>Status Berkas <span style="color:red">*</span></label>
                     <select id="editStatusBerkas" required>
@@ -471,6 +482,7 @@
             <div class="modal-info" id="reviewInfoBox"></div>
             <form id="reviewForm">
                 <input type="hidden" id="reviewRowIndex">
+                <input type="hidden" id="reviewSheetName">
                 <div class="form-group">
                     <label>Status Berkas <span style="color:red">*</span></label>
                     <select id="reviewStatusBerkas" required>
@@ -509,6 +521,7 @@
             <div class="modal-info" id="buatPrInfoBox"></div>
             <form id="buatPrForm">
                 <input type="hidden" id="buatPrRowIndex">
+                <input type="hidden" id="buatPrSheetName">
                 <div class="form-group">
                     <label>Status Berkas <span style="color:red">*</span></label>
                     <select id="buatPrStatusBerkas" required>
@@ -527,13 +540,13 @@
 
     <script>
         // ==================== KONFIGURASI ====================
-        const API_URL = "https://script.google.com/macros/s/AKfycbzxBrQL435rz4eY8VNvey-no5Syxxnjiv58jhW1w2uNqwfTqO1oLCQUIAGkTcsOZvZH/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbwbasCedkQAMY-I7BtQkz1gEKRQmtA9i5XZeI1p761cCE_iHu1aTcf9k-AGHQPjBJsw/exec";
 
         // ==================== STATE ====================
         let allData = [];
         let filteredData = [];
         let sortedData = [];
-        let targetReview = { rowIndex: null, noRm: '', nama: '' };
+        let targetReview = { rowIndex: null, noRm: '', nama: '', sheetName: '' };
         let pendingEditPayload = null;
         let alertTimer = null;
         let currentPage = 1;
@@ -541,7 +554,7 @@
         let sortField = null;
         let sortDir = 'asc';
 
-        
+        // ==================== UTILITY ====================
         function showAlert(msg, type = 'success') {
             const el = document.getElementById('alertBox');
             el.textContent = msg;
@@ -554,6 +567,20 @@
         function escapeHtml(str) {
             if (!str) return '';
             return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function formatDate(val) {
+            if (!val) return '';
+            const s = String(val);
+            let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+            const d = new Date(s);
+            if (!isNaN(d)) {
+                const dd = String(d.getDate()).padStart(2, '0');
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                return `${dd}/${mm}/${d.getFullYear()}`;
+            }
+            return s;
         }
 
         function formatDateTime(val) {
@@ -592,11 +619,13 @@
             return 'Belum Dikerjakan';
         }
 
-        function fetchDataPasien() {
+        // ==================== FETCH (JSONP) ====================
+        function fetchDataPasien(bulan) {
             return new Promise((resolve, reject) => {
                 const callbackName = "jsonpCallback_" + Date.now();
                 const script = document.createElement('script');
-                const url = `${API_URL}?action=getDataPasien&callback=${callbackName}`;
+                const bulanParam = bulan ? `&bulan=${encodeURIComponent(bulan)}` : '';
+                const url = `${API_URL}?action=getDataPasien${bulanParam}&callback=${callbackName}`;
                 window[callbackName] = function(response) {
                     delete window[callbackName];
                     document.body.removeChild(script);
@@ -612,10 +641,11 @@
             });
         }
 
+        // ==================== LOAD DATA ====================
         async function loadData() {
             const tbody = document.getElementById('tbody-data');
             tbody.innerHTML = `
-                <tr><td colspan="15">
+                <tr><td colspan="16">
                     <div class="table-loading">
                         <div class="spinner-ring"></div>
                         <div class="loading-msg">Memuat data...</div>
@@ -623,32 +653,26 @@
                 </td></tr>
             `;
 
-            if (USE_DEMO) {
-                setTimeout(() => {
-                    allData = getDemoData();
-                    currentPage = 1;
-                    applyFilter();
-                }, 300);
-                return;
-            }
+            const bulan = document.getElementById('filterBulan').value || '';
 
             try {
-                const res = await fetchDataPasien();
+                const res = await fetchDataPasien(bulan);
                 if (res.success) {
                     allData = res.data || [];
                     currentPage = 1;
                     applyFilter();
                 } else {
                     showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
-                    tbody.innerHTML = `<tr><td colspan="15" style="color: var(--red); padding: 20px;">Gagal memuat data</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="16" style="color: var(--red); padding: 20px;">Gagal memuat data</td></tr>`;
                 }
             } catch (err) {
                 console.error('Error load:', err);
                 showAlert('❌ Gagal koneksi ke server: ' + err.message, 'error');
-                tbody.innerHTML = `<tr><td colspan="15" style="color: var(--red); padding: 20px;">Gagal koneksi: ${err.message}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="16" style="color: var(--red); padding: 20px;">Gagal koneksi: ${err.message}</td></tr>`;
             }
         }
 
+        // ==================== FILTER ====================
         function applyFilter() {
             const statusFilter = document.getElementById('filterStatus').value;
             const ruanganFilter = document.getElementById('filterRuangan').value;
@@ -665,6 +689,7 @@
             applySortAndRender();
         }
 
+        // ==================== SORT ====================
         function sortBy(field) {
             if (sortField === field) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
             else { sortField = field; sortDir = 'asc'; }
@@ -702,6 +727,7 @@
             renderTablePaginated();
         }
 
+        // ==================== RINGKASAN ====================
         function renderSummary(data, ruanganFilter) {
             document.getElementById('summaryTotalPasien').textContent = data.length;
             document.getElementById('summaryRuanganLabel').textContent =
@@ -765,6 +791,7 @@
             });
         }
 
+        // ==================== PAGINATION ====================
         function renderTablePaginated() {
             const total = sortedData.length;
             const isAll = (pageSize === 0 || pageSize === 'all');
@@ -824,12 +851,13 @@
             renderTablePaginated();
         }
 
+        // ==================== RENDER TABEL ====================
         function renderTable(data, startIndex) {
             const tbody = document.getElementById('tbody-data');
             tbody.innerHTML = '';
 
             if (!data || data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="15"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="16"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`;
                 return;
             }
 
@@ -860,19 +888,20 @@
                     : '<span class="badge-belum">Belum Diverifikasi</span>';
 
                 const rowIndex = row.rowIndex;
+                const sheetName = row.sheetName || '';
                 if (!rowIndex) return;
 
                 let actionMenu = '';
                 if (statusPR === 'Belum Dikerjakan') {
                     actionMenu = `
-                        <button class="edit-btn" onclick="openEditModal(${rowIndex})"><i class="fas fa-edit"></i> Edit PR Ruangan</button>
-                        <button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex})"><i class="fas fa-folder-plus"></i> Buat PR</button>
+                        <button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}')"><i class="fas fa-edit"></i> Edit PR Ruangan</button>
+                        <button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>
                     `;
                 } else if (statusPR === 'Menunggu Verifikasi') {
                     actionMenu = `
-                        <button class="review-btn" onclick="openReviewModal(${rowIndex})"><i class="fas fa-check-circle"></i> Verifikasi PR</button>
-                        <button class="edit-btn" onclick="openEditModal(${rowIndex})"><i class="fas fa-edit"></i> Edit Ulang</button>
-                        <button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex})"><i class="fas fa-folder-plus"></i> Buat PR</button>
+                        <button class="review-btn" onclick="openReviewModal(${rowIndex}, '${escapeHtml(sheetName)}')"><i class="fas fa-check-circle"></i> Verifikasi PR</button>
+                        <button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}')"><i class="fas fa-edit"></i> Edit Ulang</button>
+                        <button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>
                     `;
                 } else {
                     actionMenu = `<span style="color:#888; font-size:0.75rem; font-style:italic; padding:6px 12px; display:inline-block;">✔ Selesai</span>`;
@@ -882,6 +911,7 @@
                 const petugasMengerjakanCell = petugasMengerjakan ? escapeHtml(petugasMengerjakan) : `<span class="cell-empty">-</span>`;
                 const tglVerifikasiCell = tglVerifikasi ? `<span class="cell-date">${escapeHtml(formatDateTime(tglVerifikasi))}</span>` : `<span class="cell-empty">-</span>`;
                 const petugasVerifikasiCell = petugasVerifikasi ? escapeHtml(petugasVerifikasi) : `<span class="cell-empty">-</span>`;
+                const tanggalPulangCell = row.tanggalPulang ? `<span class="cell-date">${escapeHtml(formatDate(row.tanggalPulang))}</span>` : `<span class="cell-empty">-</span>`;
 
                 tr.innerHTML = `
                     <td style="text-align:center;">
@@ -896,6 +926,7 @@
                     <td class="text-left">${escapeHtml(row.nama || '')}</td>
                     <td class="text-left">${escapeHtml(row.penjamin || '')}</td>
                     <td class="text-left">${escapeHtml(row.dpjp || '')}</td>
+                    <td>${tanggalPulangCell}</td>
                     <td><input type="checkbox" ${cekTl ? 'checked' : ''} disabled></td>
                     <td><input type="checkbox" ${cekL ? 'checked' : ''} disabled></td>
                     <td>${statusBadge}</td>
@@ -909,6 +940,7 @@
             });
         }
 
+        // ==================== DROPDOWN ====================
         function toggleDropdown(id, btnEl) {
             const drop = document.getElementById(id);
             const isOpen = drop && drop.classList.contains('show');
@@ -922,10 +954,12 @@
             }
         });
 
-        function openEditModal(rowIndex) {
-            const row = allData.find(r => r.rowIndex === rowIndex);
+        // ==================== MODAL EDIT ====================
+        function openEditModal(rowIndex, sheetName) {
+            const row = allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName);
             if (!row) return;
             document.getElementById('editRowIndex').value = rowIndex;
+            document.getElementById('editSheetName').value = sheetName || '';
             document.getElementById('editStatusBerkas').value = (row.resume || '').toUpperCase();
             document.getElementById('editTglDikerjakan').value = row.tglDikerjakan || nowLocalISO();
             document.getElementById('editPetugas').value = row.petugasMengerjakan || '';
@@ -938,12 +972,13 @@
             e.preventDefault();
             const payload = {
                 rowIndex: parseInt(document.getElementById('editRowIndex').value),
+                sheetName: document.getElementById('editSheetName').value,
                 resume: document.getElementById('editStatusBerkas').value,
                 tglDikerjakan: document.getElementById('editTglDikerjakan').value,
                 petugasMengerjakan: document.getElementById('editPetugas').value.trim()
             };
 
-            const row = allData.find(r => r.rowIndex === payload.rowIndex);
+            const row = allData.find(r => r.rowIndex === payload.rowIndex && r.sheetName === payload.sheetName);
             const resumeLama = row ? (row.resume || '').toUpperCase() : '';
             const resumeBaru = (payload.resume || '').toUpperCase();
 
@@ -981,23 +1016,6 @@
             if (btn) { originalText = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...'; }
 
             try {
-                if (USE_DEMO) {
-                    const row = allData.find(r => r.rowIndex === payload.rowIndex);
-                    if (row) {
-                        row.resume = payload.resume;
-                        row.tglDikerjakan = payload.tglDikerjakan;
-                        row.petugasMengerjakan = payload.petugasMengerjakan;
-                        row.verifikasiPR = 'Belum Diverifikasi';
-                        row.tglVerifikasi = '';
-                        row.petugasVerifikasi = '';
-                    }
-                    showAlert('✅ Data disimpan! Status berkas tetap. Verifikasi PR dulu untuk update status. (DEMO)', 'success');
-                    closeEditModal();
-                    closeConfirmResume();
-                    applyFilter();
-                    return;
-                }
-
                 const res = await fetch(API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1020,14 +1038,16 @@
             }
         }
 
-        function openReviewModal(rowIndex) {
-            const row = allData.find(r => r.rowIndex === rowIndex);
+        // ==================== MODAL VERIFIKASI ====================
+        function openReviewModal(rowIndex, sheetName) {
+            const row = allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName);
             if (!row) return;
-            targetReview = { rowIndex, noRm: row.noRm, nama: row.nama };
+            targetReview = { rowIndex, noRm: row.noRm, nama: row.nama, sheetName };
             const resumeVal = (row.resume || '').toUpperCase();
             const statusDefault = resumeVal === 'L' ? 'Lengkap' : resumeVal === 'TL' ? 'Tidak Lengkap' : '';
 
             document.getElementById('reviewRowIndex').value = rowIndex;
+            document.getElementById('reviewSheetName').value = sheetName || '';
             document.getElementById('reviewInfoBox').innerHTML =
                 `Verifikasi PR untuk pasien <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>` +
                 `Dikerjakan: ${escapeHtml(formatDateTime(row.tglDikerjakan) || '-')} oleh <strong>${escapeHtml(row.petugasMengerjakan || '-')}</strong><br>` +
@@ -1049,26 +1069,13 @@
 
             const payload = {
                 rowIndex: parseInt(document.getElementById('reviewRowIndex').value),
+                sheetName: document.getElementById('reviewSheetName').value,
                 statusBerkas: document.getElementById('reviewStatusBerkas').value,
                 tglVerifikasi: document.getElementById('reviewTglVerifikasi').value,
                 petugasVerifikasi: document.getElementById('reviewPetugas').value
             };
 
             try {
-                if (USE_DEMO) {
-                    const row = allData.find(r => r.rowIndex === payload.rowIndex);
-                    if (row) {
-                        row.verifikasiPR = 'Sudah Diverifikasi';
-                        row.tglVerifikasi = payload.tglVerifikasi;
-                        row.petugasVerifikasi = payload.petugasVerifikasi;
-                        row.statusBerkas = payload.statusBerkas;
-                    }
-                    showAlert('✅ Verifikasi PR berhasil! Status berkas: ' + payload.statusBerkas + ' (DEMO)', 'success');
-                    closeReviewModal();
-                    applyFilter();
-                    return;
-                }
-
                 const res = await fetch(API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1091,10 +1098,12 @@
             }
         });
 
-        function openBuatPrModal(rowIndex) {
-            const row = allData.find(r => r.rowIndex === rowIndex);
+        // ==================== MODAL BUAT PR ====================
+        function openBuatPrModal(rowIndex, sheetName) {
+            const row = allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName);
             if (!row) return;
             document.getElementById('buatPrRowIndex').value = rowIndex;
+            document.getElementById('buatPrSheetName').value = sheetName || '';
             document.getElementById('buatPrInfoBox').innerHTML =
                 `Buat PR untuk pasien <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>` +
                 `Ruangan: <strong>${escapeHtml(row.ruangan || '-')}</strong><br>` +
@@ -1114,19 +1123,11 @@
 
             const payload = {
                 rowIndex: parseInt(document.getElementById('buatPrRowIndex').value),
+                sheetName: document.getElementById('buatPrSheetName').value,
                 statusBerkas: document.getElementById('buatPrStatusBerkas').value
             };
 
             try {
-                if (USE_DEMO) {
-                    const row = allData.find(r => r.rowIndex === payload.rowIndex);
-                    if (row) row.statusBerkas = payload.statusBerkas;
-                    showAlert('✅ Status berkas diupdate: ' + payload.statusBerkas + ' (DEMO)', 'success');
-                    closeBuatPrModal();
-                    applyFilter();
-                    return;
-                }
-
                 const res = await fetch(API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1149,6 +1150,7 @@
             }
         });
 
+        // ==================== SUBMIT FORM ====================
         document.getElementById('pasienForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = document.getElementById('btnSubmit');
@@ -1162,33 +1164,11 @@
                 ruangan: document.getElementById('ruangan').value.trim(),
                 penjamin: document.getElementById('penjamin').value.trim(),
                 dpjp: document.getElementById('dpjp').value.trim(),
+                tanggalPulang: document.getElementById('tanggalPulang').value,
                 resume: document.getElementById('resume').value
             };
 
             try {
-                if (USE_DEMO) {
-                    const newRow = {
-                        rowIndex: 1000 + allData.length,
-                        noRm: data.noRm,
-                        nama: data.nama,
-                        ruangan: data.ruangan,
-                        penjamin: data.penjamin,
-                        dpjp: data.dpjp,
-                        resume: data.resume,
-                        tglDikerjakan: '',
-                        petugasMengerjakan: '',
-                        verifikasiPR: 'Belum Diverifikasi',
-                        tglVerifikasi: '',
-                        petugasVerifikasi: '',
-                        statusBerkas: 'Menunggu Verifikasi'
-                    };
-                    allData.unshift(newRow);
-                    showAlert('✅ Data berhasil disimpan! (DEMO)', 'success');
-                    document.getElementById('pasienForm').reset();
-                    applyFilter();
-                    return;
-                }
-
                 const res = await fetch(API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1211,6 +1191,7 @@
             }
         });
 
+        // ==================== EXPORT EXCEL ====================
         function exportExcel() {
             if (!sortedData || sortedData.length === 0) {
                 showAlert('❌ Tidak ada data untuk di-export.', 'error');
@@ -1219,7 +1200,7 @@
 
             const headers = [
                 'No', 'No RM', 'Ruangan', 'Nama Pasien', 'Penjamin', 'DPJP',
-                'Resume', 'Status Berkas',
+                'Pasien Pulang', 'Resume', 'Status Berkas',
                 'Tgl Dikerjakan', 'Petugas Mengerjakan',
                 'Verifikasi PR', 'Tgl Verifikasi', 'Petugas Verifikasi'
             ];
@@ -1233,6 +1214,7 @@
                     row.nama || '',
                     row.penjamin || '',
                     row.dpjp || '',
+                    row.tanggalPulang ? formatDate(row.tanggalPulang) : '',
                     (row.resume || '').toUpperCase(),
                     row.statusBerkas || '',
                     row.tglDikerjakan ? formatDateTime(row.tglDikerjakan) : '',
@@ -1268,7 +1250,13 @@
             }
         }
 
-        document.addEventListener('DOMContentLoaded', function() { loadData(); });
+        // ==================== START ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const ym = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+            document.getElementById('filterBulan').value = ym;
+            loadData();
+        });
     </script>
 </body>
 </html>
