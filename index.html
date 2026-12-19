@@ -9,16 +9,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <style>
-        :root {
-            --primary-blue: #1355b6; --bg-light: #f4f7fb;
-            --text-main: #333; --text-muted: #888; --white: #fff;
-            --border-color: #e0e0e0; --green: #28a745; --red: #dc3545; --orange: #fd7e14;
-            --gray-50: #f8fafc; --gray-100: #eef2f7; --gray-200: #e2e8f0;
-            --gray-300: #cbd5e1; --gray-400: #94a3b8; --gray-500: #64748b;
-            --gray-600: #475569; --gray-700: #334155; --gray-800: #1e293b;
-            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
-            --radius: 12px; --radius-sm: 8px;
-        }
+        :root { --primary-blue: #1355b6; --bg-light: #f4f7fb; --text-main: #333; --text-muted: #888; --white: #fff; --border-color: #e0e0e0; --green: #28a745; --red: #dc3545; --orange: #fd7e14; --gray-50: #f8fafc; --gray-100: #eef2f7; --gray-200: #e2e8f0; --gray-300: #cbd5e1; --gray-400: #94a3b8; --gray-500: #64748b; --gray-600: #475569; --gray-700: #334155; --gray-800: #1e293b; --shadow-lg: 0 10px 40px rgba(0,0,0,0.12); --radius: 12px; --radius-sm: 8px; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background: var(--bg-light); color: var(--text-main); min-height: 100vh; padding: 20px 30px; }
         .container { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
@@ -28,24 +19,16 @@
         .header-stats { display: flex; gap: 10px; flex-wrap: wrap; }
         .stat-badge { background: #fff; border: 1px solid var(--gray-200); border-radius: 999px; padding: 6px 14px; font-size: 0.78rem; font-weight: 600; color: var(--gray-600); display: inline-flex; align-items: center; gap: 6px; }
         .stat-badge strong { color: var(--primary-blue); }
-
         .card { background: var(--white); border-radius: var(--radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4; }
         .card-title { font-size: 16px; font-weight: 600; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eef0f4; }
         .card-title .title-right { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--gray-500); }
-
         .top-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
         @media (max-width: 1024px) { .top-grid { grid-template-columns: 1fr; } }
         .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.25rem; }
         .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
         .form-group label { font-weight: 600; font-size: 0.82rem; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
-        .form-group input[type="text"], .form-group input[type="date"], .form-group input[type="datetime-local"], .form-group select, .form-group textarea {
-            padding: 10px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
-            font-size: 0.9rem; background: #fafbfc; color: var(--gray-800); width: 100%; outline: none;
-        }
+        .form-group input, .form-group select, .form-group textarea { padding: 10px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.9rem; background: #fafbfc; color: var(--gray-800); width: 100%; outline: none; }
         .form-group textarea { resize: vertical; min-height: 60px; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 3px rgba(19,85,182,0.1); }
-        @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-
         .section-divider { font-size: 0.85rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 10px; padding-bottom: 8px; border-bottom: 2px solid #e6f0fa; }
         .item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
         .item-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; }
@@ -54,21 +37,17 @@
         .radio-row label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--gray-700); }
         .radio-row input[type="radio"] { accent-color: var(--primary-blue); }
         .item-card select { width: 100%; padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.82rem; background: #fafbfc; outline: none; }
-
         .btn-submit { background: var(--primary-blue); color: var(--white); border: none; padding: 11px 24px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
-        .btn-submit:hover:not(:disabled) { background: #0e4394; }
         .btn-submit:disabled { background: #a0bce6; cursor: not-allowed; }
         .btn-outline { background: transparent; color: var(--gray-600); border: 1px solid var(--gray-300); padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
         .btn-success { background: var(--green); color: white; border: none; padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
         .btn-success:disabled { background: #a3d9b1; cursor: not-allowed; }
         .btn-tampil { background: var(--primary-blue); color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
         .btn-export { background: #0f766e; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
-
         .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 15px; padding: 12px 15px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); }
         .filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.25rem; }
         .filter-bar label { font-weight: 600; font-size: 0.7rem; color: var(--gray-600); text-transform: uppercase; }
         .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.85rem; outline: none; background: #fff; min-width: 170px; }
-
         .summary-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         .summary-total { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 14px 16px; }
         .summary-total .label { font-size: 0.75rem; color: var(--gray-500); font-weight: 600; margin-bottom: 4px; }
@@ -86,15 +65,13 @@
         .summary-status { background: #eaf3fb; border: 1px solid #cfe1f5; border-radius: var(--radius-sm); padding: 12px 14px; }
         .summary-status .status-title { font-size: 0.68rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; margin-bottom: 8px; }
         .status-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.78rem; color: var(--gray-700); }
-
         .table-info-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 8px 12px; background: #eef4ff; border: 1px solid #d6e4ff; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--gray-600); }
         .table-info-bar strong { color: var(--primary-blue); }
-
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
         .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 550px; }
         table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8rem; }
         thead { position: sticky; top: 0; z-index: 10; }
-        th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.7rem; text-transform: uppercase; padding: 10px 10px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
+        th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.7rem; text-transform: uppercase; padding: 10px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
         th:last-child { border-right: none; }
         th.item-parent { background: #e6f0fa; color: var(--primary-blue); }
         th.item-child { background: #f0f6ff; color: var(--primary-blue); }
@@ -111,7 +88,6 @@
         tbody tr:hover td { background: var(--gray-50); }
         td input[type="checkbox"] { width: 16px; height: 16px; cursor: not-allowed; accent-color: var(--primary-blue); }
         .ket-cell { font-size: 0.72rem; color: var(--gray-600); max-width: 140px; text-align: left; white-space: normal; line-height: 1.3; }
-
         .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.82rem; color: var(--gray-600); }
         .pagination-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .pagination-left select { padding: 5px 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.8rem; background: #fff; outline: none; }
@@ -119,7 +95,6 @@
         .page-btn { background: #fff; border: 1px solid var(--gray-300); color: var(--gray-700); padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .page-info { font-size: 0.82rem; color: var(--gray-600); font-weight: 600; margin: 0 4px; }
-
         .action-dropdown { position: relative; display: inline-block; }
         .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 6px 12px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 6px; }
         .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 220px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
@@ -131,7 +106,6 @@
         .dropdown-content .buatpr-btn { color: var(--orange); }
         .dropdown-content .verifyberkas-btn { color: #0f766e; }
         .dropdown-content .batalverif-btn { color: var(--red); }
-
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
         .modal-overlay.show { display: flex; }
         .modal { background: white; border-radius: var(--radius); padding: 2rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
@@ -141,31 +115,26 @@
         .modal .form-group { margin-bottom: 1rem; }
         .modal .btn-group { display: flex; gap: 10px; margin-top: 1.5rem; justify-content: flex-end; }
         .modal-info { background: var(--gray-50); border-radius: var(--radius-sm); padding: 12px 15px; margin-bottom: 15px; font-size: 0.85rem; color: var(--gray-600); border: 1px solid var(--gray-200); line-height: 1.6; }
-
         .empty-state { text-align: center; padding: 40px 20px; color: #888; font-size: 0.9rem; }
         .empty-state i { font-size: 40px; display: block; margin-bottom: 12px; opacity: 0.4; }
         .table-loading { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; gap: 14px; }
         .spinner-ring { width: 40px; height: 40px; border: 4px solid var(--gray-200); border-top: 4px solid var(--primary-blue); border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
-
         .badge-tidak-lengkap { background: #fce8e8; color: var(--red); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-lengkap { background: #e6f8ec; color: var(--green); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-belum { background: #fff3e0; color: var(--orange); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-sudah { background: #e6f8ec; color: var(--green); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-menunggu { background: #fff8e1; color: #b7791f; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; border: 1px dashed #e2c26a; }
-
+        .badge-pr-ruangan { background: #fff3e0; color: #b7791f; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; border: 1px dashed #f0b35c; }
         .cell-empty { color: #cbd5e1; font-style: italic; font-size: 0.75rem; }
         .cell-date { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.78rem; }
-
         .alert { padding: 15px; border-radius: 8px; font-size: 14px; margin-bottom: 15px; display: none; }
         .alert-success { background: #e6f8ec; color: #155724; border: 1px solid #c3e6cb; }
         .alert-error { background: #fce8e8; color: #721c24; border: 1px solid #f5c6cb; }
-
         @media (max-width: 900px) { body { padding: 15px; } .pagination-bar { flex-direction: column; align-items: stretch; } }
     </style>
 </head>
 <body>
-
     <div class="container">
         <div class="top-header">
             <div class="header-title">
@@ -187,8 +156,7 @@
                     <div class="form-grid">
                         <div class="form-group"><label>NO RM <span style="color:red">*</span></label><input type="text" id="noRm" required></div>
                         <div class="form-group"><label>NAMA PASIEN <span style="color:red">*</span></label><input type="text" id="nama" required></div>
-                        <div class="form-group">
-                            <label>RUANGAN <span style="color:red">*</span></label>
+                        <div class="form-group"><label>RUANGAN <span style="color:red">*</span></label>
                             <select id="ruangan" required>
                                 <option value="">-- Pilih Ruangan --</option>
                                 <option value="Mawadah 3">Mawadah 3</option><option value="Rahmah 3">Rahmah 3</option>
@@ -216,10 +184,7 @@
             <div class="card">
                 <div class="card-title"><i class="fa-solid fa-chart-pie"></i> Ringkasan Review (Bulan Ini)</div>
                 <div class="summary-grid">
-                    <div class="summary-total">
-                        <div class="label"><i class="fa-solid fa-users"></i> Total Pasien <span id="summaryRuanganLabel">(Semua Ruangan)</span></div>
-                        <div class="value" id="summaryTotalPasien">0</div>
-                    </div>
+                    <div class="summary-total"><div class="label"><i class="fa-solid fa-users"></i> Total Pasien <span id="summaryRuanganLabel">(Semua Ruangan)</span></div><div class="value" id="summaryTotalPasien">0</div></div>
                     <div class="summary-items" id="summaryItems"></div>
                     <div class="summary-status"><div class="status-title">STATUS PR</div><div id="summaryStatusPRList"></div></div>
                     <div class="summary-status"><div class="status-title">STATUS BERKAS</div><div id="summaryStatusList"></div></div>
@@ -228,14 +193,10 @@
         </div>
 
         <div class="card">
-            <div class="card-title">
-                <i class="fa-solid fa-list"></i> Daftar Data Pasien
-                <span class="title-right" id="titleDataInfo">0 pasien ditampilkan</span>
-            </div>
+            <div class="card-title"><i class="fa-solid fa-list"></i> Daftar Data Pasien <span class="title-right" id="titleDataInfo">0 pasien ditampilkan</span></div>
 
             <div class="filter-bar">
-                <div class="filter-group">
-                    <label>Status PR</label>
+                <div class="filter-group"><label>Status PR</label>
                     <select id="filterStatus">
                         <option value="all">Semua Status</option>
                         <option value="Belum Dikerjakan">Belum Dikerjakan</option>
@@ -243,8 +204,7 @@
                         <option value="Sudah Diverifikasi">Sudah Diverifikasi</option>
                     </select>
                 </div>
-                <div class="filter-group">
-                    <label>Ruangan</label>
+                <div class="filter-group"><label>Ruangan</label>
                     <select id="filterRuangan">
                         <option value="all">Semua Ruangan</option>
                         <option value="Mawadah 3">Mawadah 3</option><option value="Rahmah 3">Rahmah 3</option>
@@ -257,10 +217,7 @@
                         <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
                     </select>
                 </div>
-                <div class="filter-group">
-                    <label>Bulan Pasien Pulang</label>
-                    <input type="month" id="filterBulan" value="">
-                </div>
+                <div class="filter-group"><label>Bulan Pasien Pulang</label><input type="month" id="filterBulan" value=""></div>
                 <button type="button" class="btn-tampil" onclick="applyFilter()"><i class="fa-solid fa-filter"></i> Tampilkan</button>
                 <button type="button" class="btn-export" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
             </div>
@@ -270,14 +227,9 @@
                 <span>Total keseluruhan (bulan ini): <strong id="infoTotalAll">0</strong></span>
             </div>
 
-            <div class="table-wrapper">
-                <div class="table-scroll">
-                    <table id="dataTable">
-                        <thead id="tableHead"></thead>
-                        <tbody id="tbody-data"></tbody>
-                    </table>
-                </div>
-            </div>
+            <div class="table-wrapper"><div class="table-scroll">
+                <table id="dataTable"><thead id="tableHead"></thead><tbody id="tbody-data"></tbody></table>
+            </div></div>
 
             <div class="pagination-bar">
                 <div class="pagination-left">
@@ -298,12 +250,13 @@
     <div class="modal-overlay" id="editModal">
         <div class="modal">
             <div class="modal-header"><h3><i class="fas fa-edit"></i> Kerjakan PR</h3><button class="modal-close" onclick="closeEditModal()">✕</button></div>
-            <div class="modal-info">Isi kelengkapan berkas &amp; petugas. Status berkas baru berubah setelah <strong>Verifikasi PR</strong>.</div>
+            <div class="modal-info">Isi kelengkapan berkas, keterangan PR, &amp; petugas. Status berkas dihitung otomatis dari kelengkapan item.</div>
             <form id="editForm">
                 <input type="hidden" id="editRowIndex"><input type="hidden" id="editSheetName"><input type="hidden" id="editTanggalPulang">
                 <div class="section-divider">Kelengkapan Berkas</div>
                 <div class="item-grid" id="editItems"></div>
                 <div class="form-group" style="margin-top:12px;"><label>Keterangan Tambahan</label><textarea id="editKeteranganUmum"></textarea></div>
+                <div class="form-group" style="margin-top:12px;"><label>Keterangan PR</label><textarea id="editKeteranganPR" placeholder="Catatan dari perawat/petugas ruangan..."></textarea></div>
                 <div class="form-group" style="margin-top:12px;"><label>Tanggal &amp; Jam Dikerjakan <span style="color:red">*</span></label><input type="datetime-local" id="editTglDikerjakan" required></div>
                 <div class="form-group"><label>Petugas yang Mengerjakan <span style="color:red">*</span></label><input type="text" id="editPetugas" required></div>
                 <div class="btn-group">
@@ -361,10 +314,7 @@
                         <option value="Tidak Lengkap">Tidak Lengkap</option>
                     </select>
                 </div>
-                <div class="form-group" id="verifyBerkasTglGroup">
-                    <label>Tanggal &amp; Jam Verifikasi Berkas <span style="color:red">*</span></label>
-                    <input type="datetime-local" id="verifyBerkasTgl" required>
-                </div>
+                <div class="form-group" id="verifyBerkasTglGroup"><label>Tanggal &amp; Jam Verifikasi Berkas <span style="color:red">*</span></label><input type="datetime-local" id="verifyBerkasTgl" required></div>
                 <div class="form-group" id="verifyBerkasPetugasGroup">
                     <label>Petugas yang Verifikasi <span style="color:red">*</span></label>
                     <select id="verifyBerkasPetugas" required>
@@ -433,7 +383,7 @@
     </div>
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbyGh13xRtqfTiSPPEkZwmeYi5oMNvHuxT4IXgGDS0c70ae4pSjWpAdp3wBz18eBNmht/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbyPxDuoQj57YInIK4GWj196otHOg1_S_rIHAkDbFiRY4pG0q7ZJF1neDWIgMZ8wWcV0/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, options: ["TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG"] },
@@ -445,8 +395,7 @@
         ];
 
         let allData = [], filteredData = [], sortedData = [];
-        let alertTimer = null;
-        let currentPage = 1, pageSize = 25, sortField = null, sortDir = 'asc';
+        let alertTimer = null, currentPage = 1, pageSize = 25, sortField = null, sortDir = 'asc';
 
         function showAlert(msg, type = 'success') { const el = document.getElementById('alertBox'); el.textContent = msg; el.className = `alert alert-${type}`; el.style.display = 'block'; if (alertTimer) clearTimeout(alertTimer); alertTimer = setTimeout(() => el.style.display = 'none', 5000); }
         function escapeHtml(str) { if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -455,26 +404,15 @@
         function nowLocalISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
         function hitungDurasi(mulaiStr, selesaiStr) { if (!mulaiStr || !selesaiStr) return ''; const start = new Date(mulaiStr), end = new Date(selesaiStr); if (isNaN(start) || isNaN(end)) return ''; let diff = end - start; if (diff < 0) return '-'; const hari = Math.floor(diff / 86400000); diff -= hari * 86400000; const jam = Math.floor(diff / 3600000); diff -= jam * 3600000; const menit = Math.floor(diff / 60000); if (hari > 0) return `${hari} hari ${jam} jam`; if (jam > 0) return `${jam} jam ${menit} menit`; return `${menit} menit`; }
 
-        function getStatusPR(row) {
-            const verif = row.verifikasiPR || 'Belum Diverifikasi';
-            const statusBerkas = row.statusBerkas || '';
-            if (verif === 'Sudah Diverifikasi') return 'Sudah Diverifikasi';
-            if (statusBerkas === 'Menunggu Verifikasi') return 'Menunggu Verifikasi';
-            if (statusBerkas === 'Tidak Lengkap' || statusBerkas === 'Lengkap') return 'Menunggu Verifikasi';
-            return 'Belum Dikerjakan';
-        }
-        function isVerifBerkas(row) { return !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas || (row.verifikasiBerkas || '') === 'Sudah Diverifikasi'); }
+        function getStatusPR(row) { const verif = row.verifikasiPR || 'Belum Diverifikasi'; const sb = row.statusBerkas || ''; if (verif === 'Sudah Diverifikasi') return 'Sudah Diverifikasi'; if (sb === 'Menunggu Verifikasi') return 'Menunggu Verifikasi'; if (sb === 'Tidak Lengkap' || sb === 'Lengkap') return 'Menunggu Verifikasi'; return 'Belum Dikerjakan'; }
+        function isVerifBerkas(row) { const v = row.verifikasiBerkas || ''; return v === 'Verifikasi Lengkap' || v.indexOf('PR Ruangan') === 0 || !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas); }
         function findRow(rowIndex, sheetName, tanggalPulang) { return allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName && (tanggalPulang ? r.tanggalPulang === tanggalPulang : true)) || allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName); }
 
         function renderItemForm(containerId, itemsData = {}) {
-            const container = document.getElementById(containerId);
-            container.innerHTML = '';
+            const container = document.getElementById(containerId); container.innerHTML = '';
             ITEM_DEFS.forEach(def => {
-                const val = itemsData[def.key] || {};
-                const tipe = (val.tipe || '').toUpperCase();
-                const ket = val.keterangan || '';
-                const div = document.createElement('div');
-                div.className = 'item-card';
+                const val = itemsData[def.key] || {}; const tipe = (val.tipe || '').toUpperCase(); const ket = val.keterangan || '';
+                const div = document.createElement('div'); div.className = 'item-card';
                 div.innerHTML = `
                     <div class="item-title">${def.label}</div>
                     <div class="radio-row">
@@ -485,16 +423,14 @@
                     <select data-item="${def.key}">
                         <option value="">-- Keterangan --</option>
                         ${def.options.map(o => `<option value="${escapeHtml(o)}" ${ket === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
-                    </select>
-                `;
+                    </select>`;
                 container.appendChild(div);
             });
         }
         function collectItemsFromForm(containerId) {
             const items = {};
             ITEM_DEFS.forEach(def => {
-                const radios = document.getElementsByName(`${containerId}_${def.key}`);
-                let tipe = '';
+                const radios = document.getElementsByName(`${containerId}_${def.key}`); let tipe = '';
                 radios.forEach(r => { if (r.checked) tipe = r.value; });
                 const sel = document.querySelector(`#${containerId} select[data-item="${def.key}"]`);
                 items[def.key] = { tipe, keterangan: sel ? sel.value : '' };
@@ -504,32 +440,26 @@
         function validateItems(containerId) {
             const items = collectItemsFromForm(containerId);
             for (const def of ITEM_DEFS) {
-                const val = items[def.key];
-                const tipe = (val.tipe || '').toUpperCase();
-                const ket = (val.keterangan || '').trim();
-                // Item wajib TL/L (Resume)
+                const val = items[def.key]; const tipe = (val.tipe || '').toUpperCase(); const ket = (val.keterangan || '').trim();
                 if (def.tipeWajib) {
                     if (!tipe) { showAlert(`❌ ${def.label}: pilih TL atau L.`, 'error'); return false; }
-                    if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib dipilih saat TL.`, 'error'); return false; }
-                    // L → keterangan opsional
+                    if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
                 } else {
-                    if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib dipilih saat TL.`, 'error'); return false; }
-                    if (!tipe && !ket) { showAlert(`❌ ${def.label}: keterangan wajib dipilih (minimal "TIDAK ADA ...").`, 'error'); return false; }
-                    // L atau kosong+ket → valid
+                    if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
+                    if (!tipe && !ket) { showAlert(`❌ ${def.label}: keterangan wajib (minimal "TIDAK ADA ...").`, 'error'); return false; }
                 }
             }
             return true;
         }
 
         function updateStatsUI() {
-            const totalAll = allData.length;
-            const totalFiltered = filteredData.length;
-            document.getElementById('statTotal').textContent = totalAll;
-            document.getElementById('statDitampilkan').textContent = totalFiltered;
-            document.getElementById('infoTotalAll').textContent = totalAll;
-            document.getElementById('infoTotal').textContent = totalAll;
-            document.getElementById('infoDitampilkan').textContent = totalFiltered;
-            document.getElementById('titleDataInfo').textContent = `${totalFiltered} pasien ditampilkan`;
+            const ta = allData.length, tf = filteredData.length;
+            document.getElementById('statTotal').textContent = ta;
+            document.getElementById('statDitampilkan').textContent = tf;
+            document.getElementById('infoTotalAll').textContent = ta;
+            document.getElementById('infoTotal').textContent = ta;
+            document.getElementById('infoDitampilkan').textContent = tf;
+            document.getElementById('titleDataInfo').textContent = `${tf} pasien ditampilkan`;
         }
 
         function fetchDataPasien(bulan) {
@@ -540,8 +470,7 @@
                 const url = `${API_URL}?action=getDataPasien${bp}&callback=${cb}`;
                 window[cb] = r => { delete window[cb]; document.body.removeChild(script); resolve(r); };
                 script.onerror = () => { delete window[cb]; document.body.removeChild(script); reject(new Error("Network error")); };
-                script.src = url;
-                document.body.appendChild(script);
+                script.src = url; document.body.appendChild(script);
             });
         }
 
@@ -551,28 +480,20 @@
             const bulan = document.getElementById('filterBulan').value || '';
             try {
                 const res = await fetchDataPasien(bulan);
-                if (res.success) {
-                    allData = res.data || [];
-                    if (bulan) allData = allData.filter(r => String(r.tanggalPulang || '').startsWith(bulan));
-                    currentPage = 1;
-                    applyFilter();
-                } else showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
+                if (res.success) { allData = res.data || []; if (bulan) allData = allData.filter(r => String(r.tanggalPulang || '').startsWith(bulan)); currentPage = 1; applyFilter(); }
+                else showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
             } catch (err) { showAlert('❌ Gagal koneksi: ' + err.message, 'error'); }
         }
 
         function applyFilter() {
-            const sf = document.getElementById('filterStatus').value;
-            const rf = document.getElementById('filterRuangan').value;
+            const sf = document.getElementById('filterStatus').value, rf = document.getElementById('filterRuangan').value;
             filteredData = allData.filter(item => {
                 const s = getStatusPR(item);
                 if (sf !== 'all' && s !== sf) return false;
                 if (rf !== 'all' && String(item.ruangan || '') !== rf) return false;
                 return true;
             });
-            currentPage = 1;
-            updateStatsUI();
-            renderSummary(filteredData, rf);
-            applySortAndRender();
+            currentPage = 1; updateStatsUI(); renderSummary(filteredData, rf); applySortAndRender();
         }
 
         function renderSummary(data, ruanganFilter) {
@@ -580,10 +501,7 @@
             document.getElementById('summaryRuanganLabel').textContent = ruanganFilter === 'all' ? '(Semua Ruangan)' : `(${ruanganFilter})`;
             document.getElementById('summaryItems').innerHTML = ITEM_DEFS.map(def => {
                 let l = 0, tl = 0;
-                data.forEach(row => {
-                    const v = row.items && row.items[def.key] ? (row.items[def.key].tipe || '').toUpperCase() : '';
-                    if (v === 'L') l++; else if (v === 'TL') tl++;
-                });
+                data.forEach(row => { const v = row.items && row.items[def.key] ? (row.items[def.key].tipe || '').toUpperCase() : ''; if (v === 'L') l++; else if (v === 'TL') tl++; });
                 return `<div class="summary-item"><div class="item-title">${def.label.toUpperCase()}</div><div class="item-counts"><span class="count-pill l">L: ${l}</span><span class="count-pill tl">TL: ${tl}</span></div></div>`;
             }).join('');
             let cb = 0, cm = 0, cs = 0;
@@ -592,8 +510,7 @@
                 <div class="status-row"><span class="status-label">Belum Dikerjakan</span><span class="status-val">${cb}</span></div>
                 <div class="status-row"><span class="status-label">Menunggu Verifikasi</span><span class="status-val">${cm}</span></div>
                 <div class="status-row"><span class="status-label">Sudah Diverifikasi</span><span class="status-val">${cs}</span></div>`;
-            const statusDefs = ['Menunggu Verifikasi', 'Lengkap', 'Tidak Lengkap'];
-            const sc = {}; statusDefs.forEach(s => sc[s] = 0);
+            const statusDefs = ['Menunggu Verifikasi', 'Lengkap', 'Tidak Lengkap']; const sc = {}; statusDefs.forEach(s => sc[s] = 0);
             data.forEach(row => { const s = row.statusBerkas || 'Menunggu Verifikasi'; sc[s] = (sc[s] || 0) + 1; });
             const list = document.getElementById('summaryStatusList'); list.innerHTML = '';
             Object.keys(sc).sort().forEach(s => { const el = document.createElement('div'); el.className = 'status-row'; el.innerHTML = `<span class="status-label">${escapeHtml(s)}</span><span class="status-val">${sc[s]}</span>`; list.appendChild(el); });
@@ -625,8 +542,7 @@
 
         function renderTableHeader() {
             const thead = document.getElementById('tableHead');
-            let r1 = `<tr>
-                <th rowspan="2">AKSI</th><th rowspan="2">NO</th>
+            let r1 = `<tr><th rowspan="2">AKSI</th><th rowspan="2">NO</th>
                 <th rowspan="2" class="sortable" data-sort="noRm" onclick="sortBy('noRm')">NO RM</th>
                 <th rowspan="2" class="sortable" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
                 <th rowspan="2" class="sortable" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN</th>
@@ -638,9 +554,8 @@
             r1 += `<th rowspan="2">KETERANGAN</th>
                 <th rowspan="2" class="sortable" data-sort="statusBerkas" onclick="sortBy('statusBerkas')">STATUS BERKAS</th>
                 <th rowspan="2">LAMA WAKTU PENYETORAN</th>
-                <th colspan="6" class="pr-parent">PR RUANGAN</th>
-                <th colspan="3" class="verif-parent">VERIFIKASI</th>
-            </tr>`;
+                <th colspan="7" class="pr-parent">PR RUANGAN</th>
+                <th colspan="3" class="verif-parent">VERIFIKASI</th></tr>`;
             let r2 = `<tr>`;
             ITEM_DEFS.forEach(() => { r2 += `<th class="item-child">TL</th><th class="item-child">L</th><th class="item-child">KET</th>`; });
             r2 += `
@@ -648,19 +563,18 @@
                 <th class="pr-child sortable" data-sort="tglDikerjakan" onclick="sortBy('tglDikerjakan')">TGL DIKERJAKAN</th>
                 <th class="pr-child">LAMA WAKTU MENGERJAKAN PR</th>
                 <th class="pr-child">PETUGAS MENGERJAKAN</th>
+                <th class="pr-child">KETERANGAN PR</th>
                 <th class="pr-child sortable" data-sort="ruanganPR" onclick="sortBy('ruanganPR')">RUANGAN PR</th>
                 <th class="pr-child">VERIFIKASI PR</th>
                 <th class="verif-child">VERIFIKASI BERKAS</th>
                 <th class="verif-child sortable" data-sort="tglVerifikasi" onclick="sortBy('tglVerifikasi')">TGL VERIFIKASI</th>
-                <th class="verif-child">PETUGAS VERIFIKASI</th>
-            </tr>`;
+                <th class="verif-child">PETUGAS VERIFIKASI</th></tr>`;
             thead.innerHTML = r1 + r2;
         }
 
         function renderTable(data, startIndex) {
-            const tbody = document.getElementById('tbody-data');
-            tbody.innerHTML = '';
-            const totalCols = 9 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 6 + 3;
+            const tbody = document.getElementById('tbody-data'); tbody.innerHTML = '';
+            const totalCols = 9 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 7 + 3;
             if (!data || data.length === 0) { tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`; return; }
             data.forEach((row, index) => {
                 const tr = document.createElement('tr');
@@ -671,26 +585,31 @@
                 if (statusBerkas === 'Tidak Lengkap') statusBadge = '<span class="badge-tidak-lengkap">Tidak Lengkap</span>';
                 else if (statusBerkas === 'Lengkap') statusBadge = '<span class="badge-lengkap">Lengkap</span>';
                 else statusBadge = '<span class="badge-menunggu">Menunggu Verifikasi</span>';
+
                 const verifPRBadge = (row.verifikasiPR || '') === 'Sudah Diverifikasi' ? '<span class="badge-sudah">Sudah Diverifikasi</span>' : '<span class="badge-belum">Belum Diverifikasi</span>';
-                const verifBerkasDone = isVerifBerkas(row);
-                const verifBerkasBadge = verifBerkasDone ? '<span class="badge-sudah">Sudah Diverifikasi</span>' : '<span class="badge-belum">Belum Diverifikasi</span>';
+
+                // Badge Verifikasi Berkas
+                const vb = row.verifikasiBerkas || 'Belum Diverifikasi';
+                let verifBerkasBadge;
+                if (vb === 'Verifikasi Lengkap') verifBerkasBadge = '<span class="badge-sudah">Verifikasi Lengkap</span>';
+                else if (vb.indexOf('PR Ruangan') === 0) verifBerkasBadge = `<span class="badge-pr-ruangan">${escapeHtml(vb)}</span>`;
+                else verifBerkasBadge = '<span class="badge-belum">Belum Diverifikasi</span>';
 
                 const rowIndex = row.rowIndex, sheetName = row.sheetName || '', tp = row.tanggalPulang || '';
                 if (!rowIndex) return;
+
+                const verifBerkasDone = isVerifBerkas(row);
 
                 let actionMenu = '';
                 if (statusPR !== 'Sudah Diverifikasi') {
                     actionMenu += `<button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-edit"></i> Kerjakan PR</button>`;
                 }
-                // Buat PR — muncul kalau belum ada PR (statusBerkas = Menunggu Verifikasi) atau setelah Tidak Lengkap
                 if (statusPR !== 'Sudah Diverifikasi' && (statusBerkas === 'Menunggu Verifikasi' || statusBerkas === 'Tidak Lengkap')) {
                     actionMenu += `<button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>`;
                 }
-                // Verifikasi PR — muncul kalau sudah Buat PR (final) & belum diverifikasi PR
                 if ((statusBerkas === 'Lengkap' || statusBerkas === 'Tidak Lengkap') && statusPR !== 'Sudah Diverifikasi') {
                     actionMenu += `<button class="review-btn" onclick="openReviewModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-check-circle"></i> Verifikasi PR</button>`;
                 }
-                // Verifikasi Berkas / Batal Verifikasi Berkas
                 if (!verifBerkasDone) {
                     actionMenu += `<button class="verifyberkas-btn" onclick="openVerifyBerkasModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-file-signature"></i> Verifikasi Berkas</button>`;
                 } else {
@@ -701,8 +620,7 @@
                 let itemCells = '';
                 ITEM_DEFS.forEach(def => {
                     const val = row.items && row.items[def.key] ? row.items[def.key] : {};
-                    const tipe = (val.tipe || '').toUpperCase();
-                    const ket = val.keterangan || '';
+                    const tipe = (val.tipe || '').toUpperCase(); const ket = val.keterangan || '';
                     itemCells += `<td><input type="checkbox" ${tipe === 'TL' ? 'checked' : ''} disabled></td><td><input type="checkbox" ${tipe === 'L' ? 'checked' : ''} disabled></td><td class="ket-cell">${ket ? escapeHtml(ket) : '<span class="cell-empty">-</span>'}</td>`;
                 });
 
@@ -711,6 +629,7 @@
                 const tglPembuatanPR = row.tglPembuatanPR ? `<span class="cell-date">${escapeHtml(formatDateTime(row.tglPembuatanPR))}</span>` : '<span class="cell-empty">-</span>';
                 const tglDik = row.tglDikerjakan ? `<span class="cell-date">${escapeHtml(formatDateTime(row.tglDikerjakan))}</span>` : '<span class="cell-empty">-</span>';
                 const petMeng = row.petugasMengerjakan ? escapeHtml(row.petugasMengerjakan) : '<span class="cell-empty">-</span>';
+                const ketPR = row.keteranganPR ? `<div class="ket-cell">${escapeHtml(row.keteranganPR)}</div>` : '<span class="cell-empty">-</span>';
                 const ruangPR = row.ruanganPR ? escapeHtml(row.ruanganPR) : '<span class="cell-empty">-</span>';
                 const tglVer = row.tglVerifikasi ? `<span class="cell-date">${escapeHtml(formatDateTime(row.tglVerifikasi))}</span>` : '<span class="cell-empty">-</span>';
                 const petVer = row.petugasVerifikasi ? escapeHtml(row.petugasVerifikasi) : '<span class="cell-empty">-</span>';
@@ -723,38 +642,24 @@
                         <button class="action-btn" onclick="toggleDropdown('drop-${gi}', this)">Aksi <i class="fas fa-caret-down"></i></button>
                         <div class="dropdown-content" id="drop-${gi}">${actionMenu}</div>
                     </div></td>
-                    <td>${gi + 1}</td>
-                    <td><strong>${escapeHtml(row.noRm || '')}</strong></td>
+                    <td>${gi + 1}</td><td><strong>${escapeHtml(row.noRm || '')}</strong></td>
                     <td class="text-left">${escapeHtml(row.ruangan || '')}</td>
                     <td class="text-left">${escapeHtml(row.nama || '')}</td>
                     <td class="text-left">${escapeHtml(row.penjamin || '')}</td>
                     <td class="text-left">${escapeHtml(row.dpjp || '')}</td>
-                    <td>${tglPul}</td>
-                    <td>${tglSetor}</td>
+                    <td>${tglPul}</td><td>${tglSetor}</td>
                     ${itemCells}
-                    <td>${ketUmum}</td>
-                    <td>${statusBadge}</td>
+                    <td>${ketUmum}</td><td>${statusBadge}</td>
                     <td>${durasiSetor ? `<span class="cell-date">${escapeHtml(durasiSetor)}</span>` : '<span class="cell-empty">-</span>'}</td>
-                    <td>${tglPembuatanPR}</td>
-                    <td>${tglDik}</td>
+                    <td>${tglPembuatanPR}</td><td>${tglDik}</td>
                     <td>${durasiKerja ? `<span class="cell-date">${escapeHtml(durasiKerja)}</span>` : '<span class="cell-empty">-</span>'}</td>
-                    <td>${petMeng}</td>
-                    <td>${ruangPR}</td>
-                    <td>${verifPRBadge}</td>
-                    <td>${verifBerkasBadge}</td>
-                    <td>${tglVer}</td>
-                    <td>${petVer}</td>
-                `;
+                    <td>${petMeng}</td><td>${ketPR}</td><td>${ruangPR}</td><td>${verifPRBadge}</td><td>${verifBerkasBadge}</td>
+                    <td>${tglVer}</td><td>${petVer}</td>`;
                 tbody.appendChild(tr);
             });
         }
 
-        function toggleDropdown(id) {
-            const drop = document.getElementById(id);
-            const isOpen = drop && drop.classList.contains('show');
-            document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show'));
-            if (drop && !isOpen) drop.classList.add('show');
-        }
+        function toggleDropdown(id) { const drop = document.getElementById(id); const isOpen = drop && drop.classList.contains('show'); document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show')); if (drop && !isOpen) drop.classList.add('show'); }
         document.addEventListener('click', e => { if (!e.target.closest('.action-dropdown')) document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show')); });
 
         // ==================== MODAL KERJAKAN PR ====================
@@ -766,20 +671,21 @@
             document.getElementById('editTglDikerjakan').value = row.tglDikerjakan || nowLocalISO();
             document.getElementById('editPetugas').value = row.petugasMengerjakan || '';
             document.getElementById('editKeteranganUmum').value = row.keteranganUmum || '';
+            document.getElementById('editKeteranganPR').value = row.keteranganPR || '';
             renderItemForm('editItems', row.items || {});
             document.getElementById('editModal').classList.add('show');
         }
         function closeEditModal() { document.getElementById('editModal').classList.remove('show'); }
 
         document.getElementById('editForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            if (!validateItems('editItems')) return;
+            e.preventDefault(); if (!validateItems('editItems')) return;
             const items = collectItemsFromForm('editItems');
             const payload = {
                 rowIndex: parseInt(document.getElementById('editRowIndex').value),
                 sheetName: document.getElementById('editSheetName').value,
                 tanggalPulang: document.getElementById('editTanggalPulang').value,
                 items, keteranganUmum: document.getElementById('editKeteranganUmum').value.trim(),
+                keteranganPR: document.getElementById('editKeteranganPR').value.trim(),
                 tglDikerjakan: document.getElementById('editTglDikerjakan').value,
                 petugasMengerjakan: document.getElementById('editPetugas').value.trim()
             };
@@ -797,9 +703,11 @@
             document.getElementById('reviewRowIndex').value = rowIndex;
             document.getElementById('reviewSheetName').value = sheetName || '';
             document.getElementById('reviewTanggalPulang').value = tp;
-            document.getElementById('reviewInfoBox').innerHTML = `Verifikasi PR untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>Status Berkas saat ini: <strong>${escapeHtml(row.statusBerkas || '-')}</strong>`;
-            const resumeVal = (row.items && row.items.resume ? row.items.resume.tipe : '') || '';
-            document.getElementById('reviewStatusBerkas').value = resumeVal === 'L' ? 'Lengkap' : resumeVal === 'TL' ? 'Tidak Lengkap' : '';
+            document.getElementById('reviewInfoBox').innerHTML =
+                `Verifikasi PR untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>` +
+                `Status Berkas saat ini: <strong>${escapeHtml(row.statusBerkas || '-')}</strong><br>` +
+                `Keterangan PR: <strong>${escapeHtml(row.keteranganPR || '-')}</strong>`;
+            document.getElementById('reviewStatusBerkas').value = row.statusBerkas || '';
             document.getElementById('reviewTglVerifikasi').value = nowLocalISO();
             document.getElementById('reviewPetugas').value = '';
             document.getElementById('reviewModal').classList.add('show');
@@ -842,8 +750,7 @@
 
         function toggleVerifyBerkasFields() {
             const status = document.getElementById('verifyBerkasStatus').value;
-            const isLengkap = status === 'Lengkap';
-            const isTidak = status === 'Tidak Lengkap';
+            const isLengkap = status === 'Lengkap'; const isTidak = status === 'Tidak Lengkap';
             document.getElementById('verifyBerkasTglGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('verifyBerkasPetugasGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('verifyBerkasTgl').required = isLengkap;
@@ -872,10 +779,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkas", record: payload }) });
                 const json = await res.json();
-                if (json.success) {
-                    showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) tersimpan.', 'success');
-                    closeVerifyBerkasModal(); await loadData();
-                } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
+                if (json.success) { showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) tersimpan.', 'success'); closeVerifyBerkasModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         });
 
@@ -920,8 +824,7 @@
 
         // ==================== SUBMIT FORM ====================
         document.getElementById('pasienForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            if (!validateItems('formItems')) return;
+            e.preventDefault(); if (!validateItems('formItems')) return;
             const items = collectItemsFromForm('formItems');
             const data = {
                 noRm: document.getElementById('noRm').value.trim(),
@@ -947,12 +850,12 @@
             if (!sortedData.length) { showAlert('❌ Tidak ada data.', 'error'); return; }
             const headers = ['No','No RM','Ruangan','Nama Pasien','Penjamin','DPJP','Tanggal Pasien Pulang','Tanggal Setor DRM'];
             ITEM_DEFS.forEach(def => headers.push(def.label + ' TL', def.label + ' L', def.label + ' KET'));
-            headers.push('Keterangan','Status Berkas','Lama Waktu Penyetoran','Tgl Pembuatan PR','Tgl Dikerjakan','Lama Waktu Mengerjakan PR','Petugas Mengerjakan','Ruangan PR','Verifikasi PR','Verifikasi Berkas','Tgl Verifikasi','Petugas Verifikasi');
+            headers.push('Keterangan','Status Berkas','Lama Waktu Penyetoran','Tgl Pembuatan PR','Tgl Dikerjakan','Lama Waktu Mengerjakan PR','Petugas Mengerjakan','Keterangan PR','Ruangan PR','Verifikasi PR','Verifikasi Berkas','Tgl Verifikasi','Petugas Verifikasi');
             const rows = [headers];
             sortedData.forEach((row, idx) => {
                 const r = [idx + 1, row.noRm || '', row.ruangan || '', row.nama || '', row.penjamin || '', row.dpjp || '', row.tanggalPulang ? formatDate(row.tanggalPulang) : '', row.tanggalSetor ? formatDate(row.tanggalSetor) : ''];
                 ITEM_DEFS.forEach(def => { const val = row.items && row.items[def.key] ? row.items[def.key] : {}; const tipe = (val.tipe || '').toUpperCase(); r.push(tipe === 'TL' ? 'TL' : '', tipe === 'L' ? 'L' : '', val.keterangan || ''); });
-                r.push(row.keteranganUmum || '', row.statusBerkas || '', hitungDurasi(row.tanggalPulang, row.tanggalSetor) || '', row.tglPembuatanPR ? formatDateTime(row.tglPembuatanPR) : '', row.tglDikerjakan ? formatDateTime(row.tglDikerjakan) : '', hitungDurasi(row.createdAt, row.tglDikerjakan) || '', row.petugasMengerjakan || '', row.ruanganPR || '', row.verifikasiPR || '', isVerifBerkas(row) ? 'Sudah Diverifikasi' : 'Belum Diverifikasi', row.tglVerifikasi ? formatDateTime(row.tglVerifikasi) : '', row.petugasVerifikasi || '');
+                r.push(row.keteranganUmum || '', row.statusBerkas || '', hitungDurasi(row.tanggalPulang, row.tanggalSetor) || '', row.tglPembuatanPR ? formatDateTime(row.tglPembuatanPR) : '', row.tglDikerjakan ? formatDateTime(row.tglDikerjakan) : '', hitungDurasi(row.createdAt, row.tglDikerjakan) || '', row.petugasMengerjakan || '', row.keteranganPR || '', row.ruanganPR || '', row.verifikasiPR || '', row.verifikasiBerkas || '', row.tglVerifikasi ? formatDateTime(row.tglVerifikasi) : '', row.petugasVerifikasi || '');
                 rows.push(r);
             });
             const ws = XLSX.utils.aoa_to_sheet(rows); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Data Resume');
