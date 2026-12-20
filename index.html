@@ -108,6 +108,7 @@
         .dropdown-content .buatpr-btn { color: var(--orange); }
         .dropdown-content .verifyberkas-btn { color: #0f766e; }
         .dropdown-content .batalverif-btn { color: var(--red); }
+        .dropdown-content .riwayat-btn { color: #7c3aed; }
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
         .modal-overlay.show { display: flex; }
         .modal { background: white; border-radius: var(--radius); padding: 2rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
@@ -117,6 +118,10 @@
         .modal .form-group { margin-bottom: 1rem; }
         .modal .btn-group { display: flex; gap: 10px; margin-top: 1.5rem; justify-content: flex-end; }
         .modal-info { background: var(--gray-50); border-radius: var(--radius-sm); padding: 12px 15px; margin-bottom: 15px; font-size: 0.85rem; color: var(--gray-600); border: 1px solid var(--gray-200); line-height: 1.6; }
+        .riwayat-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .riwayat-table td { padding: 8px 10px; border-bottom: 1px solid var(--gray-100); text-align: left; }
+        .riwayat-table td:first-child { font-weight: 600; color: var(--gray-600); width: 40%; }
+        .riwayat-table td:last-child { color: var(--gray-800); }
         .empty-state { text-align: center; padding: 40px 20px; color: #888; font-size: 0.9rem; }
         .empty-state i { font-size: 40px; display: block; margin-bottom: 12px; opacity: 0.4; }
         .table-loading { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; gap: 14px; }
@@ -261,7 +266,7 @@
         </div>
     </div>
 
-    <!-- MODAL KERJAKAN PR (disederhanakan) -->
+    <!-- MODAL KERJAKAN PR -->
     <div class="modal-overlay" id="editModal">
         <div class="modal">
             <div class="modal-header"><h3><i class="fas fa-edit"></i> Kerjakan PR</h3><button class="modal-close" onclick="closeEditModal()">✕</button></div>
@@ -281,7 +286,7 @@
                 <div class="form-group"><label>Petugas yang Mengerjakan <span style="color:red">*</span></label><input type="text" id="editPetugas" required></div>
                 <div class="btn-group">
                     <button type="button" class="btn-outline" onclick="closeEditModal()">Batal</button>
-                    <button type="submit" class="btn-success"><i class="fas fa-save"></i> Simpan</button>
+                    <button type="submit" class="btn-success" id="btnEditSubmit"><i class="fas fa-save"></i> Simpan</button>
                 </div>
             </form>
         </div>
@@ -454,8 +459,19 @@
         </div>
     </div>
 
+    <!-- MODAL RIWAYAT PR -->
+    <div class="modal-overlay" id="riwayatModal">
+        <div class="modal">
+            <div class="modal-header"><h3><i class="fas fa-history"></i> Riwayat PR</h3><button class="modal-close" onclick="closeRiwayatModal()">✕</button></div>
+            <div id="riwayatContent"></div>
+            <div class="btn-group">
+                <button type="button" class="btn-outline" onclick="closeRiwayatModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbyiEUnRmoOHuou-A1phUF7LVATuAIq4Meqy38NUj6LtkBKSavwBCIrqWTOlqsJ_oe8/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbzmZIl7Ajbi-fqlF8ioSkVcSpsR_f83CAynSkHeLnOqd75rYXzzFXJhIE6sA8xOkup8/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG"] },
@@ -468,7 +484,7 @@
 
         let allData = [], filteredData = [], sortedData = [];
         let alertTimer = null, currentPage = 1, pageSize = 25, sortField = null, sortDir = 'asc';
-        let selectedRows = new Map(); // key = rowIndex|sheetName|tanggalPulang -> row
+        let selectedRows = new Map();
 
         function showAlert(msg, type = 'success') { const el = document.getElementById('alertBox'); el.textContent = msg; el.className = `alert alert-${type}`; el.style.display = 'block'; if (alertTimer) clearTimeout(alertTimer); alertTimer = setTimeout(() => el.style.display = 'none', 5000); }
         function escapeHtml(str) { if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -661,16 +677,11 @@
             const checks = document.querySelectorAll('.row-check');
             checks.forEach(c => {
                 c.checked = cb.checked;
-                if (cb.checked) {
-                    const r = JSON.parse(c.dataset.row);
-                    selectedRows.set(rowKey(r), r);
-                } else {
-                    const r = JSON.parse(c.dataset.row);
-                    selectedRows.delete(rowKey(r));
-                }
+                const r = JSON.parse(c.dataset.row);
+                if (cb.checked) selectedRows.set(rowKey(r), r);
+                else selectedRows.delete(rowKey(r));
             });
         }
-
         function toggleRowCheck(cb) {
             const r = JSON.parse(cb.dataset.row);
             if (cb.checked) selectedRows.set(rowKey(r), r);
@@ -708,22 +719,17 @@
 
                 const verifBerkasDone = isVerifBerkas(row);
 
+                // Semua tombol selalu muncul
                 let actionMenu = '';
-                if (statusPR !== 'Sudah Diverifikasi' && statusPR !== 'Tidak Ada PR') {
-                    actionMenu += `<button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-edit"></i> Kerjakan PR</button>`;
-                }
-                if (statusPR !== 'Sudah Diverifikasi' && statusPR !== 'Tidak Ada PR' && (statusBerkas === 'Menunggu Verifikasi' || statusBerkas === 'Tidak Lengkap')) {
-                    actionMenu += `<button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>`;
-                }
-                if ((statusBerkas === 'Lengkap' || statusBerkas === 'Tidak Lengkap') && statusPR !== 'Sudah Diverifikasi' && statusPR !== 'Tidak Ada PR') {
-                    actionMenu += `<button class="review-btn" onclick="openReviewModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-check-circle"></i> Verifikasi PR</button>`;
-                }
+                actionMenu += `<button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-edit"></i> Kerjakan PR</button>`;
+                actionMenu += `<button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>`;
+                actionMenu += `<button class="review-btn" onclick="openReviewModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-check-circle"></i> Verifikasi PR</button>`;
                 if (!verifBerkasDone) {
                     actionMenu += `<button class="verifyberkas-btn" onclick="openVerifyBerkasModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-file-signature"></i> Verifikasi Berkas</button>`;
                 } else {
                     actionMenu += `<button class="batalverif-btn" onclick="batalVerifikasiBerkas(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-times-circle"></i> Batal Verifikasi Berkas</button>`;
                 }
-                if (actionMenu === '') actionMenu = `<span style="color:#888; font-size:0.75rem; font-style:italic; padding:6px 12px; display:inline-block;">✔ Selesai</span>`;
+                actionMenu += `<button class="riwayat-btn" onclick="openRiwayatModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-history"></i> Riwayat PR</button>`;
 
                 let itemCells = '';
                 ITEM_DEFS.forEach(def => {
@@ -774,7 +780,7 @@
         function toggleDropdown(id) { const drop = document.getElementById(id); const isOpen = drop && drop.classList.contains('show'); document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show')); if (drop && !isOpen) drop.classList.add('show'); }
         document.addEventListener('click', e => { if (!e.target.closest('.action-dropdown')) document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show')); });
 
-        // ==================== MODAL KERJAKAN PR (disederhanakan) ====================
+        // ==================== MODAL KERJAKAN PR ====================
         function openEditModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
             document.getElementById('editRowIndex').value = rowIndex;
@@ -783,7 +789,6 @@
             document.getElementById('editTglDikerjakan').value = row.tglDikerjakan || nowLocalISO();
             document.getElementById('editPetugas').value = row.petugasMengerjakan || '';
             document.getElementById('editKeteranganPR').value = row.keteranganPR || '';
-            // Status Berkas: kalau sebelumnya Tidak Lengkap -> Belum Lengkap; kalau Lengkap -> Sudah Lengkap
             const sb = row.statusBerkas || '';
             document.getElementById('editStatusBerkas').value = sb === 'Lengkap' ? 'Sudah Lengkap' : sb === 'Tidak Lengkap' ? 'Belum Lengkap' : '';
             document.getElementById('editModal').classList.add('show');
@@ -792,6 +797,8 @@
 
         document.getElementById('editForm').addEventListener('submit', async function(e) {
             e.preventDefault();
+            const btn = document.getElementById('btnEditSubmit'); const orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             const payload = {
                 rowIndex: parseInt(document.getElementById('editRowIndex').value),
                 sheetName: document.getElementById('editSheetName').value,
@@ -806,6 +813,7 @@
                 const json = await res.json();
                 if (json.success) { showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success'); closeEditModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
         // ==================== MODAL VERIFIKASI PR ====================
@@ -828,6 +836,8 @@
 
         document.getElementById('reviewForm').addEventListener('submit', async function(e) {
             e.preventDefault();
+            const btn = document.getElementById('btnReviewSubmit'); const orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memverifikasi...';
             const payload = {
                 rowIndex: parseInt(document.getElementById('reviewRowIndex').value),
                 sheetName: document.getElementById('reviewSheetName').value,
@@ -841,6 +851,7 @@
                 const json = await res.json();
                 if (json.success) { showAlert('✅ Verifikasi PR berhasil!', 'success'); closeReviewModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal verifikasi'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
         // ==================== MODAL VERIFIKASI BERKAS ====================
@@ -855,7 +866,6 @@
             document.getElementById('verifyBerkasTgl').value = nowLocalISO();
             document.getElementById('verifyBerkasPetugas').value = '';
             document.getElementById('verifyBerkasRuangan').value = row.ruanganPR || row.ruangan || '';
-            // render item form (untuk kemungkinan pilih Tidak Lengkap)
             renderItemForm('verifyBerkasItems', row.items || {});
             document.getElementById('verifyBerkasKeteranganPR').value = row.keteranganPR || '';
             toggleVerifyBerkasFields();
@@ -897,11 +907,14 @@
                 payload.items = collectItemsFromForm('verifyBerkasItems');
                 payload.keteranganPR = document.getElementById('verifyBerkasKeteranganPR').value.trim();
             }
+            const btn = document.getElementById('btnVerifyBerkasSubmit'); const orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkas", record: payload }) });
                 const json = await res.json();
                 if (json.success) { showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success'); closeVerifyBerkasModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
         async function batalVerifikasiBerkas(rowIndex, sheetName, tanggalPulang) {
@@ -954,6 +967,8 @@
                 }
                 records.push(rec);
             });
+            const btn = document.getElementById('btnMassalSubmit'); const orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkasMassal", records }) });
                 const json = await res.json();
@@ -964,6 +979,7 @@
                     await loadData();
                 } else showAlert('❌ ' + (json.error || 'Gagal proses massal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
         // ==================== MODAL BUAT PR ====================
@@ -981,6 +997,8 @@
 
         document.getElementById('buatPrForm').addEventListener('submit', async function(e) {
             e.preventDefault();
+            const btn = document.getElementById('btnBuatPrSubmit'); const orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             const payload = {
                 rowIndex: parseInt(document.getElementById('buatPrRowIndex').value),
                 sheetName: document.getElementById('buatPrSheetName').value,
@@ -993,7 +1011,26 @@
                 const json = await res.json();
                 if (json.success) { showAlert('✅ PR berhasil dibuat!', 'success'); closeBuatPrModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal simpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = orig; }
         });
+
+        // ==================== MODAL RIWAYAT PR ====================
+        function openRiwayatModal(rowIndex, sheetName, tanggalPulang) {
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            document.getElementById('riwayatContent').innerHTML = `
+                <div class="modal-info"><strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})</div>
+                <table class="riwayat-table">
+                    <tr><td>Tgl Pembuatan PR</td><td>${row.tglPembuatanPR ? formatDateTime(row.tglPembuatanPR) : '-'}</td></tr>
+                    <tr><td>Ruangan PR</td><td>${escapeHtml(row.ruanganPR || '-')}</td></tr>
+                    <tr><td>Keterangan PR</td><td>${escapeHtml(row.keteranganPR || '-')}</td></tr>
+                    <tr><td>Petugas Mengerjakan</td><td>${escapeHtml(row.petugasMengerjakan || '-')}</td></tr>
+                    <tr><td>Tgl Dikerjakan</td><td>${row.tglDikerjakan ? formatDateTime(row.tglDikerjakan) : '-'}</td></tr>
+                    <tr><td>Tgl Verifikasi PR</td><td>${row.tglVerifikasi ? formatDateTime(row.tglVerifikasi) : '-'}</td></tr>
+                    <tr><td>Petugas Verifikasi PR</td><td>${escapeHtml(row.petugasVerifikasi || '-')}</td></tr>
+                </table>`;
+            document.getElementById('riwayatModal').classList.add('show');
+        }
+        function closeRiwayatModal() { document.getElementById('riwayatModal').classList.remove('show'); }
 
         // ==================== SUBMIT FORM ====================
         document.getElementById('pasienForm').addEventListener('submit', async function(e) {
