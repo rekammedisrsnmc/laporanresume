@@ -314,14 +314,15 @@
                         <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
                     </select>
                 </div>
-                <div class="filter-group"><label>Mode Filter Tanggal Pulang</label>
+                <div class="filter-group"><label>Pilih Filter</label>
                     <select id="filterMode" onchange="toggleFilterMode()">
+                        <option value="">-- Pilih Filter --</option>
                         <option value="bulan">Per Bulan</option>
                         <option value="hari">Per Hari</option>
                         <option value="rentang">Rentang Tanggal</option>
                     </select>
                 </div>
-                <div class="filter-group filter-mode-wrap active" id="filterBulanWrap">
+                <div class="filter-group filter-mode-wrap" id="filterBulanWrap">
                     <label>Bulan Pasien Pulang</label>
                     <input type="month" id="filterBulan" value="">
                 </div>
@@ -1725,7 +1726,6 @@
             if (!row) return;
             const riwayat = row.riwayatPR || [];
 
-            // Susun semua PR: riwayat lama + PR saat ini (kalau ada)
             let semua = riwayat.slice();
             if (row.tglPembuatanPR || row.ruanganPR) {
                 semua.push({
@@ -1861,9 +1861,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             renderItemForm('formItems');
             renderTableHeader();
-            const now = new Date();
-            document.getElementById('filterBulan').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-            toggleFilterMode();
+            toggleFilterMode(); // default: mode kosong → semua input tanggal hidden
             loadData();
             startRealtimeRefresh();
         });
