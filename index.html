@@ -9,7 +9,16 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <style>
-        :root { --primary-blue: #1355b6; --bg-light: #f4f7fb; --text-main: #333; --text-muted: #888; --white: #fff; --border-color: #e0e0e0; --green: #28a745; --red: #dc3545; --orange: #fd7e14; --gray-50: #f8fafc; --gray-100: #eef2f7; --gray-200: #e2e8f0; --gray-300: #cbd5e1; --gray-400: #94a3b8; --gray-500: #64748b; --gray-600: #475569; --gray-700: #334155; --gray-800: #1e293b; --shadow-lg: 0 10px 40px rgba(0,0,0,0.12); --radius: 12px; --radius-sm: 8px; }
+        :root {
+            --primary-blue: #1355b6; --bg-light: #f4f7fb;
+            --text-main: #333; --text-muted: #888; --white: #fff;
+            --border-color: #e0e0e0; --green: #28a745; --red: #dc3545; --orange: #fd7e14;
+            --gray-50: #f8fafc; --gray-100: #eef2f7; --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1; --gray-400: #94a3b8; --gray-500: #64748b;
+            --gray-600: #475569; --gray-700: #334155; --gray-800: #1e293b;
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --radius: 12px; --radius-sm: 8px;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
         body { background: var(--bg-light); color: var(--text-main); min-height: 100vh; padding: 20px 30px; }
         .container { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
@@ -19,17 +28,27 @@
         .header-stats { display: flex; gap: 10px; flex-wrap: wrap; }
         .stat-badge { background: #fff; border: 1px solid var(--gray-200); border-radius: 999px; padding: 6px 14px; font-size: 0.78rem; font-weight: 600; color: var(--gray-600); display: inline-flex; align-items: center; gap: 6px; }
         .stat-badge strong { color: var(--primary-blue); }
+
         .card { background: var(--white); border-radius: var(--radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4; }
         .card-title { font-size: 16px; font-weight: 600; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eef0f4; }
         .card-title .title-right { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--gray-500); }
+
         .top-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
         @media (max-width: 1024px) { .top-grid { grid-template-columns: 1fr; } }
+
         .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.25rem; }
         .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
         .form-group label { font-weight: 600; font-size: 0.82rem; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
-        .form-group input, .form-group select, .form-group textarea { padding: 10px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.9rem; background: #fafbfc; color: var(--gray-800); width: 100%; outline: none; }
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+            font-size: 0.9rem; background: #fafbfc; color: var(--gray-800); width: 100%; outline: none;
+        }
         .form-group textarea { resize: vertical; min-height: 60px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 3px rgba(19,85,182,0.1); }
+        @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
         .section-divider { font-size: 0.85rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 10px; padding-bottom: 8px; border-bottom: 2px solid #e6f0fa; }
+
         .item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
         .item-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; }
         .item-card .item-title { font-size: 0.78rem; font-weight: 700; color: var(--gray-700); text-transform: uppercase; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--gray-200); }
@@ -37,21 +56,44 @@
         .radio-row label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--gray-700); }
         .radio-row input[type="radio"] { accent-color: var(--primary-blue); }
         .item-card select { width: 100%; padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.82rem; background: #fafbfc; outline: none; }
+
         .btn-submit { background: var(--primary-blue); color: var(--white); border: none; padding: 11px 24px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-submit:hover:not(:disabled) { background: #0e4394; }
         .btn-submit:disabled { background: #a0bce6; cursor: not-allowed; }
+
         .btn-outline { background: transparent; color: var(--gray-600); border: 1px solid var(--gray-300); padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-outline:hover { background: var(--gray-50); }
+
         .btn-success { background: var(--green); color: white; border: none; padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-success:hover:not(:disabled) { background: #1e8449; }
         .btn-success:disabled { background: #a3d9b1; cursor: not-allowed; }
+
         .btn-danger { background: var(--red); color: white; border: none; padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
         .btn-danger:hover { background: #b02a37; }
+        .btn-danger:disabled { background: #e8a0a6; cursor: not-allowed; }
+
         .btn-tampil { background: var(--primary-blue); color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-tampil:hover:not(:disabled) { background: #0e4394; }
+        .btn-tampil:disabled { background: #a0bce6; cursor: not-allowed; }
+
         .btn-export { background: #0f766e; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-export:hover { background: #0b5d56; }
+
         .btn-massal { background: #7c3aed; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-massal:hover:not(:disabled) { background: #6d28d9; }
+        .btn-massal:disabled { background: #c4b5fd; cursor: not-allowed; }
+
         .btn-massal-pr { background: #d97706; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-massal-pr:hover:not(:disabled) { background: #b45309; }
+        .btn-massal-pr:disabled { background: #fcd34d; cursor: not-allowed; }
+
         .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 15px; padding: 12px 15px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); }
         .filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.25rem; }
         .filter-bar label { font-weight: 600; font-size: 0.7rem; color: var(--gray-600); text-transform: uppercase; }
         .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.85rem; outline: none; background: #fff; min-width: 170px; }
+        .filter-mode-wrap { display: none; }
+        .filter-mode-wrap.active { display: flex; flex-direction: column; gap: 0.25rem; }
+
         .summary-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         .summary-total { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 14px 16px; }
         .summary-total .label { font-size: 0.75rem; color: var(--gray-500); font-weight: 600; margin-bottom: 4px; }
@@ -69,8 +111,12 @@
         .summary-status { background: #eaf3fb; border: 1px solid #cfe1f5; border-radius: var(--radius-sm); padding: 12px 14px; }
         .summary-status .status-title { font-size: 0.68rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; margin-bottom: 8px; }
         .status-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.78rem; color: var(--gray-700); }
+        .status-row .status-label { font-weight: 600; }
+        .status-row .status-val { font-weight: 700; color: var(--gray-800); }
+
         .table-info-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 8px 12px; background: #eef4ff; border: 1px solid #d6e4ff; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--gray-600); }
         .table-info-bar strong { color: var(--primary-blue); }
+
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
         .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 550px; }
         table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8rem; }
@@ -93,16 +139,20 @@
         td input[type="checkbox"] { width: 16px; height: 16px; cursor: not-allowed; accent-color: var(--primary-blue); }
         td input[type="checkbox"].row-check { cursor: pointer; }
         .ket-cell { font-size: 0.72rem; color: var(--gray-600); max-width: 140px; text-align: left; white-space: normal; line-height: 1.3; }
+
         .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.82rem; color: var(--gray-600); }
         .pagination-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .pagination-left select { padding: 5px 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.8rem; background: #fff; outline: none; }
         .pagination-right { display: flex; align-items: center; gap: 8px; }
         .page-btn { background: #fff; border: 1px solid var(--gray-300); color: var(--gray-700); padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .page-btn:hover:not(:disabled) { background: var(--gray-100); }
         .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .page-info { font-size: 0.82rem; color: var(--gray-600); font-weight: 600; margin: 0 4px; }
+
         .action-dropdown { position: relative; display: inline-block; }
         .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 6px 12px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 6px; }
-        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 220px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
+        .action-btn:hover { background: var(--gray-200); }
+        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 230px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
         .dropdown-content.show { display: block; }
         .dropdown-content button { width: 100%; padding: 10px 16px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.82rem; display: flex; align-items: center; gap: 8px; }
         .dropdown-content button:hover { background: var(--gray-50); }
@@ -114,29 +164,36 @@
         .dropdown-content .riwayat-btn { color: #7c3aed; }
         .dropdown-content .editdata-btn { color: var(--primary-blue); }
         .dropdown-content .hapus-btn { color: var(--red); }
+
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
         .modal-overlay.show { display: flex; }
         .modal { background: white; border-radius: var(--radius); padding: 2rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
         .modal-header h3 { font-size: 1.25rem; color: var(--primary-blue); display: flex; align-items: center; gap: 0.5rem; }
         .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-400); padding: 4px 8px; border-radius: 8px; }
+        .modal-close:hover { color: var(--gray-600); background: var(--gray-100); }
         .modal .form-group { margin-bottom: 1rem; }
         .modal .btn-group { display: flex; gap: 10px; margin-top: 1.5rem; justify-content: flex-end; }
         .modal-info { background: var(--gray-50); border-radius: var(--radius-sm); padding: 12px 15px; margin-bottom: 15px; font-size: 0.85rem; color: var(--gray-600); border: 1px solid var(--gray-200); line-height: 1.6; }
+        .modal-info strong { color: var(--gray-800); }
+
         .confirm-box { text-align: center; padding: 0.5rem 0; }
         .confirm-box .icon { font-size: 3.5rem; margin-bottom: 0.75rem; color: var(--red); }
         .confirm-box h3 { color: var(--gray-800); margin-bottom: 0.75rem; }
         .confirm-box p { color: var(--gray-600); margin-bottom: 0.5rem; font-size: 0.9rem; }
         .confirm-box .btn-group { justify-content: center; margin-top: 1.5rem; display: flex; gap: 10px; }
+
         .riwayat-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-        .riwayat-table th { background: var(--gray-100); padding: 8px 6px; font-size: 0.68rem; text-transform: uppercase; text-align: center; border: 1px solid var(--gray-200); }
+        .riwayat-table th { background: var(--gray-100); padding: 8px 6px; font-size: 0.68rem; text-transform: uppercase; text-align: center; border: 1px solid var(--gray-200); white-space: nowrap; }
         .riwayat-table td { padding: 6px 8px; border: 1px solid var(--gray-100); font-size: 0.78rem; vertical-align: top; text-align: left; }
         .riwayat-table .cell-center { text-align: center; }
+
         .empty-state { text-align: center; padding: 40px 20px; color: #888; font-size: 0.9rem; }
         .empty-state i { font-size: 40px; display: block; margin-bottom: 12px; opacity: 0.4; }
         .table-loading { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; gap: 14px; }
         .spinner-ring { width: 40px; height: 40px; border: 4px solid var(--gray-200); border-top: 4px solid var(--primary-blue); border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
+
         .badge-tidak-lengkap { background: #fce8e8; color: var(--red); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-lengkap { background: #e6f8ec; color: var(--green); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-belum { background: #fff3e0; color: var(--orange); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
@@ -146,18 +203,24 @@
         .badge-tidak-ada-pr { background: #e0e7ff; color: #3730a3; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-sisa { background: #e6f8ec; color: #1e7e34; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
         .badge-lebih { background: #fce8e8; color: #b02a37; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+
         .cell-empty { color: #cbd5e1; font-style: italic; font-size: 0.75rem; }
         .cell-date { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.78rem; }
+
         .alert { padding: 15px; border-radius: 8px; font-size: 14px; margin-bottom: 15px; display: none; }
         .alert-success { background: #e6f8ec; color: #155724; border: 1px solid #c3e6cb; }
         .alert-error { background: #fce8e8; color: #721c24; border: 1px solid #f5c6cb; }
+
         .check-all-label { font-size: 0.7rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; }
-        .filter-mode-wrap { display: none; }
-        .filter-mode-wrap.active { display: flex; flex-direction: column; gap: 0.25rem; }
-        @media (max-width: 900px) { body { padding: 15px; } .pagination-bar { flex-direction: column; align-items: stretch; } }
+
+        @media (max-width: 900px) {
+            body { padding: 15px; }
+            .pagination-bar { flex-direction: column; align-items: stretch; }
+        }
     </style>
 </head>
 <body>
+
     <div class="container">
         <div class="top-header">
             <div class="header-title">
@@ -279,8 +342,8 @@
 
                 <button type="button" class="btn-tampil" id="btnTampilkan" onclick="loadDataWithFilter()"><i class="fa-solid fa-filter"></i> Tampilkan</button>
                 <button type="button" class="btn-export" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
-                <button type="button" class="btn-massal" onclick="openVerifBerkasMassal()"><i class="fa-solid fa-layer-group"></i> Verifikasi Berkas Terpilih</button>
-                <button type="button" class="btn-massal-pr" onclick="openBuatPrMassal()"><i class="fa-solid fa-paper-plane"></i> Kirim PR Terpilih</button>
+                <button type="button" class="btn-massal" id="btnVerifMassal" onclick="openVerifBerkasMassal()"><i class="fa-solid fa-layer-group"></i> Verifikasi Berkas Terpilih</button>
+                <button type="button" class="btn-massal-pr" id="btnKirimPRMassal" onclick="openBuatPrMassal()"><i class="fa-solid fa-paper-plane"></i> Kirim PR Terpilih</button>
             </div>
 
             <div class="table-info-bar">
@@ -638,7 +701,8 @@
             </div>
         </div>
     </div>
-        <script>
+
+    <script>
         const API_URL = "https://script.google.com/macros/s/AKfycbx3X6l42t5EIKKHvhc0mj7a5W6kXHOL9rutYSYeuC5ahQ32VPEoz9tujDqwkuwun7w/exec";
 
         const ITEM_DEFS = [
@@ -655,12 +719,60 @@
         let selectedRows = new Map();
         let timerRealtime = null;
 
-        function showAlert(msg, type = 'success') { const el = document.getElementById('alertBox'); el.textContent = msg; el.className = `alert alert-${type}`; el.style.display = 'block'; if (alertTimer) clearTimeout(alertTimer); alertTimer = setTimeout(() => el.style.display = 'none', 5000); }
-        function escapeHtml(str) { if (!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-        function formatDate(val) { if (!val) return ''; const s = String(val); let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[3]}/${m[2]}/${m[1]}`; const d = new Date(s); if (!isNaN(d)) return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; return s; }
-        function formatDateTime(val) { if (!val) return ''; const s = String(val); let m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/); if (m) return `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}`; m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[3]}/${m[2]}/${m[1]} 00:00`; const d = new Date(s); if (!isNaN(d)) return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; return s; }
-        function nowLocalISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; }
-        function hitungDurasi(mulaiStr, selesaiStr) { if (!mulaiStr || !selesaiStr) return ''; const start = new Date(mulaiStr), end = new Date(selesaiStr); if (isNaN(start) || isNaN(end)) return ''; let diff = end - start; if (diff < 0) return '-'; const hari = Math.floor(diff / 86400000); diff -= hari * 86400000; const jam = Math.floor(diff / 3600000); diff -= jam * 3600000; const menit = Math.floor(diff / 60000); if (hari > 0) return `${hari} hari ${jam} jam`; if (jam > 0) return `${jam} jam ${menit} menit`; return `${menit} menit`; }
+        function showAlert(msg, type = 'success') {
+            const el = document.getElementById('alertBox');
+            el.textContent = msg;
+            el.className = `alert alert-${type}`;
+            el.style.display = 'block';
+            if (alertTimer) clearTimeout(alertTimer);
+            alertTimer = setTimeout(() => el.style.display = 'none', 5000);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        }
+
+        function formatDate(val) {
+            if (!val) return '';
+            const s = String(val);
+            let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+            const d = new Date(s);
+            if (!isNaN(d)) return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+            return s;
+        }
+
+        function formatDateTime(val) {
+            if (!val) return '';
+            const s = String(val);
+            let m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+            if (m) return `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}`;
+            m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) return `${m[3]}/${m[2]}/${m[1]} 00:00`;
+            const d = new Date(s);
+            if (!isNaN(d)) return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+            return s;
+        }
+
+        function nowLocalISO() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+        }
+
+        function hitungDurasi(mulaiStr, selesaiStr) {
+            if (!mulaiStr || !selesaiStr) return '';
+            const start = new Date(mulaiStr), end = new Date(selesaiStr);
+            if (isNaN(start) || isNaN(end)) return '';
+            let diff = end - start;
+            if (diff < 0) return '-';
+            const hari = Math.floor(diff / 86400000); diff -= hari * 86400000;
+            const jam = Math.floor(diff / 3600000); diff -= jam * 3600000;
+            const menit = Math.floor(diff / 60000);
+            if (hari > 0) return `${hari} hari ${jam} jam`;
+            if (jam > 0) return `${jam} jam ${menit} menit`;
+            return `${menit} menit`;
+        }
 
         // Hitung mundur / overtime dari batas 48 jam
         function hitungLamaMengerjakanPR(row) {
@@ -668,11 +780,11 @@
             if (!basis) return { teks: '', cls: 'cell-empty' };
             const start = new Date(basis);
             if (isNaN(start)) return { teks: '', cls: 'cell-empty' };
-            const batas = new Date(start.getTime() + 48 * 3600 * 1000); // +48 jam
+            const batas = new Date(start.getTime() + 48 * 3600 * 1000);
             const selesai = row.tglDikerjakan ? new Date(row.tglDikerjakan) : new Date();
             if (isNaN(selesai)) return { teks: '', cls: 'cell-empty' };
 
-            const diff = batas - selesai; // positif = masih sisa, negatif = sudah lebih
+            const diff = batas - selesai;
             const abs = Math.abs(diff);
             const hari = Math.floor(abs / 86400000);
             const jam = Math.floor((abs % 86400000) / 3600000);
@@ -690,6 +802,7 @@
         }
 
         function rowKey(row) { return `${row.rowIndex}|${row.sheetName}|${row.tanggalPulang}`; }
+
         function getStatusPR(row) {
             const verif = row.verifikasiPR || 'Belum Diverifikasi';
             if (verif === 'Tidak Ada PR') return 'Tidak Ada PR';
@@ -699,14 +812,27 @@
             if (sb === 'Tidak Lengkap' || sb === 'Lengkap') return 'Menunggu Verifikasi';
             return 'Belum Dikerjakan';
         }
-        function isVerifBerkas(row) { const v = row.verifikasiBerkas || ''; return v === 'Verifikasi Lengkap' || v.indexOf('PR Ruangan') === 0 || !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas); }
-        function findRow(rowIndex, sheetName, tanggalPulang) { return allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName && (tanggalPulang ? r.tanggalPulang === tanggalPulang : true)) || allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName); }
+
+        function isVerifBerkas(row) {
+            const v = row.verifikasiBerkas || '';
+            return v === 'Verifikasi Lengkap' || v.indexOf('PR Ruangan') === 0 || !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas);
+        }
+
+        function findRow(rowIndex, sheetName, tanggalPulang) {
+            return allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName &&
+                (tanggalPulang ? r.tanggalPulang === tanggalPulang : true))
+                || allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName);
+        }
 
         function renderItemForm(containerId, itemsData = {}) {
-            const container = document.getElementById(containerId); container.innerHTML = '';
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
             ITEM_DEFS.forEach(def => {
-                const val = itemsData[def.key] || {}; const tipe = (val.tipe || '').toUpperCase(); const ket = val.keterangan || '';
-                const div = document.createElement('div'); div.className = 'item-card';
+                const val = itemsData[def.key] || {};
+                const tipe = (val.tipe || '').toUpperCase();
+                const ket = val.keterangan || '';
+                const div = document.createElement('div');
+                div.className = 'item-card';
                 div.innerHTML = `
                     <div class="item-title">${def.label}</div>
                     <div class="radio-row">
@@ -721,20 +847,25 @@
                 container.appendChild(div);
             });
         }
+
         function collectItemsFromForm(containerId) {
             const items = {};
             ITEM_DEFS.forEach(def => {
-                const radios = document.getElementsByName(`${containerId}_${def.key}`); let tipe = '';
+                const radios = document.getElementsByName(`${containerId}_${def.key}`);
+                let tipe = '';
                 radios.forEach(r => { if (r.checked) tipe = r.value; });
                 const sel = document.querySelector(`#${containerId} select[data-item="${def.key}"]`);
                 items[def.key] = { tipe, keterangan: sel ? sel.value : '' };
             });
             return items;
         }
+
         function validateItems(containerId) {
             const items = collectItemsFromForm(containerId);
             for (const def of ITEM_DEFS) {
-                const val = items[def.key]; const tipe = (val.tipe || '').toUpperCase(); const ket = (val.keterangan || '').trim();
+                const val = items[def.key];
+                const tipe = (val.tipe || '').toUpperCase();
+                const ket = (val.keterangan || '').trim();
                 if (def.tipeWajib) {
                     if (!tipe) { showAlert(`❌ ${def.label}: pilih TL atau L.`, 'error'); return false; }
                     if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
@@ -775,13 +906,17 @@
                 const url = `${API_URL}?action=getDataPasien${qs}&callback=${cb}`;
                 window[cb] = r => { delete window[cb]; document.body.removeChild(script); resolve(r); };
                 script.onerror = () => { delete window[cb]; document.body.removeChild(script); reject(new Error("Network error")); };
-                script.src = url; document.body.appendChild(script);
+                script.src = url;
+                document.body.appendChild(script);
             });
         }
 
         async function loadDataWithFilter() {
-            const btn = document.getElementById('btnTampilkan'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat...';
+            const btn = document.getElementById('btnTampilkan');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat...';
+
             const mode = document.getElementById('filterMode').value;
             const params = {};
             if (mode === 'bulan') params.bulan = document.getElementById('filterBulan').value || '';
@@ -790,30 +925,42 @@
                 params.dari = document.getElementById('filterDari').value || '';
                 params.sampai = document.getElementById('filterSampai').value || '';
             }
+
             const tbody = document.getElementById('tbody-data');
             tbody.innerHTML = `<tr><td colspan="45"><div class="table-loading"><div class="spinner-ring"></div><div class="loading-msg">Memuat data...</div></div></td></tr>`;
+
             try {
                 const res = await fetchDataPasien(params);
                 if (res.success) {
                     allData = res.data || [];
                     currentPage = 1;
                     applyFilter();
-                } else showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
-            } catch (err) { showAlert('❌ Gagal koneksi: ' + err.message, 'error'); }
-            finally { btn.disabled = false; btn.innerHTML = orig; }
+                } else {
+                    showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
+                }
+            } catch (err) {
+                showAlert('❌ Gagal koneksi: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = orig;
+            }
         }
 
         async function loadData() { await loadDataWithFilter(); }
 
         function applyFilter() {
-            const sf = document.getElementById('filterStatus').value, rf = document.getElementById('filterRuangan').value;
+            const sf = document.getElementById('filterStatus').value;
+            const rf = document.getElementById('filterRuangan').value;
             filteredData = allData.filter(item => {
                 const s = getStatusPR(item);
                 if (sf !== 'all' && s !== sf) return false;
                 if (rf !== 'all' && String(item.ruangan || '') !== rf) return false;
                 return true;
             });
-            currentPage = 1; updateStatsUI(); renderSummary(filteredData, rf); applySortAndRender();
+            currentPage = 1;
+            updateStatsUI();
+            renderSummary(filteredData, rf);
+            applySortAndRender();
         }
 
         function renderSummary(data, ruanganFilter) {
@@ -821,45 +968,113 @@
             document.getElementById('summaryRuanganLabel').textContent = ruanganFilter === 'all' ? '(Semua Ruangan)' : `(${ruanganFilter})`;
             document.getElementById('summaryItems').innerHTML = ITEM_DEFS.map(def => {
                 let l = 0, tl = 0;
-                data.forEach(row => { const v = row.items && row.items[def.key] ? (row.items[def.key].tipe || '').toUpperCase() : ''; if (v === 'L') l++; else if (v === 'TL') tl++; });
+                data.forEach(row => {
+                    const v = row.items && row.items[def.key] ? (row.items[def.key].tipe || '').toUpperCase() : '';
+                    if (v === 'L') l++;
+                    else if (v === 'TL') tl++;
+                });
                 return `<div class="summary-item"><div class="item-title">${def.label.toUpperCase()}</div><div class="item-counts"><span class="count-pill l">L: ${l}</span><span class="count-pill tl">TL: ${tl}</span></div></div>`;
             }).join('');
+
             let cb = 0, cm = 0, cs = 0, ctap = 0;
-            data.forEach(row => { const s = getStatusPR(row); if (s === 'Belum Dikerjakan') cb++; else if (s === 'Menunggu Verifikasi') cm++; else if (s === 'Sudah Diverifikasi') cs++; else if (s === 'Tidak Ada PR') ctap++; });
+            data.forEach(row => {
+                const s = getStatusPR(row);
+                if (s === 'Belum Dikerjakan') cb++;
+                else if (s === 'Menunggu Verifikasi') cm++;
+                else if (s === 'Sudah Diverifikasi') cs++;
+                else if (s === 'Tidak Ada PR') ctap++;
+            });
             document.getElementById('summaryStatusPRList').innerHTML = `
                 <div class="status-row"><span class="status-label">Belum Dikerjakan</span><span class="status-val">${cb}</span></div>
                 <div class="status-row"><span class="status-label">Menunggu Verifikasi</span><span class="status-val">${cm}</span></div>
                 <div class="status-row"><span class="status-label">Sudah Diverifikasi</span><span class="status-val">${cs}</span></div>
                 <div class="status-row"><span class="status-label">Tidak Ada PR</span><span class="status-val">${ctap}</span></div>`;
-            const statusDefs = ['Menunggu Verifikasi', 'Lengkap', 'Tidak Lengkap']; const sc = {}; statusDefs.forEach(s => sc[s] = 0);
-            data.forEach(row => { const s = row.statusBerkasSaatIni || row.statusBerkas || 'Menunggu Verifikasi'; sc[s] = (sc[s] || 0) + 1; });
-            const list = document.getElementById('summaryStatusList'); list.innerHTML = '';
-            Object.keys(sc).sort().forEach(s => { const el = document.createElement('div'); el.className = 'status-row'; el.innerHTML = `<span class="status-label">${escapeHtml(s)}</span><span class="status-val">${sc[s]}</span>`; list.appendChild(el); });
+
+            const statusDefs = ['Menunggu Verifikasi', 'Lengkap', 'Tidak Lengkap'];
+            const sc = {};
+            statusDefs.forEach(s => sc[s] = 0);
+            data.forEach(row => {
+                const s = row.statusBerkasSaatIni || row.statusBerkas || 'Menunggu Verifikasi';
+                sc[s] = (sc[s] || 0) + 1;
+            });
+            const list = document.getElementById('summaryStatusList');
+            list.innerHTML = '';
+            Object.keys(sc).sort().forEach(s => {
+                const el = document.createElement('div');
+                el.className = 'status-row';
+                el.innerHTML = `<span class="status-label">${escapeHtml(s)}</span><span class="status-val">${sc[s]}</span>`;
+                list.appendChild(el);
+            });
         }
 
-        function sortBy(field) { if (sortField === field) sortDir = sortDir === 'asc' ? 'desc' : 'asc'; else { sortField = field; sortDir = 'asc'; } applySortAndRender(); }
+        function sortBy(field) {
+            if (sortField === field) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+            else { sortField = field; sortDir = 'asc'; }
+            applySortAndRender();
+        }
+
         function applySortAndRender() {
             const arr = filteredData.slice();
-            if (sortField) arr.sort((a, b) => { let va = String(a[sortField] || '').toLowerCase(), vb = String(b[sortField] || '').toLowerCase(); if (va < vb) return sortDir === 'asc' ? -1 : 1; if (va > vb) return sortDir === 'asc' ? 1 : -1; return 0; });
-            sortedData = arr; renderTablePaginated();
+            if (sortField) {
+                arr.sort((a, b) => {
+                    let va = String(a[sortField] || '').toLowerCase();
+                    let vb = String(b[sortField] || '').toLowerCase();
+                    if (va < vb) return sortDir === 'asc' ? -1 : 1;
+                    if (va > vb) return sortDir === 'asc' ? 1 : -1;
+                    return 0;
+                });
+            }
+            sortedData = arr;
+            renderTablePaginated();
         }
+
         function renderTablePaginated() {
-            const total = sortedData.length; const isAll = pageSize === 'all';
+            const total = sortedData.length;
+            const isAll = pageSize === 'all';
             const totalPages = isAll ? 1 : Math.max(1, Math.ceil(total / pageSize));
             if (currentPage > totalPages) currentPage = totalPages;
             let pageData, start = 0;
-            if (isAll) pageData = sortedData.slice(); else { start = (currentPage - 1) * pageSize; pageData = sortedData.slice(start, start + pageSize); }
-            renderTable(pageData, start); renderPagination(total, totalPages, isAll);
+            if (isAll) pageData = sortedData.slice();
+            else { start = (currentPage - 1) * pageSize; pageData = sortedData.slice(start, start + pageSize); }
+            renderTable(pageData, start);
+            renderPagination(total, totalPages, isAll);
         }
+
         function renderPagination(total, totalPages, isAll) {
             document.getElementById('paginationTotalInfo').textContent = `Total ${total} baris`;
-            const ctrl = document.getElementById('paginationControls'); ctrl.innerHTML = '';
-            if (isAll || totalPages <= 1) { const info = document.createElement('span'); info.className = 'page-info'; info.textContent = isAll ? 'Menampilkan semua baris' : 'Hal 1 / 1'; ctrl.appendChild(info); return; }
-            const bp = document.createElement('button'); bp.type = 'button'; bp.className = 'page-btn'; bp.innerHTML = '<i class="fa-solid fa-angle-left"></i> Prev'; bp.disabled = currentPage === 1; bp.onclick = () => { if (currentPage > 1) { currentPage--; renderTablePaginated(); } }; ctrl.appendChild(bp);
-            const info = document.createElement('span'); info.className = 'page-info'; info.textContent = `Hal ${currentPage} / ${totalPages}`; ctrl.appendChild(info);
-            const bn = document.createElement('button'); bn.type = 'button'; bn.className = 'page-btn'; bn.innerHTML = 'Next <i class="fa-solid fa-angle-right"></i>'; bn.disabled = currentPage === totalPages; bn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderTablePaginated(); } }; ctrl.appendChild(bn);
+            const ctrl = document.getElementById('paginationControls');
+            ctrl.innerHTML = '';
+            if (isAll || totalPages <= 1) {
+                const info = document.createElement('span');
+                info.className = 'page-info';
+                info.textContent = isAll ? 'Menampilkan semua baris' : 'Hal 1 / 1';
+                ctrl.appendChild(info);
+                return;
+            }
+            const bp = document.createElement('button');
+            bp.type = 'button'; bp.className = 'page-btn';
+            bp.innerHTML = '<i class="fa-solid fa-angle-left"></i> Prev';
+            bp.disabled = currentPage === 1;
+            bp.onclick = () => { if (currentPage > 1) { currentPage--; renderTablePaginated(); } };
+            ctrl.appendChild(bp);
+            const info = document.createElement('span');
+            info.className = 'page-info';
+            info.textContent = `Hal ${currentPage} / ${totalPages}`;
+            ctrl.appendChild(info);
+            const bn = document.createElement('button');
+            bn.type = 'button'; bn.className = 'page-btn';
+            bn.innerHTML = 'Next <i class="fa-solid fa-angle-right"></i>';
+            bn.disabled = currentPage === totalPages;
+            bn.onclick = () => { if (currentPage < totalPages) { currentPage++; renderTablePaginated(); } };
+            ctrl.appendChild(bn);
         }
-        function changePageSize() { const v = document.getElementById('pageSize').value; pageSize = v === 'all' ? 'all' : (parseInt(v) || 25); currentPage = 1; renderTablePaginated(); }
+
+        function changePageSize() {
+            const v = document.getElementById('pageSize').value;
+            pageSize = v === 'all' ? 'all' : (parseInt(v) || 25);
+            currentPage = 1;
+            renderTablePaginated();
+        }
 
         function renderTableHeader() {
             const thead = document.getElementById('tableHead');
@@ -906,6 +1121,7 @@
                 else selectedRows.delete(rowKey(r));
             });
         }
+
         function toggleRowCheck(cb) {
             const r = JSON.parse(cb.dataset.row);
             if (cb.checked) selectedRows.set(rowKey(r), r);
@@ -913,9 +1129,13 @@
         }
 
         function renderTable(data, startIndex) {
-            const tbody = document.getElementById('tbody-data'); tbody.innerHTML = '';
+            const tbody = document.getElementById('tbody-data');
+            tbody.innerHTML = '';
             const totalCols = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4;
-            if (!data || data.length === 0) { tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`; return; }
+            if (!data || data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`;
+                return;
+            }
             data.forEach((row, index) => {
                 const tr = document.createElement('tr');
                 const gi = startIndex + index;
@@ -966,7 +1186,8 @@
                 let itemCells = '';
                 ITEM_DEFS.forEach(def => {
                     const val = row.items && row.items[def.key] ? row.items[def.key] : {};
-                    const tipe = (val.tipe || '').toUpperCase(); const ket = val.keterangan || '';
+                    const tipe = (val.tipe || '').toUpperCase();
+                    const ket = val.keterangan || '';
                     itemCells += `<td><input type="checkbox" ${tipe === 'TL' ? 'checked' : ''} disabled></td><td><input type="checkbox" ${tipe === 'L' ? 'checked' : ''} disabled></td><td class="ket-cell">${ket ? escapeHtml(ket) : '<span class="cell-empty">-</span>'}</td>`;
                 });
 
@@ -1013,12 +1234,23 @@
             });
         }
 
-        function toggleDropdown(id) { const drop = document.getElementById(id); const isOpen = drop && drop.classList.contains('show'); document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show')); if (drop && !isOpen) drop.classList.add('show'); }
-        document.addEventListener('click', e => { if (!e.target.closest('.action-dropdown')) document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show')); });
+        function toggleDropdown(id) {
+            const drop = document.getElementById(id);
+            const isOpen = drop && drop.classList.contains('show');
+            document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show'));
+            if (drop && !isOpen) drop.classList.add('show');
+        }
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.action-dropdown')) {
+                document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show'));
+            }
+        });
 
         // ==================== MODAL KERJAKAN PR ====================
         function openEditModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang);
+            if (!row) return;
             document.getElementById('editRowIndex').value = rowIndex;
             document.getElementById('editSheetName').value = sheetName || '';
             document.getElementById('editTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
@@ -1033,8 +1265,10 @@
 
         document.getElementById('editForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const btn = document.getElementById('btnEditSubmit'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+            const btn = document.getElementById('btnEditSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             const payload = {
                 rowIndex: parseInt(document.getElementById('editRowIndex').value),
                 sheetName: document.getElementById('editSheetName').value,
@@ -1045,16 +1279,25 @@
                 statusBerkasPilihan: document.getElementById('editStatusBerkas').value
             };
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "editDataPasien", record: payload }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "editDataPasien", record: payload })
+                });
                 const json = await res.json();
-                if (json.success) { showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success'); closeEditModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
+                if (json.success) {
+                    showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success');
+                    closeEditModal();
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
         // ==================== MODAL EDIT DATA DASAR ====================
         function openEditDataDasarModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang);
+            if (!row) return;
             document.getElementById('eddRowIndex').value = rowIndex;
             document.getElementById('eddSheetName').value = sheetName || '';
             document.getElementById('eddTanggalPulangLama').value = row.tanggalPulang || tanggalPulang || '';
@@ -1072,8 +1315,10 @@
 
         document.getElementById('editDataDasarForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const btn = document.getElementById('btnEditDataDasarSubmit'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+            const btn = document.getElementById('btnEditDataDasarSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             const payload = {
                 rowIndex: parseInt(document.getElementById('eddRowIndex').value),
                 sheetName: document.getElementById('eddSheetName').value,
@@ -1088,16 +1333,25 @@
                 keteranganUmum: document.getElementById('eddKeteranganUmum').value.trim()
             };
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "editDataDasar", record: payload }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "editDataDasar", record: payload })
+                });
                 const json = await res.json();
-                if (json.success) { showAlert('✅ Data berhasil diupdate!', 'success'); closeEditDataDasarModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
+                if (json.success) {
+                    showAlert('✅ Data berhasil diupdate!', 'success');
+                    closeEditDataDasarModal();
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
         // ==================== MODAL HAPUS DATA ====================
         function openHapusDataModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang);
+            if (!row) return;
             document.getElementById('hapusRowIndex').value = rowIndex;
             document.getElementById('hapusSheetName').value = sheetName || '';
             document.getElementById('hapusTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
@@ -1108,24 +1362,35 @@
         function closeHapusDataModal() { document.getElementById('hapusDataModal').classList.remove('show'); }
 
         async function prosesHapusData() {
-            const btn = document.getElementById('btnHapusDataSubmit'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
+            const btn = document.getElementById('btnHapusDataSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
             const payload = {
                 rowIndex: parseInt(document.getElementById('hapusRowIndex').value),
                 sheetName: document.getElementById('hapusSheetName').value,
                 tanggalPulang: document.getElementById('hapusTanggalPulang').value
             };
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "hapusData", record: payload }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "hapusData", record: payload })
+                });
                 const json = await res.json();
-                if (json.success) { showAlert('✅ Data berhasil dihapus!', 'success'); closeHapusDataModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal hapus'), 'error');
+                if (json.success) {
+                    showAlert('✅ Data berhasil dihapus!', 'success');
+                    closeHapusDataModal();
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal hapus'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         }
 
         // ==================== MODAL VERIFIKASI PR ====================
         function openReviewModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang);
+            if (!row) return;
             const tp = row.tanggalPulang || tanggalPulang || '';
             document.getElementById('reviewRowIndex').value = rowIndex;
             document.getElementById('reviewSheetName').value = sheetName || '';
@@ -1174,24 +1439,37 @@
                 payload.catatanPR = document.getElementById('reviewCatatanPR').value.trim();
                 payload.keteranganPR = document.getElementById('reviewKeteranganPR').value.trim();
             }
-            const btn = document.getElementById('btnReviewSubmit'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memverifikasi...';
+            const btn = document.getElementById('btnReviewSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memverifikasi...';
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "reviewPR", record: payload }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "reviewPR", record: payload })
+                });
                 const json = await res.json();
-                if (json.success) { showAlert('✅ Verifikasi PR berhasil!', 'success'); closeReviewModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal verifikasi'), 'error');
+                if (json.success) {
+                    showAlert('✅ Verifikasi PR berhasil!', 'success');
+                    closeReviewModal();
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal verifikasi'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
         // ==================== MODAL VERIFIKASI BERKAS ====================
         function openVerifyBerkasModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang);
+            if (!row) return;
             const tp = row.tanggalPulang || tanggalPulang || '';
             document.getElementById('verifyBerkasRowIndex').value = rowIndex;
             document.getElementById('verifyBerkasSheetName').value = sheetName || '';
             document.getElementById('verifyBerkasTanggalPulang').value = tp;
-            document.getElementById('verifyBerkasInfoBox').innerHTML = `Verifikasi Berkas untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>Status Berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong>`;
+            document.getElementById('verifyBerkasInfoBox').innerHTML =
+                `Verifikasi Berkas untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>` +
+                `Status Berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong>`;
             document.getElementById('verifyBerkasStatus').value = '';
             document.getElementById('verifyBerkasTgl').value = nowLocalISO();
             document.getElementById('verifyBerkasPetugas').value = '';
@@ -1205,7 +1483,8 @@
 
         function toggleVerifyBerkasFields() {
             const status = document.getElementById('verifyBerkasStatus').value;
-            const isLengkap = status === 'Lengkap'; const isTidak = status === 'Tidak Lengkap';
+            const isLengkap = status === 'Lengkap';
+            const isTidak = status === 'Tidak Lengkap';
             document.getElementById('verifyBerkasTglGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('verifyBerkasPetugasGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('verifyBerkasTgl').required = isLengkap;
@@ -1237,12 +1516,22 @@
                 payload.items = collectItemsFromForm('verifyBerkasItems');
                 payload.keteranganPR = document.getElementById('verifyBerkasKeteranganPR').value.trim();
             }
-            const btn = document.getElementById('btnVerifyBerkasSubmit'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            const btn = document.getElementById('btnVerifyBerkasSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkas", record: payload }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "verifikasiBerkas", record: payload })
+                });
                 const json = await res.json();
-                if (json.success) { showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success'); closeVerifyBerkasModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
+                if (json.success) {
+                    showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success');
+                    closeVerifyBerkasModal();
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
@@ -1251,9 +1540,16 @@
             if (!confirm('Batalkan verifikasi berkas untuk pasien ini?')) return;
             const payload = { rowIndex, sheetName, tanggalPulang };
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "batalVerifikasiBerkas", record: payload }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "batalVerifikasiBerkas", record: payload })
+                });
                 const json = await res.json();
-                if (json.success) { showAlert('✅ Verifikasi berkas dibatalkan!', 'success'); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal batal'), 'error');
+                if (json.success) {
+                    showAlert('✅ Verifikasi berkas dibatalkan!', 'success');
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal batal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
 
@@ -1272,7 +1568,8 @@
 
         function toggleMassalFields() {
             const status = document.getElementById('massalStatus').value;
-            const isLengkap = status === 'Lengkap'; const isTidak = status === 'Tidak Lengkap';
+            const isLengkap = status === 'Lengkap';
+            const isTidak = status === 'Tidak Lengkap';
             document.getElementById('massalTglGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('massalPetugasGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('massalTgl').required = isLengkap;
@@ -1297,10 +1594,16 @@
                 }
                 records.push(rec);
             });
-            const btn = document.getElementById('btnMassalSubmit'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            const btn = document.getElementById('btnMassalSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkasMassal", records }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "verifikasiBerkasMassal", records })
+                });
                 const json = await res.json();
                 if (json.success) {
                     showAlert('✅ Verifikasi berkas massal selesai: ' + (json.message || ''), 'success');
@@ -1314,11 +1617,14 @@
 
         // ==================== MODAL BUAT PR ====================
         function openBuatPrModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang);
+            if (!row) return;
             document.getElementById('buatPrRowIndex').value = rowIndex;
             document.getElementById('buatPrSheetName').value = sheetName || '';
             document.getElementById('buatPrTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
-            document.getElementById('buatPrInfoBox').innerHTML = `Buat PR untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>Status berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong>`;
+            document.getElementById('buatPrInfoBox').innerHTML =
+                `Buat PR untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>` +
+                `Status berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong>`;
             document.getElementById('buatPrStatusBerkas').value = '';
             document.getElementById('buatPrRuangan').value = row.ruanganPR || row.ruangan || '';
             document.getElementById('buatPrCatatanPR').value = row.catatanPR || '';
@@ -1343,15 +1649,26 @@
                 if (!validateItems('buatPrItems')) return;
                 payload.items = collectItemsFromForm('buatPrItems');
             }
-            const btn = document.getElementById('btnBuatPrSubmit'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+            const btn = document.getElementById('btnBuatPrSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "buatPR", record: payload }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "buatPR", record: payload })
+                });
                 const json = await res.json();
-                if (json.success) { showAlert('✅ PR berhasil dibuat!', 'success'); closeBuatPrModal(); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal simpan'), 'error');
+                if (json.success) {
+                    showAlert('✅ PR berhasil dibuat!', 'success');
+                    closeBuatPrModal();
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal simpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
+
         document.getElementById('buatPrStatusBerkas').addEventListener('change', function() {
             const isTidak = this.value === 'Tidak Lengkap';
             document.getElementById('buatPrItemsSection').style.display = isTidak ? 'block' : 'none';
@@ -1374,14 +1691,23 @@
             const records = [];
             selectedRows.forEach(r => {
                 records.push({
-                    rowIndex: r.rowIndex, sheetName: r.sheetName, tanggalPulang: r.tanggalPulang,
-                    statusBerkas: status, ruanganPR: ruangan
+                    rowIndex: r.rowIndex,
+                    sheetName: r.sheetName,
+                    tanggalPulang: r.tanggalPulang,
+                    statusBerkas: status,
+                    ruanganPR: ruangan
                 });
             });
-            const btn = document.getElementById('btnMassalPrSubmit'); const orig = btn.innerHTML;
-            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            const btn = document.getElementById('btnMassalPrSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "buatPRMassal", records }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "buatPRMassal", records })
+                });
                 const json = await res.json();
                 if (json.success) {
                     showAlert('✅ Kirim PR massal selesai: ' + (json.message || ''), 'success');
@@ -1395,12 +1721,12 @@
 
         // ==================== MODAL RIWAYAT PR (SATU TABEL) ====================
         function openRiwayatModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang);
+            if (!row) return;
             const riwayat = row.riwayatPR || [];
 
             // Susun semua PR: riwayat lama + PR saat ini (kalau ada)
-            let semua = riwayat.slice(); // riwayat lama
-            // PR saat ini (kalau ada tglPembuatanPR atau ruanganPR)
+            let semua = riwayat.slice();
             if (row.tglPembuatanPR || row.ruanganPR) {
                 semua.push({
                     tglPembuatanPR: row.tglPembuatanPR,
@@ -1459,7 +1785,8 @@
 
         // ==================== SUBMIT FORM ====================
         document.getElementById('pasienForm').addEventListener('submit', async function(e) {
-            e.preventDefault(); if (!validateItems('formItems')) return;
+            e.preventDefault();
+            if (!validateItems('formItems')) return;
             const items = collectItemsFromForm('formItems');
             const data = {
                 noRm: document.getElementById('noRm').value.trim(),
@@ -1469,15 +1796,30 @@
                 dpjp: document.getElementById('dpjp').value.trim(),
                 tanggalPulang: document.getElementById('tanggalPulang').value,
                 tanggalSetor: document.getElementById('tanggalSetor').value,
-                items, keteranganUmum: document.getElementById('keteranganUmum').value.trim()
+                items,
+                keteranganUmum: document.getElementById('keteranganUmum').value.trim()
             };
-            const btn = document.getElementById('btnSubmit'); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+            const btn = document.getElementById('btnSubmit');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
             try {
-                const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "simpanDataPasien", record: data }) });
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "simpanDataPasien", record: data })
+                });
                 const json = await res.json();
-                if (json.success) { showAlert('✅ Data berhasil disimpan!', 'success'); document.getElementById('pasienForm').reset(); renderItemForm('formItems'); await loadData(); } else showAlert('❌ ' + (json.error || 'Gagal menyimpan'), 'error');
+                if (json.success) {
+                    showAlert('✅ Data berhasil disimpan!', 'success');
+                    document.getElementById('pasienForm').reset();
+                    renderItemForm('formItems');
+                    await loadData();
+                } else showAlert('❌ ' + (json.error || 'Gagal menyimpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
-            finally { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Simpan Data'; }
+            finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Simpan Data';
+            }
         });
 
         // ==================== EXPORT EXCEL ====================
@@ -1489,13 +1831,20 @@
             const rows = [headers];
             sortedData.forEach((row, idx) => {
                 const r = [idx + 1, row.noRm || '', row.nama || '', row.penjamin || '', row.ruangan || '', row.dpjp || '', row.tanggalPulang ? formatDate(row.tanggalPulang) : '', row.tanggalSetor ? formatDate(row.tanggalSetor) : ''];
-                ITEM_DEFS.forEach(def => { const val = row.items && row.items[def.key] ? row.items[def.key] : {}; const tipe = (val.tipe || '').toUpperCase(); r.push(tipe === 'TL' ? 'TL' : '', tipe === 'L' ? 'L' : '', val.keterangan || ''); });
+                ITEM_DEFS.forEach(def => {
+                    const val = row.items && row.items[def.key] ? row.items[def.key] : {};
+                    const tipe = (val.tipe || '').toUpperCase();
+                    r.push(tipe === 'TL' ? 'TL' : '', tipe === 'L' ? 'L' : '', val.keterangan || '');
+                });
                 const lamaKerja = hitungLamaMengerjakanPR(row);
                 r.push(row.keteranganUmum || '', row.statusBerkas || '', row.statusBerkasSaatIni || '', hitungDurasi(row.tanggalPulang, row.tanggalSetor) || '', row.tglPembuatanPR ? formatDateTime(row.tglPembuatanPR) : '', row.ruanganPR || '', row.catatanPR || '', row.tglDikerjakan ? formatDateTime(row.tglDikerjakan) : '', lamaKerja.teks || '', row.petugasMengerjakan || '', row.keteranganPR || '', row.verifikasiPR || '', row.verifikasiBerkas || '', row.tglVerifikasi ? formatDateTime(row.tglVerifikasi) : '', row.petugasVerifikasi || '');
                 rows.push(r);
             });
-            const ws = XLSX.utils.aoa_to_sheet(rows); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Data Resume');
-            const now = new Date(); XLSX.writeFile(wb, `data-resume-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.xlsx`);
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Data Resume');
+            const now = new Date();
+            XLSX.writeFile(wb, `data-resume-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.xlsx`);
             showAlert('✅ Export Excel berhasil.', 'success');
         }
 
@@ -1506,11 +1855,12 @@
                 if (sortedData.length > 0) {
                     renderTablePaginated();
                 }
-            }, 60000); // tiap 1 menit
+            }, 60000);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderItemForm('formItems'); renderTableHeader();
+            renderItemForm('formItems');
+            renderTableHeader();
             const now = new Date();
             document.getElementById('filterBulan').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
             toggleFilterMode();
