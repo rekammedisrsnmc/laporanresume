@@ -32,96 +32,107 @@
         .card { background: var(--white); border-radius: var(--radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4; }
         .card-title { font-size: 16px; font-weight: 600; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eef0f4; }
         .card-title .title-right { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--gray-500); }
+        .card-title.clickable { cursor: pointer; user-select: none; }
+        .card-title .chev { margin-left: auto; transition: transform 0.25s; color: var(--gray-400); }
+        .card.collapsed .card-title { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .card.collapsed .card-body { display: none; }
+        .card.collapsed .card-title .chev { transform: rotate(-90deg); }
 
         .top-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
         @media (max-width: 1024px) { .top-grid { grid-template-columns: 1fr; } }
 
-        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.25rem; }
-        .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
-        .form-group label { font-weight: 600; font-size: 0.82rem; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem 1rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.25rem; }
+        .form-group label { font-weight: 600; font-size: 0.75rem; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
         .form-group input, .form-group select, .form-group textarea {
-            padding: 10px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
-            font-size: 0.9rem; background: #fafbfc; color: var(--gray-800); width: 100%; outline: none;
+            padding: 7px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+            font-size: 0.82rem; background: #fafbfc; color: var(--gray-800); width: 100%; outline: none;
         }
-        .form-group textarea { resize: vertical; min-height: 60px; }
+        .form-group textarea { resize: vertical; min-height: 50px; }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 3px rgba(19,85,182,0.1); }
         @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
 
-        .section-divider { font-size: 0.85rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 0.5px; margin: 20px 0 10px; padding-bottom: 8px; border-bottom: 2px solid #e6f0fa; }
+        .section-divider { font-size: 0.78rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e6f0fa; }
 
-        .item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-        .item-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; }
-        .item-card .item-title { font-size: 0.78rem; font-weight: 700; color: var(--gray-700); text-transform: uppercase; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--gray-200); }
-        .radio-row { display: flex; gap: 14px; margin-bottom: 8px; }
-        .radio-row label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--gray-700); }
+        .item-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+        .item-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 8px 10px; }
+        .item-card .item-title { font-size: 0.7rem; font-weight: 700; color: var(--gray-700); text-transform: uppercase; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px dashed var(--gray-200); }
+        .radio-row { display: flex; gap: 10px; margin-bottom: 6px; }
+        .radio-row label { display: inline-flex; align-items: center; gap: 3px; font-size: 0.75rem; font-weight: 600; cursor: pointer; color: var(--gray-700); }
         .radio-row input[type="radio"] { accent-color: var(--primary-blue); }
-        .item-card select { width: 100%; padding: 7px 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.82rem; background: #fafbfc; outline: none; }
+        .item-card select { width: 100%; padding: 5px 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.75rem; background: #fafbfc; outline: none; }
 
-        .btn-submit { background: var(--primary-blue); color: var(--white); border: none; padding: 11px 24px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-submit { background: var(--primary-blue); color: var(--white); border: none; padding: 9px 20px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
         .btn-submit:hover:not(:disabled) { background: #0e4394; }
         .btn-submit:disabled { background: #a0bce6; cursor: not-allowed; }
 
-        .btn-outline { background: transparent; color: var(--gray-600); border: 1px solid var(--gray-300); padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-outline { background: transparent; color: var(--gray-600); border: 1px solid var(--gray-300); padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
         .btn-outline:hover { background: var(--gray-50); }
 
-        .btn-success { background: var(--green); color: white; border: none; padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-success { background: var(--green); color: white; border: none; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
         .btn-success:hover:not(:disabled) { background: #1e8449; }
         .btn-success:disabled { background: #a3d9b1; cursor: not-allowed; }
 
-        .btn-danger { background: var(--red); color: white; border: none; padding: 10px 20px; border-radius: var(--radius-sm); font-size: 0.9rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-danger { background: var(--red); color: white; border: none; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
         .btn-danger:hover { background: #b02a37; }
         .btn-danger:disabled { background: #e8a0a6; cursor: not-allowed; }
 
-        .btn-tampil { background: var(--primary-blue); color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-tampil { background: var(--primary-blue); color: white; border: none; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
         .btn-tampil:hover:not(:disabled) { background: #0e4394; }
         .btn-tampil:disabled { background: #a0bce6; cursor: not-allowed; }
 
-        .btn-export { background: #0f766e; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-export { background: #0f766e; color: white; border: none; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
         .btn-export:hover { background: #0b5d56; }
 
-        .btn-massal { background: #7c3aed; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-massal { background: #7c3aed; color: white; border: none; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
         .btn-massal:hover:not(:disabled) { background: #6d28d9; }
         .btn-massal:disabled { background: #c4b5fd; cursor: not-allowed; }
 
-        .btn-massal-pr { background: #d97706; color: white; border: none; padding: 8px 18px; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
+        .btn-massal-pr { background: #d97706; color: white; border: none; padding: 8px 16px; border-radius: var(--radius-sm); font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: fit-content; }
         .btn-massal-pr:hover:not(:disabled) { background: #b45309; }
         .btn-massal-pr:disabled { background: #fcd34d; cursor: not-allowed; }
 
         .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 15px; padding: 12px 15px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); }
         .filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.25rem; }
-        .filter-bar label { font-weight: 600; font-size: 0.7rem; color: var(--gray-600); text-transform: uppercase; }
-        .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.85rem; outline: none; background: #fff; min-width: 170px; }
+        .filter-bar label { font-weight: 600; font-size: 0.68rem; color: var(--gray-600); text-transform: uppercase; }
+        .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.82rem; outline: none; background: #fff; min-width: 160px; }
         .filter-mode-wrap { display: none; }
         .filter-mode-wrap.active { display: flex; flex-direction: column; gap: 0.25rem; }
 
-        .summary-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        .summary-total { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 14px 16px; }
-        .summary-total .label { font-size: 0.75rem; color: var(--gray-500); font-weight: 600; margin-bottom: 4px; }
-        .summary-total .value { font-size: 1.8rem; font-weight: 700; color: var(--gray-800); }
-        .summary-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .summary-item { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 10px 12px; }
-        .summary-item .item-title { font-size: 0.68rem; font-weight: 700; color: var(--gray-600); text-transform: uppercase; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--gray-200); }
-        .summary-item .item-counts { display: flex; gap: 6px; flex-wrap: wrap; }
-        .count-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
-        .count-pill.l { background: #e6f8ec; color: #1e7e34; }
-        .count-pill.tl { background: #fce8e8; color: #b02a37; }
-        .count-pill.belum { background: #fff3e0; color: #b7791f; }
-        .count-pill.menunggu { background: #e6f0fa; color: #1355b6; }
-        .count-pill.sudah { background: #e6f8ec; color: #1e7e34; }
-        .summary-status { background: #eaf3fb; border: 1px solid #cfe1f5; border-radius: var(--radius-sm); padding: 12px 14px; }
-        .summary-status .status-title { font-size: 0.68rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; margin-bottom: 8px; }
+        /* Summary baru */
+        .summary-wrap { display: flex; flex-direction: column; gap: 12px; }
+        .summary-total-card { background: linear-gradient(135deg, #1355b6 0%, #2b7de9 100%); color: #fff; border-radius: var(--radius); padding: 18px 20px; position: relative; overflow: hidden; box-shadow: 0 8px 22px rgba(19,85,182,0.25); }
+        .summary-total-card::after { content: ""; position: absolute; right: -30px; top: -30px; width: 140px; height: 140px; background: rgba(255,255,255,0.12); border-radius: 50%; }
+        .summary-total-card .label { font-size: 0.72rem; font-weight: 600; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
+        .summary-total-card .value { font-size: 2.4rem; font-weight: 800; line-height: 1.1; margin-top: 4px; }
+        .summary-total-card .sub { font-size: 0.72rem; opacity: 0.85; margin-top: 4px; }
+
+        .summary-grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+        .sum-card { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 10px 12px; transition: transform 0.2s, box-shadow 0.2s; }
+        .sum-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.06); }
+        .sum-card .sc-title { font-size: 0.64rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.4px; }
+        .sum-card .sc-num { font-size: 1.3rem; font-weight: 800; color: var(--gray-800); margin-top: 2px; }
+        .sum-card .sc-bar { height: 5px; background: var(--gray-100); border-radius: 999px; margin-top: 6px; overflow: hidden; }
+        .sum-card .sc-bar > i { display: block; height: 100%; width: 0; border-radius: 999px; transition: width 0.9s cubic-bezier(0.22,1,0.36,1); }
+        .sum-card.ok .sc-num { color: #1e7e34; } .sum-card.ok .sc-bar > i { background: #28a745; }
+        .sum-card.bad .sc-num { color: #b02a37; } .sum-card.bad .sc-bar > i { background: #dc3545; }
+        .sum-card.warn .sc-num { color: #b7791f; } .sum-card.warn .sc-bar > i { background: #fd7e14; }
+        .sum-card.info .sc-num { color: #1355b6; } .sum-card.info .sc-bar > i { background: #1355b6; }
+
+        .summary-status { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; }
+        .summary-status .status-title { font-size: 0.64rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
         .status-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.78rem; color: var(--gray-700); }
         .status-row .status-label { font-weight: 600; }
         .status-row .status-val { font-weight: 700; color: var(--gray-800); }
 
-        .table-info-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 8px 12px; background: #eef4ff; border: 1px solid #d6e4ff; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--gray-600); }
+        .table-info-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; padding: 8px 12px; background: #eef4ff; border: 1px solid #d6e4ff; border-radius: var(--radius-sm); font-size: 0.78rem; color: var(--gray-600); }
         .table-info-bar strong { color: var(--primary-blue); }
 
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
         .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 550px; }
-        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8rem; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.78rem; }
         thead { position: sticky; top: 0; z-index: 10; }
-        th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.7rem; text-transform: uppercase; padding: 10px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
+        th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.68rem; text-transform: uppercase; padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
         th:last-child { border-right: none; }
         th.item-parent { background: #e6f0fa; color: var(--primary-blue); }
         th.item-child { background: #f0f6ff; color: var(--primary-blue); }
@@ -130,31 +141,31 @@
         th.verif-parent { background: #fdf1e6; color: #c05621; }
         th.verif-child { background: #fff6ee; color: #c05621; }
         th.sortable { cursor: pointer; }
-        th .sort-icon { font-size: 0.65rem; margin-left: 4px; opacity: 0.4; }
+        th .sort-icon { font-size: 0.62rem; margin-left: 4px; opacity: 0.4; }
         th.sort-asc .sort-icon, th.sort-desc .sort-icon { opacity: 1; color: var(--primary-blue); }
-        td { padding: 9px 10px; border-bottom: 1px solid var(--gray-100); border-right: 1px solid #eef0f4; color: var(--gray-700); vertical-align: middle; text-align: center; background: #fff; }
+        td { padding: 8px 8px; border-bottom: 1px solid var(--gray-100); border-right: 1px solid #eef0f4; color: var(--gray-700); vertical-align: middle; text-align: center; background: #fff; }
         td:last-child { border-right: none; }
         td.text-left { text-align: left; }
         tbody tr:hover td { background: var(--gray-50); }
         td input[type="checkbox"] { width: 16px; height: 16px; cursor: not-allowed; accent-color: var(--primary-blue); }
         td input[type="checkbox"].row-check { cursor: pointer; }
-        .ket-cell { font-size: 0.72rem; color: var(--gray-600); max-width: 140px; text-align: left; white-space: normal; line-height: 1.3; }
+        .ket-cell { font-size: 0.7rem; color: var(--gray-600); max-width: 130px; text-align: left; white-space: normal; line-height: 1.3; }
 
-        .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.82rem; color: var(--gray-600); }
+        .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.8rem; color: var(--gray-600); }
         .pagination-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .pagination-left select { padding: 5px 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.8rem; background: #fff; outline: none; }
+        .pagination-left select { padding: 5px 8px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.78rem; background: #fff; outline: none; }
         .pagination-right { display: flex; align-items: center; gap: 8px; }
-        .page-btn { background: #fff; border: 1px solid var(--gray-300); color: var(--gray-700); padding: 5px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .page-btn { background: #fff; border: 1px solid var(--gray-300); color: var(--gray-700); padding: 5px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .page-btn:hover:not(:disabled) { background: var(--gray-100); }
         .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .page-info { font-size: 0.82rem; color: var(--gray-600); font-weight: 600; margin: 0 4px; }
+        .page-info { font-size: 0.8rem; color: var(--gray-600); font-weight: 600; margin: 0 4px; }
 
         .action-dropdown { position: relative; display: inline-block; }
-        .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 6px 12px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 6px; }
+        .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 5px 10px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.75rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 5px; }
         .action-btn:hover { background: var(--gray-200); }
-        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 230px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
+        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 220px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
         .dropdown-content.show { display: block; }
-        .dropdown-content button { width: 100%; padding: 10px 16px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.82rem; display: flex; align-items: center; gap: 8px; }
+        .dropdown-content button { width: 100%; padding: 9px 14px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.78rem; display: flex; align-items: center; gap: 8px; }
         .dropdown-content button:hover { background: var(--gray-50); }
         .dropdown-content .edit-btn { color: var(--primary-blue); }
         .dropdown-content .review-btn { color: var(--green); }
@@ -167,51 +178,60 @@
 
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
         .modal-overlay.show { display: flex; }
-        .modal { background: white; border-radius: var(--radius); padding: 2rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .modal-header h3 { font-size: 1.25rem; color: var(--primary-blue); display: flex; align-items: center; gap: 0.5rem; }
-        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-400); padding: 4px 8px; border-radius: 8px; }
+        .modal { background: white; border-radius: var(--radius); padding: 1.6rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+        .modal-header h3 { font-size: 1.15rem; color: var(--primary-blue); display: flex; align-items: center; gap: 0.5rem; }
+        .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray-400); padding: 4px 8px; border-radius: 8px; }
         .modal-close:hover { color: var(--gray-600); background: var(--gray-100); }
-        .modal .form-group { margin-bottom: 1rem; }
-        .modal .btn-group { display: flex; gap: 10px; margin-top: 1.5rem; justify-content: flex-end; }
-        .modal-info { background: var(--gray-50); border-radius: var(--radius-sm); padding: 12px 15px; margin-bottom: 15px; font-size: 0.85rem; color: var(--gray-600); border: 1px solid var(--gray-200); line-height: 1.6; }
+        .modal .form-group { margin-bottom: 0.8rem; }
+        .modal .btn-group { display: flex; gap: 10px; margin-top: 1.2rem; justify-content: flex-end; }
+        .modal-info { background: var(--gray-50); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 12px; font-size: 0.8rem; color: var(--gray-600); border: 1px solid var(--gray-200); line-height: 1.5; }
         .modal-info strong { color: var(--gray-800); }
 
         .confirm-box { text-align: center; padding: 0.5rem 0; }
-        .confirm-box .icon { font-size: 3.5rem; margin-bottom: 0.75rem; color: var(--red); }
-        .confirm-box h3 { color: var(--gray-800); margin-bottom: 0.75rem; }
-        .confirm-box p { color: var(--gray-600); margin-bottom: 0.5rem; font-size: 0.9rem; }
-        .confirm-box .btn-group { justify-content: center; margin-top: 1.5rem; display: flex; gap: 10px; }
+        .confirm-box .icon { font-size: 3rem; margin-bottom: 0.6rem; color: var(--red); }
+        .confirm-box h3 { color: var(--gray-800); margin-bottom: 0.6rem; }
+        .confirm-box p { color: var(--gray-600); margin-bottom: 0.4rem; font-size: 0.85rem; }
+        .confirm-box .btn-group { justify-content: center; margin-top: 1.2rem; display: flex; gap: 10px; }
 
-        .riwayat-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-        .riwayat-table th { background: var(--gray-100); padding: 8px 6px; font-size: 0.68rem; text-transform: uppercase; text-align: center; border: 1px solid var(--gray-200); white-space: nowrap; }
-        .riwayat-table td { padding: 6px 8px; border: 1px solid var(--gray-100); font-size: 0.78rem; vertical-align: top; text-align: left; }
+        .riwayat-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+        .riwayat-table th { background: var(--gray-100); padding: 7px 6px; font-size: 0.65rem; text-transform: uppercase; text-align: center; border: 1px solid var(--gray-200); white-space: nowrap; }
+        .riwayat-table td { padding: 6px 8px; border: 1px solid var(--gray-100); font-size: 0.75rem; vertical-align: top; text-align: left; }
         .riwayat-table .cell-center { text-align: center; }
 
-        .empty-state { text-align: center; padding: 40px 20px; color: #888; font-size: 0.9rem; }
-        .empty-state i { font-size: 40px; display: block; margin-bottom: 12px; opacity: 0.4; }
-        .table-loading { display: flex; flex-direction: column; align-items: center; padding: 40px 20px; gap: 14px; }
-        .spinner-ring { width: 40px; height: 40px; border: 4px solid var(--gray-200); border-top: 4px solid var(--primary-blue); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        .empty-state { text-align: center; padding: 36px 20px; color: #888; font-size: 0.85rem; }
+        .empty-state i { font-size: 36px; display: block; margin-bottom: 12px; opacity: 0.4; }
+        .table-loading { display: flex; flex-direction: column; align-items: center; padding: 36px 20px; gap: 12px; }
+        .spinner-ring { width: 36px; height: 36px; border: 4px solid var(--gray-200); border-top: 4px solid var(--primary-blue); border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        .badge-tidak-lengkap { background: #fce8e8; color: var(--red); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
-        .badge-lengkap { background: #e6f8ec; color: var(--green); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
-        .badge-belum { background: #fff3e0; color: var(--orange); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
-        .badge-sudah { background: #e6f8ec; color: var(--green); padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
-        .badge-menunggu { background: #fff8e1; color: #b7791f; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; border: 1px dashed #e2c26a; }
-        .badge-pr-ruangan { background: #fff3e0; color: #b7791f; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; border: 1px dashed #f0b35c; }
-        .badge-tidak-ada-pr { background: #e0e7ff; color: #3730a3; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
-        .badge-sisa { background: #e6f8ec; color: #1e7e34; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
-        .badge-lebih { background: #fce8e8; color: #b02a37; padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
+        .badge-tidak-lengkap { background: #fce8e8; color: var(--red); padding: 2px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+        .badge-lengkap { background: #e6f8ec; color: var(--green); padding: 2px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+        .badge-belum { background: #fff3e0; color: var(--orange); padding: 2px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+        .badge-sudah { background: #e6f8ec; color: var(--green); padding: 2px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+        .badge-menunggu { background: #fff8e1; color: #b7791f; padding: 2px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; border: 1px dashed #e2c26a; }
+        .badge-pr-ruangan { background: #fff3e0; color: #b7791f; padding: 2px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; border: 1px dashed #f0b35c; }
+        .badge-tidak-ada-pr { background: #e0e7ff; color: #3730a3; padding: 2px 9px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+        .badge-sisa { background: #e6f8ec; color: #1e7e34; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+        .badge-lebih { background: #fce8e8; color: #b02a37; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+        .badge-tepat { background: #d4f8e0; color: #157347; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; margin-left: 4px; border: 1px solid #a3e6b9; }
 
-        .cell-empty { color: #cbd5e1; font-style: italic; font-size: 0.75rem; }
-        .cell-date { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.78rem; }
+        .cell-empty { color: #cbd5e1; font-style: italic; font-size: 0.72rem; }
+        .cell-date { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.75rem; }
 
-        .alert { padding: 15px; border-radius: 8px; font-size: 14px; margin-bottom: 15px; display: none; }
+        .alert { padding: 12px 15px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; display: none; }
         .alert-success { background: #e6f8ec; color: #155724; border: 1px solid #c3e6cb; }
         .alert-error { background: #fce8e8; color: #721c24; border: 1px solid #f5c6cb; }
 
-        .check-all-label { font-size: 0.7rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; }
+        .check-all-label { font-size: 0.68rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; }
+
+        /* Notif riwayat kunjungan */
+        .rm-wrap { display: inline-flex; align-items: center; gap: 6px; }
+        .riwayat-badge { display: inline-flex; align-items: center; gap: 3px; background: #fff3e0; color: #b45309; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 8px; font-size: 0.65rem; font-weight: 700; cursor: pointer; animation: pulseSoft 2.2s ease-in-out infinite; white-space: nowrap; }
+        .riwayat-badge:hover { background: #fde68a; }
+        @keyframes pulseSoft { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.04); } }
+        .rm-riwayat-hint { font-size: 0.68rem; color: #b45309; margin-top: 4px; display: none; font-weight: 600; }
+        .rm-riwayat-hint.show { display: block; }
 
         @media (max-width: 900px) {
             body { padding: 15px; }
@@ -236,54 +256,77 @@
         <div id="alertBox" class="alert"></div>
 
         <div class="top-grid">
-            <div class="card">
-                <div class="card-title"><i class="fa-solid fa-file-medical"></i> Input Data Pasien</div>
-                <form id="pasienForm">
-                    <div class="form-grid">
-                        <div class="form-group"><label>NO RM <span style="color:red">*</span></label><input type="text" id="noRm" required></div>
-                        <div class="form-group"><label>NAMA PASIEN <span style="color:red">*</span></label><input type="text" id="nama" required></div>
-                        <div class="form-group"><label>PENJAMIN <span style="color:red">*</span></label>
-                            <select id="penjamin" required>
-                                <option value="">-- Pilih Penjamin --</option>
-                                <option value="BPJS-PBI">BPJS-PBI</option>
-                                <option value="BPJS-NON PBI">BPJS-NON PBI</option>
-                                <option value="BPJS KETENAGAKERJAAN">BPJS KETENAGAKERJAAN</option>
-                                <option value="BAYAR SENDIRI">BAYAR SENDIRI</option>
-                                <option value="JASA RAHARJA">JASA RAHARJA</option>
-                                <option value="ASURANSI">ASURANSI</option>
-                            </select>
+            <div class="card" id="cardInput">
+                <div class="card-title clickable" onclick="toggleCardInput()">
+                    <i class="fa-solid fa-file-medical"></i> Input Data Pasien
+                    <i class="fa-solid fa-chevron-down chev"></i>
+                </div>
+                <div class="card-body">
+                    <form id="pasienForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>NO RM <span style="color:red">*</span></label>
+                                <input type="text" id="noRm" required autocomplete="off">
+                                <div class="rm-riwayat-hint" id="rmRiwayatHint"></div>
+                            </div>
+                            <div class="form-group"><label>NAMA PASIEN <span style="color:red">*</span></label><input type="text" id="nama" required></div>
+                            <div class="form-group"><label>PENJAMIN <span style="color:red">*</span></label>
+                                <select id="penjamin" required>
+                                    <option value="">-- Pilih Penjamin --</option>
+                                    <option value="BPJS-PBI">BPJS-PBI</option>
+                                    <option value="BPJS-NON PBI">BPJS-NON PBI</option>
+                                    <option value="BPJS KETENAGAKERJAAN">BPJS KETENAGAKERJAAN</option>
+                                    <option value="BAYAR SENDIRI">BAYAR SENDIRI</option>
+                                    <option value="JASA RAHARJA">JASA RAHARJA</option>
+                                    <option value="ASURANSI">ASURANSI</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>RUANGAN <span style="color:red">*</span></label>
+                                <select id="ruangan" required>
+                                    <option value="">-- Pilih Ruangan --</option>
+                                    <option value="Mawadah 3">Mawadah 3</option><option value="Rahmah 3">Rahmah 3</option>
+                                    <option value="Mawadah 4">Mawadah 4</option><option value="Rahmah 4">Rahmah 4</option>
+                                    <option value="IBS">IBS</option><option value="VK">VK</option>
+                                    <option value="ICU">ICU</option><option value="HCU">HCU</option>
+                                    <option value="Isolasi ICU">Isolasi ICU</option><option value="Rahmah 2 Isolasi">Rahmah 2 Isolasi</option>
+                                    <option value="Perinatologi">Perinatologi</option><option value="PICU">PICU</option>
+                                    <option value="NICU">NICU</option><option value="Sakinah 3">Sakinah 3</option>
+                                    <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>DPJP <span style="color:red">*</span></label><input type="text" id="dpjp" required></div>
+                            <div class="form-group"><label>TANGGAL PASIEN PULANG <span style="color:red">*</span></label><input type="date" id="tanggalPulang" required></div>
+                            <div class="form-group"><label>TANGGAL &amp; JAM SETOR DRM <span style="color:red">*</span></label><input type="datetime-local" id="tanggalSetor" required></div>
                         </div>
-                        <div class="form-group"><label>RUANGAN <span style="color:red">*</span></label>
-                            <select id="ruangan" required>
-                                <option value="">-- Pilih Ruangan --</option>
-                                <option value="Mawadah 3">Mawadah 3</option><option value="Rahmah 3">Rahmah 3</option>
-                                <option value="Mawadah 4">Mawadah 4</option><option value="Rahmah 4">Rahmah 4</option>
-                                <option value="IBS">IBS</option><option value="VK">VK</option>
-                                <option value="ICU">ICU</option><option value="HCU">HCU</option>
-                                <option value="Isolasi ICU">Isolasi ICU</option><option value="Rahmah 2 Isolasi">Rahmah 2 Isolasi</option>
-                                <option value="Perinatologi">Perinatologi</option><option value="PICU">PICU</option>
-                                <option value="NICU">NICU</option><option value="Sakinah 3">Sakinah 3</option>
-                                <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
-                            </select>
-                        </div>
-                        <div class="form-group"><label>DPJP <span style="color:red">*</span></label><input type="text" id="dpjp" required></div>
-                        <div class="form-group"><label>TANGGAL PASIEN PULANG <span style="color:red">*</span></label><input type="date" id="tanggalPulang" required></div>
-                        <div class="form-group"><label>TANGGAL SETOR DRM <span style="color:red">*</span></label><input type="date" id="tanggalSetor" required></div>
-                    </div>
-                    <div class="section-divider">Kelengkapan Berkas</div>
-                    <div class="item-grid" id="formItems"></div>
-                    <div class="form-group" style="margin-top:16px;"><label>Keterangan Tambahan</label><textarea id="keteranganUmum"></textarea></div>
-                    <button type="submit" class="btn-submit" id="btnSubmit"><i class="fa-solid fa-paper-plane"></i> Simpan Data</button>
-                </form>
+                        <div class="section-divider">Kelengkapan Berkas</div>
+                        <div class="item-grid" id="formItems"></div>
+                        <div class="form-group" style="margin-top:14px;"><label>Keterangan Tambahan</label><textarea id="keteranganUmum"></textarea></div>
+                        <button type="submit" class="btn-submit" id="btnSubmit"><i class="fa-solid fa-paper-plane"></i> Simpan Data</button>
+                    </form>
+                </div>
             </div>
 
             <div class="card">
                 <div class="card-title"><i class="fa-solid fa-chart-pie"></i> Ringkasan Review (Periode Filter)</div>
-                <div class="summary-grid">
-                    <div class="summary-total"><div class="label"><i class="fa-solid fa-users"></i> Total Pasien <span id="summaryRuanganLabel">(Semua Ruangan)</span></div><div class="value" id="summaryTotalPasien">0</div></div>
-                    <div class="summary-items" id="summaryItems"></div>
-                    <div class="summary-status"><div class="status-title">STATUS PR</div><div id="summaryStatusPRList"></div></div>
-                    <div class="summary-status"><div class="status-title">STATUS BERKAS</div><div id="summaryStatusList"></div></div>
+                <div class="summary-wrap" id="summaryWrap">
+                    <div class="summary-total-card">
+                        <div class="label"><i class="fa-solid fa-users"></i> Total Pasien <span id="summaryRuanganLabel">(Semua Ruangan)</span></div>
+                        <div class="value" id="summaryTotalPasien">0</div>
+                        <div class="sub" id="summaryTotalSub">—</div>
+                    </div>
+                    <div class="summary-grid-cards" id="summaryItems"></div>
+                    <div class="summary-status">
+                        <div class="status-title">STATUS PR</div>
+                        <div id="summaryStatusPRList"></div>
+                    </div>
+                    <div class="summary-status">
+                        <div class="status-title">STATUS BERKAS</div>
+                        <div id="summaryStatusList"></div>
+                    </div>
+                    <div class="summary-status">
+                        <div class="status-title">LAMA PENYETORAN (PERIODE)</div>
+                        <div id="summarySetorList"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -301,7 +344,15 @@
                         <option value="Tidak Ada PR">Tidak Ada PR</option>
                     </select>
                 </div>
-                <div class="filter-group"><label>Ruangan</label>
+                <div class="filter-group"><label>Jenis Ruangan</label>
+                    <select id="filterRuanganJenis" onchange="toggleFilterRuangan()">
+                        <option value="">-- Pilih Jenis --</option>
+                        <option value="pasien">Ruangan Pasien Dirawat</option>
+                        <option value="pr">Ruangan PR</option>
+                    </select>
+                </div>
+                <div class="filter-group filter-mode-wrap" id="filterRuanganWrap">
+                    <label>Ruangan</label>
                     <select id="filterRuangan">
                         <option value="all">Semua Ruangan</option>
                         <option value="Mawadah 3">Mawadah 3</option><option value="Rahmah 3">Rahmah 3</option>
@@ -333,11 +384,11 @@
                 <div class="filter-group filter-mode-wrap" id="filterRentangWrap" style="flex-direction:row;gap:8px;">
                     <div style="display:flex;flex-direction:column;gap:0.25rem;">
                         <label>Dari Tanggal</label>
-                        <input type="date" id="filterDari" value="" style="min-width:150px;">
+                        <input type="date" id="filterDari" value="" style="min-width:140px;">
                     </div>
                     <div style="display:flex;flex-direction:column;gap:0.25rem;">
                         <label>Sampai Tanggal</label>
-                        <input type="date" id="filterSampai" value="" style="min-width:150px;">
+                        <input type="date" id="filterSampai" value="" style="min-width:140px;">
                     </div>
                 </div>
 
@@ -401,7 +452,7 @@
     <div class="modal-overlay" id="editDataDasarModal">
         <div class="modal">
             <div class="modal-header"><h3><i class="fas fa-user-edit"></i> Edit Data Pasien</h3><button class="modal-close" onclick="closeEditDataDasarModal()">✕</button></div>
-            <div class="modal-info">Edit data dasar pasien (No RM, Nama, Penjamin, Ruangan, DPJP, Tgl Pulang, Tgl Setor, Keterangan Umum).</div>
+            <div class="modal-info">Edit data dasar pasien.</div>
             <form id="editDataDasarForm">
                 <input type="hidden" id="eddRowIndex"><input type="hidden" id="eddSheetName"><input type="hidden" id="eddTanggalPulangLama">
                 <div class="form-group"><label>NO RM <span style="color:red">*</span></label><input type="text" id="eddNoRm" required></div>
@@ -432,7 +483,7 @@
                 </div>
                 <div class="form-group"><label>DPJP <span style="color:red">*</span></label><input type="text" id="eddDpjp" required></div>
                 <div class="form-group"><label>TANGGAL PASIEN PULANG <span style="color:red">*</span></label><input type="date" id="eddTanggalPulang" required></div>
-                <div class="form-group"><label>TANGGAL SETOR DRM <span style="color:red">*</span></label><input type="date" id="eddTanggalSetor" required></div>
+                <div class="form-group"><label>TANGGAL &amp; JAM SETOR DRM <span style="color:red">*</span></label><input type="datetime-local" id="eddTanggalSetor" required></div>
                 <div class="form-group"><label>Keterangan Tambahan</label><textarea id="eddKeteranganUmum"></textarea></div>
                 <div class="btn-group">
                     <button type="button" class="btn-outline" onclick="closeEditDataDasarModal()">Batal</button>
@@ -449,7 +500,7 @@
                 <div class="icon"><i class="fas fa-trash-alt"></i></div>
                 <h3>Yakin mau hapus data?</h3>
                 <p>Data pasien: <strong id="hapusInfoNama"></strong> (<span id="hapusInfoNoRm"></span>)</p>
-                <p style="font-size:0.85rem;color:#888;margin-top:8px;">Tindakan ini tidak bisa dibatalkan.</p>
+                <p style="font-size:0.82rem;color:#888;margin-top:6px;">Tindakan ini tidak bisa dibatalkan.</p>
                 <input type="hidden" id="hapusRowIndex"><input type="hidden" id="hapusSheetName"><input type="hidden" id="hapusTanggalPulang">
                 <div class="btn-group">
                     <button type="button" class="btn-outline" onclick="closeHapusDataModal()">Batal</button>
@@ -478,7 +529,7 @@
                 <div id="reviewTidakLengkapSection" style="display:none;">
                     <div class="section-divider">Kelengkapan Berkas (Tidak Lengkap)</div>
                     <div class="item-grid" id="reviewItems"></div>
-                    <div class="form-group" style="margin-top:12px;">
+                    <div class="form-group" style="margin-top:10px;">
                         <label>Ruangan PR (Tujuan Baru) <span style="color:red">*</span></label>
                         <select id="reviewRuanganPR">
                             <option value="">-- Pilih Ruangan --</option>
@@ -556,7 +607,7 @@
                 <div id="verifyBerkasItemsSection" style="display:none;">
                     <div class="section-divider">Kelengkapan Berkas (Tidak Lengkap)</div>
                     <div class="item-grid" id="verifyBerkasItems"></div>
-                    <div class="form-group" style="margin-top:12px;"><label>Keterangan PR</label><textarea id="verifyBerkasKeteranganPR"></textarea></div>
+                    <div class="form-group" style="margin-top:10px;"><label>Keterangan PR</label><textarea id="verifyBerkasKeteranganPR"></textarea></div>
                 </div>
 
                 <div class="btn-group">
@@ -703,22 +754,34 @@
         </div>
     </div>
 
+    <!-- MODAL RIWAYAT KUNJUNGAN -->
+    <div class="modal-overlay" id="riwayatKunjunganModal">
+        <div class="modal" style="max-width:800px;">
+            <div class="modal-header"><h3><i class="fas fa-user-clock"></i> Riwayat Kunjungan Pasien</h3><button class="modal-close" onclick="closeRiwayatKunjunganModal()">✕</button></div>
+            <div id="riwayatKunjunganContent"></div>
+            <div class="btn-group">
+                <button type="button" class="btn-outline" onclick="closeRiwayatKunjunganModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbz1ghDkaeqFAt8fl_LJUr3SMN3LREZvTLxZ42bVC-bYwGl6TsLJNyzKiDN9pb0kKlA/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbxewNgPVevXVFrL7NaKy9-ftQJ-1vMgKAVlaIR-9liYZxPgrZ6YqXRKZ-KI19pK6-o/exec";
 
         const ITEM_DEFS = [
-            { key: "resume", label: "Resume Medis", tipeWajib: true, options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG"] },
-            { key: "informedConsent", label: "Informed Consent", tipeWajib: false, options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","TTD DOKTER/PPA KOSONG","TTD PASIEN KOSONG","TANDA CEKLIST KOSONG","TIDAK ADA IC","HASIL UPLOAD ERROR"] },
-            { key: "ekg", label: "EKG", tipeWajib: false, options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","BELUM ADA BACAAN","TIDAK ADA EKG","HASIL UPLOAD ERROR"] },
-            { key: "kronologi", label: "Kronologi", tipeWajib: false, options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","TTD YANG MENYATAKAN KOSONG","TIDAK ADA KRONOLOGI"] },
-            { key: "tihOp", label: "TIH OP", tipeWajib: false, options: ["SUDAH LENGKAP","TTD SIMRS PENERIMA KOSONG","TTD SIMRS PERAWAT RR KOSONG","TIDAK ADA TIH OP"] },
-            { key: "aps", label: "APS", tipeWajib: false, options: ["SUDAH LENGKAP","TTD SIMRS KOSONG SEMUA","TTD SIMRS SAKSI 1 KOSONG","TTD SIMRS SAKSI 2 KOSONG","TTD SIMRS YANG MEMBUAT PERNYATAAN KOSONG","TIDAK APS"] }
+            { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUME", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUME"] },
+            { key: "informedConsent", label: "Informed Consent", tipeWajib: false, defaultKosong: "TIDAK ADA IC", options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","TTD DOKTER/PPA KOSONG","TTD PASIEN KOSONG","TANDA CEKLIST KOSONG","TIDAK ADA IC","HASIL UPLOAD ERROR"] },
+            { key: "ekg", label: "EKG", tipeWajib: false, defaultKosong: "TIDAK ADA EKG", options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","BELUM ADA BACAAN","TIDAK ADA EKG","HASIL UPLOAD ERROR"] },
+            { key: "kronologi", label: "Kronologi", tipeWajib: false, defaultKosong: "TIDAK ADA KRONOLOGI", options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","TTD YANG MENYATAKAN KOSONG","TIDAK ADA KRONOLOGI"] },
+            { key: "tihOp", label: "TIH OP", tipeWajib: false, defaultKosong: "TIDAK ADA TIH OP", options: ["SUDAH LENGKAP","TTD SIMRS PENERIMA KOSONG","TTD SIMRS PERAWAT RR KOSONG","TIDAK ADA TIH OP"] },
+            { key: "aps", label: "APS", tipeWajib: false, defaultKosong: "TIDAK APS", options: ["SUDAH LENGKAP","TTD SIMRS KOSONG SEMUA","TTD SIMRS SAKSI 1 KOSONG","TTD SIMRS SAKSI 2 KOSONG","TTD SIMRS YANG MEMBUAT PERNYATAAN KOSONG","TIDAK APS"] }
         ];
 
         let allData = [], filteredData = [], sortedData = [];
         let alertTimer = null, currentPage = 1, pageSize = 25, sortField = null, sortDir = 'asc';
         let selectedRows = new Map();
         let timerRealtime = null;
+        let riwayatCache = new Map();
 
         function showAlert(msg, type = 'success') {
             const el = document.getElementById('alertBox');
@@ -761,32 +824,23 @@
             return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
         }
 
-        function hitungDurasi(mulaiStr, selesaiStr) {
-            if (!mulaiStr || !selesaiStr) return '';
-            const start = new Date(mulaiStr), end = new Date(selesaiStr);
-            if (isNaN(start) || isNaN(end)) return '';
-            let diff = end - start;
-            if (diff < 0) return '-';
-            const hari = Math.floor(diff / 86400000); diff -= hari * 86400000;
-            const jam = Math.floor(diff / 3600000); diff -= jam * 3600000;
-            const menit = Math.floor(diff / 60000);
-            if (hari > 0) return `${hari} hari ${jam} jam`;
-            if (jam > 0) return `${jam} jam ${menit} menit`;
-            return `${menit} menit`;
-        }
+        // ==================== HITUNG LAMA PENYETORAN ====================
+        // Deadline setor = tanggalPulang + 1 hari jam 00:00 (tutup buku)
+        function hitungLamaPenyetoran(row) {
+            if (!row.tanggalPulang || !row.tanggalSetor) return { teks: '', cls: 'cell-empty' };
+            const tp = String(row.tanggalPulang).slice(0, 10);
+            const m = tp.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return { teks: '', cls: 'cell-empty' };
+            const deadline = new Date(parseInt(m[1]), parseInt(m[2]) - 1, parseInt(m[3]));
+            deadline.setDate(deadline.getDate() + 1);
+            deadline.setHours(0, 0, 0, 0);
 
-        // Hitung mundur / overtime dari batas 48 jam
-        function hitungLamaMengerjakanPR(row) {
-            const basis = row.tglPembuatanPR || row.createdAt;
-            if (!basis) return { teks: '', cls: 'cell-empty' };
-            const start = new Date(basis);
-            if (isNaN(start)) return { teks: '', cls: 'cell-empty' };
-            const batas = new Date(start.getTime() + 48 * 3600 * 1000);
-            const selesai = row.tglDikerjakan ? new Date(row.tglDikerjakan) : new Date();
-            if (isNaN(selesai)) return { teks: '', cls: 'cell-empty' };
+            const setor = new Date(String(row.tanggalSetor).replace(' ', 'T'));
+            if (isNaN(setor)) return { teks: '', cls: 'cell-empty' };
 
-            const diff = batas - selesai;
-            const abs = Math.abs(diff);
+            const diff = setor - deadline;
+            if (diff <= 0) return { teks: 'Tepat Waktu', cls: 'badge-tepat' };
+            const abs = diff;
             const hari = Math.floor(abs / 86400000);
             const jam = Math.floor((abs % 86400000) / 3600000);
             const menit = Math.floor((abs % 3600000) / 60000);
@@ -794,11 +848,40 @@
             if (hari > 0) bag = `${hari} hari ${jam} jam`;
             else if (jam > 0) bag = `${jam} jam ${menit} menit`;
             else bag = `${menit} menit`;
+            return { teks: `Telat ${bag}`, cls: 'badge-lebih', diffMs: diff };
+        }
 
+        // ==================== HITUNG LAMA MENGERJAKAN PR (realtime) ====================
+        function hitungLamaMengerjakanPR(row) {
+            const basis = row.tglPembuatanPR || row.createdAt;
+            if (!basis) return { teks: '', cls: 'cell-empty' };
+            const start = new Date(String(basis).replace(' ', 'T'));
+            if (isNaN(start)) return { teks: '', cls: 'cell-empty' };
+            const batas = new Date(start.getTime() + 48 * 3600 * 1000);
+            const selesai = row.tglDikerjakan ? new Date(String(row.tglDikerjakan).replace(' ', 'T')) : new Date();
+            if (isNaN(selesai)) return { teks: '', cls: 'cell-empty' };
+
+            const diff = batas - selesai;
+            const abs = Math.abs(diff);
+            const hari = Math.floor(abs / 86400000);
+            const jam = Math.floor((abs % 86400000) / 3600000);
+            const menit = Math.floor((abs % 3600000) / 60000);
+            const detik = Math.floor((abs % 60000) / 1000);
+            let bag = '';
+            if (hari > 0) bag = `${hari} hari ${jam} jam ${menit} mnt`;
+            else if (jam > 0) bag = `${jam} jam ${menit} mnt ${detik} dtk`;
+            else bag = `${menit} mnt ${detik} dtk`;
+
+            const sudahDikerjakan = !!row.tglDikerjakan;
             if (diff >= 0) {
-                return { teks: `Sisa ${bag}`, cls: row.tglDikerjakan ? 'badge-sisa' : 'badge-menunggu' };
+                const tepat = sudahDikerjakan && diff >= 0;
+                return {
+                    teks: `Sisa ${bag}`,
+                    cls: sudahDikerjakan ? 'badge-sisa' : 'badge-menunggu',
+                    tepat: tepat
+                };
             } else {
-                return { teks: `Lebih ${bag}`, cls: 'badge-lebih' };
+                return { teks: `Lebih ${bag}`, cls: 'badge-lebih', tepat: false };
             }
         }
 
@@ -808,15 +891,23 @@
             const verif = row.verifikasiPR || 'Belum Diverifikasi';
             if (verif === 'Tidak Ada PR') return 'Tidak Ada PR';
             if (verif === 'Sudah Diverifikasi') return 'Sudah Diverifikasi';
-            const sb = row.statusBerkasSaatIni || row.statusBerkas || '';
-            if (sb === 'Menunggu Verifikasi') return 'Menunggu Verifikasi';
-            if (sb === 'Tidak Lengkap' || sb === 'Lengkap') return 'Menunggu Verifikasi';
+
+            const adaPR = !!(row.tglPembuatanPR || row.ruanganPR);
+            const sb = (row.statusBerkasSaatIni || row.statusBerkas || '').trim();
+            const sudahDikerjakan = !!(row.tglDikerjakan || row.petugasMengerjakan);
+
+            if (!adaPR && !sudahDikerjakan && sb !== 'Lengkap' && sb !== 'Tidak Lengkap') {
+                return 'Belum Dikerjakan';
+            }
+            if (sudahDikerjakan || sb === 'Lengkap' || sb === 'Tidak Lengkap' || sb === 'Menunggu Verifikasi') {
+                return 'Menunggu Verifikasi';
+            }
             return 'Belum Dikerjakan';
         }
 
         function isVerifBerkas(row) {
-            const v = row.verifikasiBerkas || '';
-            return v === 'Verifikasi Lengkap' || v.indexOf('PR Ruangan') === 0 || !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas);
+            const v = String(row.verifikasiBerkas || '').trim();
+            return v === 'Verifikasi Lengkap' || /^PR Ruangan/.test(v) || !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas);
         }
 
         function findRow(rowIndex, sheetName, tanggalPulang) {
@@ -825,6 +916,7 @@
                 || allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName);
         }
 
+        // ==================== FORM ITEMS + AUTO KETERANGAN ====================
         function renderItemForm(containerId, itemsData = {}) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
@@ -837,15 +929,31 @@
                 div.innerHTML = `
                     <div class="item-title">${def.label}</div>
                     <div class="radio-row">
-                        <label><input type="radio" name="${containerId}_${def.key}" value="TL" ${tipe === 'TL' ? 'checked' : ''} ${def.tipeWajib ? 'required' : ''}> TL</label>
-                        <label><input type="radio" name="${containerId}_${def.key}" value="L" ${tipe === 'L' ? 'checked' : ''} ${def.tipeWajib ? 'required' : ''}> L</label>
-                        <label style="margin-left:auto;font-weight:500;color:#888;"><input type="radio" name="${containerId}_${def.key}" value=""> Kosong</label>
+                        <label><input type="radio" name="${containerId}_${def.key}" value="TL" ${tipe === 'TL' ? 'checked' : ''}> TL</label>
+                        <label><input type="radio" name="${containerId}_${def.key}" value="L" ${tipe === 'L' ? 'checked' : ''}> L</label>
+                        <label style="margin-left:auto;font-weight:500;color:#888;"><input type="radio" name="${containerId}_${def.key}" value="" ${!tipe ? 'checked' : ''}> Kosong</label>
                     </div>
                     <select data-item="${def.key}">
                         <option value="">-- Keterangan --</option>
                         ${def.options.map(o => `<option value="${escapeHtml(o)}" ${ket === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
                     </select>`;
                 container.appendChild(div);
+
+                // Auto keterangan saat radio berubah
+                const radios = div.querySelectorAll(`input[name="${containerId}_${def.key}"]`);
+                const sel = div.querySelector('select');
+                radios.forEach(r => {
+                    r.addEventListener('change', () => {
+                        if (r.checked && r.value === 'L') {
+                            sel.value = 'SUDAH LENGKAP';
+                        } else if (r.checked && r.value === '') {
+                            if (!sel.value) sel.value = def.defaultKosong;
+                        } else if (r.checked && r.value === 'TL') {
+                            // TL wajib keterangan - user isi sendiri
+                            if (sel.value === 'SUDAH LENGKAP') sel.value = '';
+                        }
+                    });
+                });
             });
         }
 
@@ -872,17 +980,27 @@
                     if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
                 } else {
                     if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
-                    if (!tipe && !ket) { showAlert(`❌ ${def.label}: keterangan wajib (minimal "TIDAK ADA ...").`, 'error'); return false; }
+                    if (!tipe && !ket) { showAlert(`❌ ${def.label}: keterangan wajib (minimal "${def.defaultKosong}").`, 'error'); return false; }
                 }
             }
             return true;
         }
 
+        // ==================== FILTER ====================
         function toggleFilterMode() {
             const mode = document.getElementById('filterMode').value;
             document.getElementById('filterBulanWrap').classList.toggle('active', mode === 'bulan');
             document.getElementById('filterHariWrap').classList.toggle('active', mode === 'hari');
             document.getElementById('filterRentangWrap').classList.toggle('active', mode === 'rentang');
+        }
+
+        function toggleFilterRuangan() {
+            const jenis = document.getElementById('filterRuanganJenis').value;
+            document.getElementById('filterRuanganWrap').classList.toggle('active', jenis !== '');
+        }
+
+        function toggleCardInput() {
+            document.getElementById('cardInput').classList.toggle('collapsed');
         }
 
         function updateStatsUI() {
@@ -895,16 +1013,18 @@
             document.getElementById('titleDataInfo').textContent = `${tf} pasien ditampilkan`;
         }
 
-        function fetchDataPasien(params) {
+        // ==================== FETCH ====================
+        function fetchJSONP(params, action) {
             return new Promise((resolve, reject) => {
-                const cb = "jsonpCallback_" + Date.now();
+                const cb = "jsonpCallback_" + Date.now() + Math.floor(Math.random()*1000);
                 const script = document.createElement('script');
-                let qs = '';
-                if (params.bulan) qs += `&bulan=${encodeURIComponent(params.bulan)}`;
-                if (params.tanggal) qs += `&tanggal=${encodeURIComponent(params.tanggal)}`;
-                if (params.dari) qs += `&dari=${encodeURIComponent(params.dari)}`;
-                if (params.sampai) qs += `&sampai=${encodeURIComponent(params.sampai)}`;
-                const url = `${API_URL}?action=getDataPasien${qs}&callback=${cb}`;
+                let qs = `action=${encodeURIComponent(action)}`;
+                if (params) {
+                    Object.keys(params).forEach(k => {
+                        if (params[k]) qs += `&${k}=${encodeURIComponent(params[k])}`;
+                    });
+                }
+                const url = `${API_URL}?${qs}&callback=${cb}`;
                 window[cb] = r => { delete window[cb]; document.body.removeChild(script); resolve(r); };
                 script.onerror = () => { delete window[cb]; document.body.removeChild(script); reject(new Error("Network error")); };
                 script.src = url;
@@ -927,13 +1047,15 @@
                 params.sampai = document.getElementById('filterSampai').value || '';
             }
 
+            const TOTAL_COLS_TABLE = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4 + 2;
             const tbody = document.getElementById('tbody-data');
-            tbody.innerHTML = `<tr><td colspan="45"><div class="table-loading"><div class="spinner-ring"></div><div class="loading-msg">Memuat data...</div></div></td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="${TOTAL_COLS_TABLE}"><div class="table-loading"><div class="spinner-ring"></div><div class="loading-msg">Memuat data...</div></div></td></tr>`;
 
             try {
-                const res = await fetchDataPasien(params);
+                const res = await fetchJSONP(params, 'getDataPasien');
                 if (res.success) {
                     allData = res.data || [];
+                    selectedRows.clear();
                     currentPage = 1;
                     applyFilter();
                 } else {
@@ -947,36 +1069,83 @@
             }
         }
 
-        async function loadData() { await loadDataWithFilter(); }
-
         function applyFilter() {
             const sf = document.getElementById('filterStatus').value;
+            const jenisR = document.getElementById('filterRuanganJenis').value;
             const rf = document.getElementById('filterRuangan').value;
+
             filteredData = allData.filter(item => {
                 const s = getStatusPR(item);
                 if (sf !== 'all' && s !== sf) return false;
-                if (rf !== 'all' && String(item.ruangan || '') !== rf) return false;
+                if (jenisR === 'pasien' && rf !== 'all' && String(item.ruangan || '') !== rf) return false;
+                if (jenisR === 'pr' && rf !== 'all' && String(item.ruanganPR || '') !== rf) return false;
                 return true;
             });
+            selectedRows.clear();
             currentPage = 1;
             updateStatsUI();
-            renderSummary(filteredData, rf);
+            renderSummary(filteredData, jenisR, rf);
             applySortAndRender();
         }
 
-        function renderSummary(data, ruanganFilter) {
-            document.getElementById('summaryTotalPasien').textContent = data.length;
-            document.getElementById('summaryRuanganLabel').textContent = ruanganFilter === 'all' ? '(Semua Ruangan)' : `(${ruanganFilter})`;
-            document.getElementById('summaryItems').innerHTML = ITEM_DEFS.map(def => {
+        // ==================== SUMMARY (versi animasi) ====================
+        function animateCountUp(el, target, duration = 700) {
+            const start = 0;
+            const startTime = performance.now();
+            function step(now) {
+                const t = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                el.textContent = Math.round(start + (target - start) * eased);
+                if (t < 1) requestAnimationFrame(step);
+                else el.textContent = target;
+            }
+            requestAnimationFrame(step);
+        }
+
+        function renderSummary(data, jenisR, rf) {
+            const total = data.length;
+            const totalEl = document.getElementById('summaryTotalPasien');
+            animateCountUp(totalEl, total);
+            let labelR = '(Semua Ruangan)';
+            if (jenisR === 'pasien' && rf !== 'all') labelR = `(Pasien: ${rf})`;
+            else if (jenisR === 'pr' && rf !== 'all') labelR = `(PR: ${rf})`;
+            document.getElementById('summaryRuanganLabel').textContent = labelR;
+
+            // Sub: total tepat waktu / telat
+            let tepat = 0, telat = 0, totalTelatMs = 0;
+            data.forEach(row => {
+                const lp = hitungLamaPenyetoran(row);
+                if (lp.teks === 'Tepat Waktu') tepat++;
+                else if (lp.teks && lp.teks.startsWith('Telat')) { telat++; if (lp.diffMs) totalTelatMs += lp.diffMs; }
+            });
+            document.getElementById('summaryTotalSub').textContent =
+                `${tepat} tepat waktu • ${telat} telat setor`;
+
+            // Item cards
+            const itemsContainer = document.getElementById('summaryItems');
+            itemsContainer.innerHTML = '';
+            ITEM_DEFS.forEach(def => {
                 let l = 0, tl = 0;
                 data.forEach(row => {
                     const v = row.items && row.items[def.key] ? (row.items[def.key].tipe || '').toUpperCase() : '';
                     if (v === 'L') l++;
                     else if (v === 'TL') tl++;
                 });
-                return `<div class="summary-item"><div class="item-title">${def.label.toUpperCase()}</div><div class="item-counts"><span class="count-pill l">L: ${l}</span><span class="count-pill tl">TL: ${tl}</span></div></div>`;
-            }).join('');
+                const totalItem = l + tl || 1;
+                const pctL = Math.round((l / totalItem) * 100);
+                const pctTL = Math.round((tl / totalItem) * 100);
+                const card = document.createElement('div');
+                card.className = 'sum-card ' + (tl > l ? 'bad' : 'ok');
+                card.innerHTML = `
+                    <div class="sc-title">${def.label}</div>
+                    <div class="sc-num">${l} <span style="font-size:0.7rem;color:#94a3b8;font-weight:600;">L</span> / ${tl} <span style="font-size:0.7rem;color:#94a3b8;font-weight:600;">TL</span></div>
+                    <div class="sc-bar"><i style="width:0%"></i></div>`;
+                itemsContainer.appendChild(card);
+                const bar = card.querySelector('.sc-bar > i');
+                requestAnimationFrame(() => { bar.style.width = pctL + '%'; });
+            });
 
+            // Status PR
             let cb = 0, cm = 0, cs = 0, ctap = 0;
             data.forEach(row => {
                 const s = getStatusPR(row);
@@ -991,11 +1160,10 @@
                 <div class="status-row"><span class="status-label">Sudah Diverifikasi</span><span class="status-val">${cs}</span></div>
                 <div class="status-row"><span class="status-label">Tidak Ada PR</span><span class="status-val">${ctap}</span></div>`;
 
-            const statusDefs = ['Menunggu Verifikasi', 'Lengkap', 'Tidak Lengkap'];
-            const sc = {};
-            statusDefs.forEach(s => sc[s] = 0);
+            // Status berkas
+            const sc = { 'Menunggu Verifikasi': 0, 'Lengkap': 0, 'Tidak Lengkap': 0 };
             data.forEach(row => {
-                const s = row.statusBerkasSaatIni || row.statusBerkas || 'Menunggu Verifikasi';
+                const s = String(row.statusBerkasSaatIni || row.statusBerkas || 'Menunggu Verifikasi').trim() || 'Menunggu Verifikasi';
                 sc[s] = (sc[s] || 0) + 1;
             });
             const list = document.getElementById('summaryStatusList');
@@ -1006,8 +1174,28 @@
                 el.innerHTML = `<span class="status-label">${escapeHtml(s)}</span><span class="status-val">${sc[s]}</span>`;
                 list.appendChild(el);
             });
+
+            // Lama penyetoran per periode
+            const setorList = document.getElementById('summarySetorList');
+            if (telat === 0) {
+                setorList.innerHTML = `<div class="status-row"><span class="status-label">Rata-rata telat</span><span class="status-val">0 menit</span></div>`;
+            } else {
+                const avgMs = totalTelatMs / telat;
+                const hari = Math.floor(avgMs / 86400000);
+                const jam = Math.floor((avgMs % 86400000) / 3600000);
+                const menit = Math.floor((avgMs % 3600000) / 60000);
+                let avgText = '';
+                if (hari > 0) avgText = `${hari} hari ${jam} jam`;
+                else if (jam > 0) avgText = `${jam} jam ${menit} menit`;
+                else avgText = `${menit} menit`;
+                setorList.innerHTML = `
+                    <div class="status-row"><span class="status-label">Tepat Waktu</span><span class="status-val">${tepat}</span></div>
+                    <div class="status-row"><span class="status-label">Telat Setor</span><span class="status-val">${telat}</span></div>
+                    <div class="status-row"><span class="status-label">Rata-rata Telat</span><span class="status-val">${avgText}</span></div>`;
+            }
         }
 
+        // ==================== SORT & TABLE ====================
         function sortBy(field) {
             if (sortField === field) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
             else { sortField = field; sortDir = 'asc'; }
@@ -1086,12 +1274,12 @@
                 <th rowspan="2" class="sortable" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN</th>
                 <th rowspan="2" class="sortable" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN</th>
                 <th rowspan="2" class="sortable" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
-                <th rowspan="2" class="sortable" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP</th>
-                <th rowspan="2" class="sortable" data-sort="tanggalPulang" onclick="sortBy('tanggalPulang')">TANGGAL PASIEN PULANG</th>
-                <th rowspan="2" class="sortable" data-sort="tanggalSetor" onclick="sortBy('tanggalSetor')">TANGGAL SETOR DRM</th>`;
+                <th rowspan="2" class="sortable" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP</th>`;
             ITEM_DEFS.forEach(def => { r1 += `<th colspan="3" class="item-parent">${def.label.toUpperCase()}</th>`; });
             r1 += `<th rowspan="2">KETERANGAN</th>
                 <th rowspan="2" class="sortable" data-sort="statusBerkas" onclick="sortBy('statusBerkas')">STATUS BERKAS</th>
+                <th rowspan="2" class="sortable" data-sort="tanggalPulang" onclick="sortBy('tanggalPulang')">TANGGAL PASIEN PULANG</th>
+                <th rowspan="2" class="sortable" data-sort="tanggalSetor" onclick="sortBy('tanggalSetor')">TANGGAL SETOR DRM</th>
                 <th rowspan="2">LAMA WAKTU PENYETORAN</th>
                 <th colspan="8" class="pr-parent">PR RUANGAN</th>
                 <th colspan="4" class="verif-parent">VERIFIKASI</th></tr>`;
@@ -1132,7 +1320,7 @@
         function renderTable(data, startIndex) {
             const tbody = document.getElementById('tbody-data');
             tbody.innerHTML = '';
-            const totalCols = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4;
+            const totalCols = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4 + 2;
             if (!data || data.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`;
                 return;
@@ -1140,7 +1328,6 @@
             data.forEach((row, index) => {
                 const tr = document.createElement('tr');
                 const gi = startIndex + index;
-                const statusPR = getStatusPR(row);
                 const statusBerkasAsli = row.statusBerkas || 'Menunggu Verifikasi';
                 const statusBerkasSaatIni = row.statusBerkasSaatIni || statusBerkasAsli;
 
@@ -1192,7 +1379,7 @@
                     itemCells += `<td><input type="checkbox" ${tipe === 'TL' ? 'checked' : ''} disabled></td><td><input type="checkbox" ${tipe === 'L' ? 'checked' : ''} disabled></td><td class="ket-cell">${ket ? escapeHtml(ket) : '<span class="cell-empty">-</span>'}</td>`;
                 });
 
-                const durasiSetor = hitungDurasi(row.tanggalPulang, row.tanggalSetor);
+                const lamaSetor = hitungLamaPenyetoran(row);
                 const lamaKerja = hitungLamaMengerjakanPR(row);
                 const tglPembuatanPR = row.tglPembuatanPR ? `<span class="cell-date">${escapeHtml(formatDateTime(row.tglPembuatanPR))}</span>` : '<span class="cell-empty">-</span>';
                 const ruangPR = row.ruanganPR ? escapeHtml(row.ruanganPR) : '<span class="cell-empty">-</span>';
@@ -1203,35 +1390,59 @@
                 const tglVer = row.tglVerifikasi ? `<span class="cell-date">${escapeHtml(formatDateTime(row.tglVerifikasi))}</span>` : '<span class="cell-empty">-</span>';
                 const petVer = row.petugasVerifikasi ? escapeHtml(row.petugasVerifikasi) : '<span class="cell-empty">-</span>';
                 const tglPul = tp ? `<span class="cell-date">${escapeHtml(formatDate(tp))}</span>` : '<span class="cell-empty">-</span>';
-                const tglSetor = row.tanggalSetor ? `<span class="cell-date">${escapeHtml(formatDate(row.tanggalSetor))}</span>` : '<span class="cell-empty">-</span>';
+                const tglSetor = row.tanggalSetor ? `<span class="cell-date">${escapeHtml(formatDateTime(row.tanggalSetor))}</span>` : '<span class="cell-empty">-</span>';
                 const ketUmum = row.keteranganUmum ? `<div class="ket-cell">${escapeHtml(row.keteranganUmum)}</div>` : '<span class="cell-empty">-</span>';
 
                 const isSelected = selectedRows.has(rowKey(row));
                 const rowJson = escapeHtml(JSON.stringify({ rowIndex, sheetName, tanggalPulang: tp, nama: row.nama, noRm: row.noRm }));
 
-                const lamaKerjaCell = lamaKerja.teks ? `<span class="${lamaKerja.cls}">${escapeHtml(lamaKerja.teks)}</span>` : '<span class="cell-empty">-</span>';
+                let lamaKerjaCell;
+                if (lamaKerja.teks) {
+                    const tepatBadge = lamaKerja.tepat ? '<span class="badge-tepat">Tepat Waktu</span>' : '';
+                    lamaKerjaCell = `<span class="${lamaKerja.cls}" data-countdown="1" data-basis="${escapeHtml(row.tglPembuatanPR || row.createdAt || '')}" data-selesai="${escapeHtml(row.tglDikerjakan || '')}">${escapeHtml(lamaKerja.teks)}</span>${tepatBadge}`;
+                } else {
+                    lamaKerjaCell = '<span class="cell-empty">-</span>';
+                }
+
+                const setorCell = lamaSetor.teks
+                    ? `<span class="${lamaSetor.cls}">${escapeHtml(lamaSetor.teks)}</span>`
+                    : '<span class="cell-empty">-</span>';
+
+                // Riwayat kunjungan badge (dari cache)
+                const rm = String(row.noRm || '').trim();
+                const cachedRiwayat = riwayatCache.get(rm);
+                const adaRiwayat = cachedRiwayat && cachedRiwayat.length > 1;
+                const riwayatBadge = adaRiwayat
+                    ? `<span class="riwayat-badge" onclick="openRiwayatKunjunganModal('${escapeHtml(rm)}')" title="Klik untuk lihat riwayat kunjungan"><i class="fa-solid fa-bell"></i> ${cachedRiwayat.length}x</span>`
+                    : '';
 
                 tr.innerHTML = `
                     <td style="text-align:center;"><input type="checkbox" class="row-check" data-row="${rowJson}" ${isSelected ? 'checked' : ''} onchange="toggleRowCheck(this)"></td>
                     <td style="text-align:center;"><div class="action-dropdown">
-                        <button class="action-btn" onclick="toggleDropdown('drop-${gi}', this)">Aksi <i class="fas fa-caret-down"></i></button>
+                        <button class="action-btn" onclick="toggleDropdown('drop-${gi}')">Aksi <i class="fas fa-caret-down"></i></button>
                         <div class="dropdown-content" id="drop-${gi}">${actionMenu}</div>
                     </div></td>
-                    <td>${gi + 1}</td><td><strong>${escapeHtml(row.noRm || '')}</strong></td>
+                    <td>${gi + 1}</td>
+                    <td><span class="rm-wrap"><strong>${escapeHtml(row.noRm || '')}</strong>${riwayatBadge}</span></td>
                     <td class="text-left">${escapeHtml(row.nama || '')}</td>
                     <td class="text-left">${escapeHtml(row.penjamin || '')}</td>
                     <td class="text-left">${escapeHtml(row.ruangan || '')}</td>
                     <td class="text-left">${escapeHtml(row.dpjp || '')}</td>
-                    <td>${tglPul}</td><td>${tglSetor}</td>
                     ${itemCells}
                     <td>${ketUmum}</td><td>${statusBadge}</td>
-                    <td>${durasiSetor ? `<span class="cell-date">${escapeHtml(durasiSetor)}</span>` : '<span class="cell-empty">-</span>'}</td>
+                    <td>${tglPul}</td><td>${tglSetor}</td>
+                    <td>${setorCell}</td>
                     <td>${tglPembuatanPR}</td><td>${ruangPR}</td><td>${catatanPR}</td>
                     <td>${tglDik}</td><td>${lamaKerjaCell}</td>
                     <td>${petMeng}</td><td>${ketPR}</td><td>${verifPRBadge}</td>
                     <td>${statusSaatIniBadge}</td><td>${verifBerkasBadge}</td>
                     <td>${tglVer}</td><td>${petVer}</td>`;
                 tbody.appendChild(tr);
+            });
+            // trigger riwayat cek untuk RM yang belum di-cache (async, gak block render)
+            data.forEach(row => {
+                const rm = String(row.noRm || '').trim();
+                if (rm && !riwayatCache.has(rm)) cekRiwayatNoRm(rm, true);
             });
         }
 
@@ -1247,6 +1458,42 @@
                 document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show'));
             }
         });
+
+        // ==================== REALTIME COUNTDOWN ====================
+        function updateCountdowns() {
+            document.querySelectorAll('[data-countdown="1"]').forEach(el => {
+                const basis = el.dataset.basis;
+                const selesaiStr = el.dataset.selesai;
+                if (!basis) return;
+                const start = new Date(String(basis).replace(' ', 'T'));
+                if (isNaN(start)) return;
+                const batas = new Date(start.getTime() + 48 * 3600 * 1000);
+                const selesai = selesaiStr ? new Date(String(selesaiStr).replace(' ', 'T')) : new Date();
+                if (isNaN(selesai)) return;
+                const diff = batas - selesai;
+                const abs = Math.abs(diff);
+                const hari = Math.floor(abs / 86400000);
+                const jam = Math.floor((abs % 86400000) / 3600000);
+                const menit = Math.floor((abs % 3600000) / 60000);
+                const detik = Math.floor((abs % 60000) / 1000);
+                let bag = '';
+                if (hari > 0) bag = `${hari} hari ${jam} jam ${menit} mnt`;
+                else if (jam > 0) bag = `${jam} jam ${menit} mnt ${detik} dtk`;
+                else bag = `${menit} mnt ${detik} dtk`;
+                if (diff >= 0) {
+                    el.textContent = `Sisa ${bag}`;
+                    el.className = selesaiStr ? 'badge-sisa' : 'badge-menunggu';
+                } else {
+                    el.textContent = `Lebih ${bag}`;
+                    el.className = 'badge-lebih';
+                }
+            });
+        }
+
+        function startRealtimeCountdown() {
+            if (timerRealtime) clearInterval(timerRealtime);
+            timerRealtime = setInterval(updateCountdowns, 10000);
+        }
 
         // ==================== MODAL KERJAKAN PR ====================
         function openEditModal(rowIndex, sheetName, tanggalPulang) {
@@ -1289,7 +1536,7 @@
                 if (json.success) {
                     showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success');
                     closeEditModal();
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1343,7 +1590,7 @@
                 if (json.success) {
                     showAlert('✅ Data berhasil diupdate!', 'success');
                     closeEditDataDasarModal();
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1382,7 +1629,7 @@
                 if (json.success) {
                     showAlert('✅ Data berhasil dihapus!', 'success');
                     closeHapusDataModal();
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal hapus'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1454,7 +1701,7 @@
                 if (json.success) {
                     showAlert('✅ Verifikasi PR berhasil!', 'success');
                     closeReviewModal();
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal verifikasi'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1531,7 +1778,7 @@
                 if (json.success) {
                     showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success');
                     closeVerifyBerkasModal();
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1549,7 +1796,7 @@
                 const json = await res.json();
                 if (json.success) {
                     showAlert('✅ Verifikasi berkas dibatalkan!', 'success');
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal batal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
@@ -1610,7 +1857,7 @@
                     showAlert('✅ Verifikasi berkas massal selesai: ' + (json.message || ''), 'success');
                     selectedRows.clear();
                     closeVerifBerkasMassal();
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal proses massal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1664,7 +1911,7 @@
                 if (json.success) {
                     showAlert('✅ PR berhasil dibuat!', 'success');
                     closeBuatPrModal();
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal simpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1714,33 +1961,18 @@
                     showAlert('✅ Kirim PR massal selesai: ' + (json.message || ''), 'success');
                     selectedRows.clear();
                     closeBuatPrMassal();
-                    await loadData();
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal proses massal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== MODAL RIWAYAT PR (SATU TABEL) ====================
+        // ==================== MODAL RIWAYAT PR ====================
         function openRiwayatModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
             const riwayat = row.riwayatPR || [];
-
             let semua = riwayat.slice();
-            if (row.tglPembuatanPR || row.ruanganPR) {
-                semua.push({
-                    tglPembuatanPR: row.tglPembuatanPR,
-                    ruanganPR: row.ruanganPR,
-                    catatanPR: row.catatanPR,
-                    tglDikerjakan: row.tglDikerjakan,
-                    petugasMengerjakan: row.petugasMengerjakan,
-                    keteranganPR: row.keteranganPR,
-                    tglVerifikasi: row.tglVerifikasi,
-                    petugasVerifikasi: row.petugasVerifikasi,
-                    statusPR: row.statusBerkasSaatIni || row.statusBerkas || '',
-                    catatanVerifikasi: row.catatanVerifikasi || ''
-                });
-            }
 
             let html = `<div class="modal-info"><strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')}) — ${semua.length} riwayat PR</div>`;
             if (semua.length === 0) {
@@ -1761,9 +1993,8 @@
                         <th>Petugas Verifikasi</th>
                     </tr></thead><tbody>`;
                 semua.forEach((r, idx) => {
-                    const nomor = idx + 1;
                     html += `<tr>
-                        <td class="cell-center">${nomor}</td>
+                        <td class="cell-center">${idx + 1}</td>
                         <td>${r.tglPembuatanPR ? formatDateTime(r.tglPembuatanPR) : '-'}</td>
                         <td>${escapeHtml(r.ruanganPR || '-')}</td>
                         <td>${escapeHtml(r.catatanPR || '-')}</td>
@@ -1782,6 +2013,83 @@
             document.getElementById('riwayatModal').classList.add('show');
         }
         function closeRiwayatModal() { document.getElementById('riwayatModal').classList.remove('show'); }
+
+        // ==================== RIWAYAT KUNJUNGAN (No RM) ====================
+        async function cekRiwayatNoRm(noRm, silent) {
+            const rm = String(noRm || '').trim();
+            if (!rm) return;
+            if (riwayatCache.has(rm)) return riwayatCache.get(rm);
+            try {
+                const res = await fetchJSONP({ noRm: rm }, 'getRiwayatByNoRm');
+                if (res.success) {
+                    const data = res.data || [];
+                    riwayatCache.set(rm, data);
+                    if (!silent && data.length > 0) {
+                        const hint = document.getElementById('rmRiwayatHint');
+                        if (hint) {
+                            hint.textContent = `🔔 No RM ini punya ${data.length} riwayat kunjungan (klik untuk lihat)`;
+                            hint.classList.add('show');
+                            hint.style.cursor = 'pointer';
+                            hint.onclick = () => openRiwayatKunjunganModal(rm);
+                        }
+                    }
+                    return data;
+                }
+            } catch (e) { /* ignore */ }
+            return [];
+        }
+
+        function openRiwayatKunjunganModal(noRm) {
+            const rm = String(noRm || '').trim();
+            const data = riwayatCache.get(rm) || [];
+            let html = `<div class="modal-info"><strong>No RM: ${escapeHtml(rm)}</strong> — ${data.length} kunjungan</div>`;
+            if (data.length === 0) {
+                html += `<div class="empty-state"><i class="fa-solid fa-inbox"></i>Belum ada riwayat kunjungan</div>`;
+            } else {
+                html += `<div style="overflow-x:auto;"><table class="riwayat-table">
+                    <thead><tr>
+                        <th>No</th><th>Tgl Pulang</th><th>Nama</th><th>Ruangan</th><th>DPJP</th>
+                        <th>Tgl Setor</th><th>Status Berkas</th><th>Verif PR</th><th>Verif Berkas</th>
+                    </tr></thead><tbody>`;
+                data.forEach((r, idx) => {
+                    html += `<tr>
+                        <td class="cell-center">${idx + 1}</td>
+                        <td>${r.tanggalPulang ? formatDate(r.tanggalPulang) : '-'}</td>
+                        <td>${escapeHtml(r.nama || '-')}</td>
+                        <td>${escapeHtml(r.ruangan || '-')}</td>
+                        <td>${escapeHtml(r.dpjp || '-')}</td>
+                        <td>${r.tanggalSetor ? formatDateTime(r.tanggalSetor) : '-'}</td>
+                        <td>${escapeHtml(r.statusBerkasSaatIni || r.statusBerkas || '-')}</td>
+                        <td>${escapeHtml(r.verifikasiPR || '-')}</td>
+                        <td>${escapeHtml(r.verifikasiBerkas || '-')}</td>
+                    </tr>`;
+                });
+                html += `</tbody></table></div>`;
+            }
+            document.getElementById('riwayatKunjunganContent').innerHTML = html;
+            document.getElementById('riwayatKunjunganModal').classList.add('show');
+        }
+        function closeRiwayatKunjunganModal() { document.getElementById('riwayatKunjunganModal').classList.remove('show'); }
+
+        // Deteksi No RM saat input form
+        let rmDebounceTimer = null;
+        document.getElementById('noRm').addEventListener('input', function() {
+            const rm = this.value.trim();
+            const hint = document.getElementById('rmRiwayatHint');
+            hint.classList.remove('show');
+            hint.onclick = null;
+            if (rmDebounceTimer) clearTimeout(rmDebounceTimer);
+            if (rm.length < 3) return;
+            rmDebounceTimer = setTimeout(async () => {
+                const data = await cekRiwayatNoRm(rm, false);
+                if (data.length > 0) {
+                    hint.textContent = `🔔 No RM ini punya ${data.length} riwayat kunjungan (klik untuk lihat)`;
+                    hint.classList.add('show');
+                    hint.style.cursor = 'pointer';
+                    hint.onclick = () => openRiwayatKunjunganModal(rm);
+                }
+            }, 600);
+        });
 
         // ==================== SUBMIT FORM ====================
         document.getElementById('pasienForm').addEventListener('submit', async function(e) {
@@ -1813,7 +2121,9 @@
                     showAlert('✅ Data berhasil disimpan!', 'success');
                     document.getElementById('pasienForm').reset();
                     renderItemForm('formItems');
-                    await loadData();
+                    document.getElementById('rmRiwayatHint').classList.remove('show');
+                    riwayatCache.delete(data.noRm);
+                    await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal menyimpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally {
@@ -1830,14 +2140,15 @@
             headers.push('Keterangan','Status Berkas','Status Berkas Saat Ini','Lama Waktu Penyetoran','Tgl Pembuatan PR','Ruangan PR','Catatan PR','Tgl Dikerjakan','Lama Waktu Mengerjakan PR','Petugas Mengerjakan','Keterangan PR','Verifikasi PR','Verifikasi Berkas','Tgl Verifikasi','Petugas Verifikasi');
             const rows = [headers];
             sortedData.forEach((row, idx) => {
-                const r = [idx + 1, row.noRm || '', row.nama || '', row.penjamin || '', row.ruangan || '', row.dpjp || '', row.tanggalPulang ? formatDate(row.tanggalPulang) : '', row.tanggalSetor ? formatDate(row.tanggalSetor) : ''];
+                const r = [idx + 1, row.noRm || '', row.nama || '', row.penjamin || '', row.ruangan || '', row.dpjp || '', row.tanggalPulang ? formatDate(row.tanggalPulang) : '', row.tanggalSetor ? formatDateTime(row.tanggalSetor) : ''];
                 ITEM_DEFS.forEach(def => {
                     const val = row.items && row.items[def.key] ? row.items[def.key] : {};
                     const tipe = (val.tipe || '').toUpperCase();
                     r.push(tipe === 'TL' ? 'TL' : '', tipe === 'L' ? 'L' : '', val.keterangan || '');
                 });
+                const lamaSetor = hitungLamaPenyetoran(row);
                 const lamaKerja = hitungLamaMengerjakanPR(row);
-                r.push(row.keteranganUmum || '', row.statusBerkas || '', row.statusBerkasSaatIni || '', hitungDurasi(row.tanggalPulang, row.tanggalSetor) || '', row.tglPembuatanPR ? formatDateTime(row.tglPembuatanPR) : '', row.ruanganPR || '', row.catatanPR || '', row.tglDikerjakan ? formatDateTime(row.tglDikerjakan) : '', lamaKerja.teks || '', row.petugasMengerjakan || '', row.keteranganPR || '', row.verifikasiPR || '', row.verifikasiBerkas || '', row.tglVerifikasi ? formatDateTime(row.tglVerifikasi) : '', row.petugasVerifikasi || '');
+                r.push(row.keteranganUmum || '', row.statusBerkas || '', row.statusBerkasSaatIni || '', lamaSetor.teks || '', row.tglPembuatanPR ? formatDateTime(row.tglPembuatanPR) : '', row.ruanganPR || '', row.catatanPR || '', row.tglDikerjakan ? formatDateTime(row.tglDikerjakan) : '', lamaKerja.teks || '', row.petugasMengerjakan || '', row.keteranganPR || '', row.verifikasiPR || '', row.verifikasiBerkas || '', row.tglVerifikasi ? formatDateTime(row.tglVerifikasi) : '', row.petugasVerifikasi || '');
                 rows.push(r);
             });
             const ws = XLSX.utils.aoa_to_sheet(rows);
@@ -1848,22 +2159,15 @@
             showAlert('✅ Export Excel berhasil.', 'success');
         }
 
-        // ==================== REALTIME REFRESH (hitung mundur) ====================
-        function startRealtimeRefresh() {
-            if (timerRealtime) clearInterval(timerRealtime);
-            timerRealtime = setInterval(() => {
-                if (sortedData.length > 0) {
-                    renderTablePaginated();
-                }
-            }, 60000);
-        }
-
+        // ==================== INIT ====================
         document.addEventListener('DOMContentLoaded', () => {
             renderItemForm('formItems');
             renderTableHeader();
-            toggleFilterMode(); // default: mode kosong → semua input tanggal hidden
-            loadData();
-            startRealtimeRefresh();
+            toggleFilterMode();
+            toggleFilterRuangan();
+            loadDataWithFilter();
+            startRealtimeCountdown();
+            document.getElementById('cardInput').classList.add('collapsed'); // default tertutup? ganti sesuai selera
         });
     </script>
 </body>
