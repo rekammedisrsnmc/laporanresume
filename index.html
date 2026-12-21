@@ -20,8 +20,9 @@
             --radius: 12px; --radius-sm: 8px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg-light); color: var(--text-main); min-height: 100vh; padding: 20px 30px; }
-        .container { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+        body { background: var(--bg-light); color: var(--text-main); min-height: 100vh; padding: 16px 24px; }
+        /* FIX: kanan kiri dimentokin */
+        .container { max-width: 100%; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
         .top-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
         .header-title h1 { font-size: 22px; color: #222; }
         .header-title p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
@@ -29,8 +30,8 @@
         .stat-badge { background: #fff; border: 1px solid var(--gray-200); border-radius: 999px; padding: 6px 14px; font-size: 0.78rem; font-weight: 600; color: var(--gray-600); display: inline-flex; align-items: center; gap: 6px; }
         .stat-badge strong { color: var(--primary-blue); }
 
-        .card { background: var(--white); border-radius: var(--radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4; }
-        .card-title { font-size: 16px; font-weight: 600; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eef0f4; }
+        .card { background: var(--white); border-radius: var(--radius); padding: 20px 22px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4; }
+        .card-title { font-size: 16px; font-weight: 600; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #eef0f4; }
         .card-title .title-right { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--gray-500); }
         .card-title.clickable { cursor: pointer; user-select: none; }
         .card-title .chev { margin-left: auto; transition: transform 0.25s; color: var(--gray-400); }
@@ -38,11 +39,11 @@
         .card.collapsed .card-body { display: none; }
         .card.collapsed .card-title .chev { transform: rotate(-90deg); }
 
-        .top-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+        .top-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
         @media (max-width: 1024px) { .top-grid { grid-template-columns: 1fr; } }
 
-        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem 1rem; }
-        .form-group { display: flex; flex-direction: column; gap: 0.25rem; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem 0.9rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.25rem; position: relative; }
         .form-group label { font-weight: 700; font-size: 0.72rem; color: var(--gray-600); letter-spacing: 0.3px; text-transform: uppercase; display: flex; align-items: center; gap: 4px; }
         .form-group input, .form-group select, .form-group textarea {
             padding: 7px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
@@ -51,6 +52,15 @@
         .form-group textarea { resize: vertical; min-height: 50px; }
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 3px rgba(19,85,182,0.1); }
         @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+        /* Autocomplete No RM */
+        .rm-suggest { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); z-index: 60; max-height: 220px; overflow-y: auto; display: none; margin-top: 4px; }
+        .rm-suggest.show { display: block; }
+        .rm-suggest-item { padding: 8px 12px; cursor: pointer; font-size: 0.8rem; border-bottom: 1px solid var(--gray-100); }
+        .rm-suggest-item:last-child { border-bottom: none; }
+        .rm-suggest-item:hover { background: var(--gray-50); }
+        .rm-suggest-item strong { color: var(--primary-blue); }
+        .rm-suggest-item .rm-sub { font-size: 0.7rem; color: var(--gray-500); margin-top: 2px; }
 
         .section-divider { font-size: 0.78rem; font-weight: 700; color: var(--primary-blue); text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e6f0fa; }
 
@@ -96,11 +106,9 @@
         .filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.25rem; }
         .filter-bar label { font-weight: 700; font-size: 0.66rem; color: var(--gray-600); letter-spacing: 0.3px; text-transform: uppercase; }
         .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.8rem; outline: none; background: #fff; min-width: 160px; }
-        /* FIX: hidden beneran walau .filter-group punya display:flex */
         .filter-bar .filter-mode-wrap { display: none !important; flex-direction: column; gap: 0.25rem; }
         .filter-bar .filter-mode-wrap.active { display: flex !important; }
 
-        /* Summary */
         .summary-wrap { display: flex; flex-direction: column; gap: 12px; }
         .summary-total-card { background: linear-gradient(135deg, #1355b6 0%, #2b7de9 100%); color: #fff; border-radius: var(--radius); padding: 18px 20px; position: relative; overflow: hidden; box-shadow: 0 8px 22px rgba(19,85,182,0.25); }
         .summary-total-card::after { content: ""; position: absolute; right: -30px; top: -30px; width: 140px; height: 140px; background: rgba(255,255,255,0.12); border-radius: 50%; }
@@ -130,7 +138,7 @@
         .table-info-bar strong { color: var(--primary-blue); }
 
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
-        .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 550px; }
+        .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 560px; }
         table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.78rem; }
         thead { position: sticky; top: 0; z-index: 10; }
         th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.68rem; text-transform: uppercase; padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
@@ -151,17 +159,20 @@
         tbody tr:hover td { background: var(--gray-50); }
         td input[type="checkbox"] { width: 16px; height: 16px; cursor: not-allowed; accent-color: var(--primary-blue); }
         td input[type="checkbox"].row-check { cursor: pointer; }
-        td input[type="checkbox"].tl-check { accent-color: var(--red); }
         td.tl-on { background: #fde8e8 !important; }
         td.tl-on input[type="checkbox"] { accent-color: var(--red); }
-        td.l-on { background: #e6f8ec !important; }
-        td.l-on input[type="checkbox"] { accent-color: var(--green); }
-        .ket-cell { font-size: 0.7rem; color: var(--gray-600); max-width: 130px; text-align: left; white-space: normal; line-height: 1.3; }
+        /* FIX: L gak diwarnai */
+        /* KET & catatan PR lebih lebar */
+        .ket-cell { font-size: 0.7rem; color: var(--gray-600); min-width: 180px; max-width: 280px; text-align: left; white-space: normal; line-height: 1.35; }
+        td.ket-td { min-width: 200px; max-width: 300px; }
+        td.catatan-pr-td { min-width: 200px; max-width: 320px; }
+        td.pr-ket-td { min-width: 180px; max-width: 280px; }
 
-        /* Pilih semua lebih kecil */
-        .check-all-label { font-size: 0.58rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; align-items: center; gap: 3px; line-height: 1.1; }
-        .check-all-label input[type="checkbox"] { width: 13px; height: 13px; margin: 0; }
-        th.th-check { width: 62px !important; padding: 6px 4px !important; }
+        /* FIX: Pilih Semua atas-bawah, font sama dgn lain */
+        .check-all-label { font-size: 0.68rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1; }
+        .check-all-label span { display: block; }
+        .check-all-label input[type="checkbox"] { width: 14px; height: 14px; margin: 0; }
+        th.th-check { width: 66px !important; padding: 6px 4px !important; }
 
         .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.8rem; color: var(--gray-600); }
         .pagination-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -173,11 +184,12 @@
         .page-info { font-size: 0.8rem; color: var(--gray-600); font-weight: 600; margin: 0 4px; }
 
         .action-dropdown { position: relative; display: inline-block; }
-        .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 5px 10px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.75rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 5px; }
+        /* FIX: tombol aksi lebih kecil */
+        .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 4px 8px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.68rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
         .action-btn:hover { background: var(--gray-200); }
-        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 220px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
+        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 210px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
         .dropdown-content.show { display: block; }
-        .dropdown-content button { width: 100%; padding: 9px 14px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.78rem; display: flex; align-items: center; gap: 8px; }
+        .dropdown-content button { width: 100%; padding: 8px 13px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.74rem; display: flex; align-items: center; gap: 7px; }
         .dropdown-content button:hover { background: var(--gray-50); }
         .dropdown-content .edit-btn { color: var(--primary-blue); }
         .dropdown-content .review-btn { color: var(--green); }
@@ -210,6 +222,8 @@
         .riwayat-table th { background: var(--gray-100); padding: 7px 6px; font-size: 0.65rem; text-transform: uppercase; text-align: center; border: 1px solid var(--gray-200); white-space: nowrap; }
         .riwayat-table td { padding: 6px 8px; border: 1px solid var(--gray-100); font-size: 0.75rem; vertical-align: top; text-align: left; }
         .riwayat-table .cell-center { text-align: center; }
+        .riwayat-del-btn { background: #fce8e8; color: var(--red); border: 1px solid #f5c6cb; border-radius: 6px; padding: 3px 8px; font-size: 0.68rem; font-weight: 600; cursor: pointer; }
+        .riwayat-del-btn:hover { background: #f8d0d4; }
 
         .empty-state { text-align: center; padding: 36px 20px; color: #888; font-size: 0.85rem; }
         .empty-state i { font-size: 36px; display: block; margin-bottom: 12px; opacity: 0.4; }
@@ -242,8 +256,12 @@
         .rm-riwayat-hint { font-size: 0.68rem; color: #b45309; margin-top: 4px; display: none; font-weight: 600; }
         .rm-riwayat-hint.show { display: block; }
 
+        /* FIX: kolom ruangan & dpjp lebih lebar */
+        th.col-ruangan, td.col-ruangan { min-width: 120px; }
+        th.col-dpjp, td.col-dpjp { min-width: 190px; max-width: 240px; white-space: normal; line-height: 1.3; }
+
         @media (max-width: 900px) {
-            body { padding: 15px; }
+            body { padding: 12px; }
             .pagination-bar { flex-direction: column; align-items: stretch; }
         }
     </style>
@@ -265,7 +283,7 @@
         <div id="alertBox" class="alert"></div>
 
         <div class="top-grid">
-            <div class="card" id="cardInput">
+            <div class="card collapsed" id="cardInput">
                 <div class="card-title clickable" onclick="toggleCard('cardInput')">
                     <i class="fa-solid fa-file-medical"></i> Input Data Pasien
                     <i class="fa-solid fa-chevron-down chev"></i>
@@ -276,6 +294,7 @@
                             <div class="form-group">
                                 <label>NO RM <span style="color:red">*</span></label>
                                 <input type="text" id="noRm" required autocomplete="off">
+                                <div class="rm-suggest" id="rmSuggest"></div>
                                 <div class="rm-riwayat-hint" id="rmRiwayatHint"></div>
                             </div>
                             <div class="form-group"><label>NAMA PASIEN <span style="color:red">*</span></label><input type="text" id="nama" required></div>
@@ -347,7 +366,7 @@
                 </div>
             </div>
 
-            <div class="card" id="cardSummary">
+            <div class="card collapsed" id="cardSummary">
                 <div class="card-title clickable" onclick="toggleCard('cardSummary')">
                     <i class="fa-solid fa-chart-pie"></i> Ringkasan Review (Periode Filter)
                     <i class="fa-solid fa-chevron-down chev"></i>
@@ -823,7 +842,7 @@
 
     <!-- MODAL RIWAYAT PR -->
     <div class="modal-overlay" id="riwayatModal">
-        <div class="modal" style="max-width:900px;">
+        <div class="modal" style="max-width:980px;">
             <div class="modal-header"><h3><i class="fas fa-history"></i> Riwayat PR</h3><button class="modal-close" onclick="closeRiwayatModal()">✕</button></div>
             <div id="riwayatContent"></div>
             <div class="btn-group">
@@ -844,7 +863,7 @@
     </div>
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbxewNgPVevXVFrL7NaKy9-ftQJ-1vMgKAVlaIR-9liYZxPgrZ6YqXRKZ-KI19pK6-o/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbxm03aoWHOcJPSYrJV9pU5I0enTp0YbA8ziiyIgq4LdZDnqBxKijZ2PyK0iQgyFVQ/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -902,8 +921,6 @@
             return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
         }
 
-        // ==================== HITUNG LAMA PENYETORAN ====================
-        // Deadline setor = tanggalPulang + 1 hari jam 09:00
         function hitungLamaPenyetoran(row) {
             if (!row.tanggalPulang || !row.tanggalSetor) return { teks: '', cls: 'cell-empty' };
             const tp = String(row.tanggalPulang).slice(0, 10);
@@ -929,8 +946,6 @@
             return { teks: `Telat ${bag}`, cls: 'badge-lebih', diffMs: diff };
         }
 
-        // ==================== HITUNG LAMA MENGERJAKAN PR (realtime) ====================
-        // Hanya muncul kalau tglPembuatanPR ada
         function hitungLamaMengerjakanPR(row) {
             if (!row.tglPembuatanPR) return { teks: '', cls: 'cell-empty' };
             const start = new Date(String(row.tglPembuatanPR).replace(' ', 'T'));
@@ -994,8 +1009,6 @@
                 || allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName);
         }
 
-        // ==================== FORM ITEMS + AUTO KETERANGAN ====================
-        // Radio default TIDAK ada yang checked (biar user pilih sendiri)
         function renderItemForm(containerId, itemsData = {}) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
@@ -1010,7 +1023,7 @@
                     <div class="radio-row">
                         <label><input type="radio" name="${containerId}_${def.key}" value="TL" ${tipe === 'TL' ? 'checked' : ''}> TL</label>
                         <label><input type="radio" name="${containerId}_${def.key}" value="L" ${tipe === 'L' ? 'checked' : ''}> L</label>
-                        <label style="margin-left:auto;font-weight:500;color:#888;"><input type="radio" name="${containerId}_${def.key}" value="K" ${tipe === '' && itemsData[def.key] !== undefined ? '' : ''}> Kosong</label>
+                        <label style="margin-left:auto;font-weight:500;color:#888;"><input type="radio" name="${containerId}_${def.key}" value="K"> Kosong</label>
                     </div>
                     <select data-item="${def.key}">
                         <option value="">-- Keterangan --</option>
@@ -1042,7 +1055,6 @@
                 radios.forEach(r => { if (r.checked) tipe = r.value; });
                 const sel = document.querySelector(`#${containerId} select[data-item="${def.key}"]`);
                 const ket = sel ? sel.value : '';
-                // "K" (kosong) dikonversi jadi tipe kosong "" saat kirim
                 items[def.key] = { tipe: tipe === 'K' ? '' : tipe, keterangan: ket };
             });
             return items;
@@ -1065,7 +1077,6 @@
             return true;
         }
 
-        // ==================== FILTER ====================
         function toggleFilterMode() {
             const mode = document.getElementById('filterMode').value;
             document.getElementById('filterBulanWrap').classList.toggle('active', mode === 'bulan');
@@ -1092,7 +1103,6 @@
             document.getElementById('titleDataInfo').textContent = `${tf} pasien ditampilkan`;
         }
 
-        // ==================== FETCH ====================
         function fetchJSONP(params, action) {
             return new Promise((resolve, reject) => {
                 const cb = "jsonpCallback_" + Date.now() + Math.floor(Math.random()*1000);
@@ -1167,7 +1177,6 @@
             applySortAndRender();
         }
 
-        // ==================== SUMMARY ====================
         function animateCountUp(el, target, duration = 700) {
             const start = 0;
             const startTime = performance.now();
@@ -1268,7 +1277,6 @@
             }
         }
 
-        // ==================== SORT & TABLE ====================
         function sortBy(field) {
             if (sortField === field) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
             else { sortField = field; sortDir = 'asc'; }
@@ -1341,13 +1349,13 @@
         function renderTableHeader() {
             const thead = document.getElementById('tableHead');
             let r1 = `<tr>
-                <th rowspan="2" class="th-check"><span class="check-all-label"><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"> Pilih Semua</span></th>
+                <th rowspan="2" class="th-check"><span class="check-all-label"><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"><span>Pilih</span><span>Semua</span></span></th>
                 <th rowspan="2">AKSI</th><th rowspan="2">NO</th>
                 <th rowspan="2" class="sortable" data-sort="noRm" onclick="sortBy('noRm')">NO RM</th>
                 <th rowspan="2" class="sortable" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN</th>
                 <th rowspan="2" class="sortable" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN</th>
-                <th rowspan="2" class="sortable" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
-                <th rowspan="2" class="sortable" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP</th>`;
+                <th rowspan="2" class="sortable col-ruangan" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
+                <th rowspan="2" class="sortable col-dpjp" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP</th>`;
             ITEM_DEFS.forEach(def => { r1 += `<th colspan="3" class="item-parent">${def.label.toUpperCase()}</th>`; });
             r1 += `<th rowspan="2">KETERANGAN</th>
                 <th rowspan="2" class="sortable" data-sort="statusBerkas" onclick="sortBy('statusBerkas')">STATUS BERKAS</th>
@@ -1450,8 +1458,7 @@
                     const tipe = (val.tipe || '').toUpperCase();
                     const ket = val.keterangan || '';
                     const tlCls = tipe === 'TL' ? ' class="tl-on"' : '';
-                    const lCls = tipe === 'L' ? ' class="l-on"' : '';
-                    itemCells += `<td${tlCls}><input type="checkbox" class="tl-check" ${tipe === 'TL' ? 'checked' : ''} disabled></td><td${lCls}><input type="checkbox" ${tipe === 'L' ? 'checked' : ''} disabled></td><td class="ket-cell">${ket ? escapeHtml(ket) : '<span class="cell-empty">-</span>'}</td>`;
+                    itemCells += `<td${tlCls}><input type="checkbox" ${tipe === 'TL' ? 'checked' : ''} disabled></td><td><input type="checkbox" ${tipe === 'L' ? 'checked' : ''} disabled></td><td class="ket-cell ket-td">${ket ? escapeHtml(ket) : '<span class="cell-empty">-</span>'}</td>`;
                 });
 
                 const lamaSetor = hitungLamaPenyetoran(row);
@@ -1500,15 +1507,15 @@
                     <td><span class="rm-wrap"><strong>${escapeHtml(row.noRm || '')}</strong>${riwayatBadge}</span></td>
                     <td class="text-left">${escapeHtml(row.nama || '')}</td>
                     <td class="text-left">${escapeHtml(row.penjamin || '')}</td>
-                    <td class="text-left">${escapeHtml(row.ruangan || '')}</td>
-                    <td class="text-left">${escapeHtml(row.dpjp || '')}</td>
+                    <td class="text-left col-ruangan">${escapeHtml(row.ruangan || '')}</td>
+                    <td class="text-left col-dpjp">${escapeHtml(row.dpjp || '')}</td>
                     ${itemCells}
-                    <td>${ketUmum}</td><td>${statusBadge}</td>
+                    <td class="ket-td">${ketUmum}</td><td>${statusBadge}</td>
                     <td>${tglPul}</td><td>${tglSetor}</td>
                     <td>${setorCell}</td>
-                    <td>${tglPembuatanPR}</td><td>${ruangPR}</td><td>${catatanPR}</td>
+                    <td>${tglPembuatanPR}</td><td>${ruangPR}</td><td class="catatan-pr-td">${catatanPR}</td>
                     <td>${tglDik}</td><td>${lamaKerjaCell}</td>
-                    <td>${petMeng}</td><td>${ketPR}</td><td>${verifPRBadge}</td>
+                    <td>${petMeng}</td><td class="pr-ket-td">${ketPR}</td><td>${verifPRBadge}</td>
                     <td>${statusSaatIniBadge}</td><td>${verifBerkasBadge}</td>
                     <td>${tglVer}</td><td>${petVer}</td>`;
                 tbody.appendChild(tr);
@@ -1532,7 +1539,6 @@
             }
         });
 
-        // ==================== REALTIME COUNTDOWN ====================
         function updateCountdowns() {
             document.querySelectorAll('[data-countdown="1"]').forEach(el => {
                 const basis = el.dataset.basis;
@@ -1568,7 +1574,6 @@
             timerRealtime = setInterval(updateCountdowns, 10000);
         }
 
-        // ==================== MODAL KERJAKAN PR ====================
         function openEditModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
@@ -1615,7 +1620,6 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== MODAL EDIT DATA DASAR ====================
         function openEditDataDasarModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
@@ -1669,7 +1673,6 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== MODAL HAPUS DATA ====================
         function openHapusDataModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
@@ -1708,7 +1711,6 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         }
 
-        // ==================== MODAL VERIFIKASI PR ====================
         function openReviewModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
@@ -1780,7 +1782,6 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== MODAL VERIFIKASI BERKAS ====================
         function openVerifyBerkasModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
@@ -1874,7 +1875,6 @@
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
 
-        // ==================== MODAL VERIFIKASI BERKAS MASSAL ====================
         function openVerifBerkasMassal() {
             if (selectedRows.size === 0) { showAlert('❌ Pilih minimal 1 baris dulu (checkbox di kolom paling kiri).', 'error'); return; }
             document.getElementById('verifyBerkasMassalInfo').innerHTML = `<strong>${selectedRows.size}</strong> baris terpilih akan diverifikasi berkas.`;
@@ -1936,7 +1936,6 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== MODAL BUAT PR ====================
         function openBuatPrModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
@@ -1995,7 +1994,6 @@
             document.getElementById('buatPrItemsSection').style.display = isTidak ? 'block' : 'none';
         });
 
-        // ==================== MODAL KIRIM PR MASSAL ====================
         function openBuatPrMassal() {
             if (selectedRows.size === 0) { showAlert('❌ Pilih minimal 1 baris dulu (checkbox di kolom paling kiri).', 'error'); return; }
             document.getElementById('buatPrMassalInfo').innerHTML = `<strong>${selectedRows.size}</strong> baris terpilih akan dibuatkan PR.`;
@@ -2040,15 +2038,17 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== MODAL RIWAYAT PR ====================
+        // ==================== RIWAYAT PR + HAPUS RIWAYAT ====================
+        let currentRiwayatCtx = null;
+
         function openRiwayatModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
+            currentRiwayatCtx = { rowIndex, sheetName, tanggalPulang: row.tanggalPulang || tanggalPulang || '' };
             const riwayat = row.riwayatPR || [];
-            let semua = riwayat.slice();
 
-            let html = `<div class="modal-info"><strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')}) — ${semua.length} riwayat PR</div>`;
-            if (semua.length === 0) {
+            let html = `<div class="modal-info"><strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')}) — ${riwayat.length} riwayat PR</div>`;
+            if (riwayat.length === 0) {
                 html += `<div class="empty-state"><i class="fa-solid fa-inbox"></i>Belum ada riwayat PR</div>`;
             } else {
                 html += `<div style="overflow-x:auto;"><table class="riwayat-table">
@@ -2064,8 +2064,9 @@
                         <th>Catatan Verifikasi</th>
                         <th>Tgl Verifikasi PR</th>
                         <th>Petugas Verifikasi</th>
+                        <th>Aksi</th>
                     </tr></thead><tbody>`;
-                semua.forEach((r, idx) => {
+                riwayat.forEach((r, idx) => {
                     html += `<tr>
                         <td class="cell-center">${idx + 1}</td>
                         <td>${r.tglPembuatanPR ? formatDateTime(r.tglPembuatanPR) : '-'}</td>
@@ -2078,6 +2079,7 @@
                         <td>${escapeHtml(r.catatanVerifikasi || '-')}</td>
                         <td>${r.tglVerifikasi ? formatDateTime(r.tglVerifikasi) : '-'}</td>
                         <td>${escapeHtml(r.petugasVerifikasi || '-')}</td>
+                        <td class="cell-center"><button class="riwayat-del-btn" onclick="hapusRiwayatPR(${idx})"><i class="fas fa-trash"></i> Hapus</button></td>
                     </tr>`;
                 });
                 html += `</tbody></table></div>`;
@@ -2087,7 +2089,31 @@
         }
         function closeRiwayatModal() { document.getElementById('riwayatModal').classList.remove('show'); }
 
-        // ==================== RIWAYAT KUNJUNGAN ====================
+        async function hapusRiwayatPR(riwayatIndex) {
+            if (!currentRiwayatCtx) return;
+            if (!confirm(`Hapus riwayat PR ke-${riwayatIndex + 1}?`)) return;
+            const payload = {
+                rowIndex: currentRiwayatCtx.rowIndex,
+                sheetName: currentRiwayatCtx.sheetName,
+                tanggalPulang: currentRiwayatCtx.tanggalPulang,
+                riwayatIndex
+            };
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "hapusRiwayatPR", record: payload })
+                });
+                const json = await res.json();
+                if (json.success) {
+                    showAlert('✅ Riwayat PR dihapus!', 'success');
+                    await loadDataWithFilter();
+                    openRiwayatModal(payload.rowIndex, payload.sheetName, payload.tanggalPulang);
+                } else showAlert('❌ ' + (json.error || 'Gagal hapus riwayat'), 'error');
+            } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+        }
+
+        // ==================== RIWAYAT KUNJUNGAN + AUTOCOMPLETE NO RM ====================
         async function cekRiwayatNoRm(noRm, silent) {
             const rm = String(noRm || '').trim();
             if (!rm) return;
@@ -2144,6 +2170,67 @@
         }
         function closeRiwayatKunjunganModal() { document.getElementById('riwayatKunjunganModal').classList.remove('show'); }
 
+        // ==================== AUTOCOMPLETE NO RM DARI DATA YANG ADA ====================
+        function buildRmSuggestList(query) {
+            const q = String(query || '').trim().toLowerCase();
+            if (!q) return [];
+            const map = new Map();
+            allData.forEach(row => {
+                const rm = String(row.noRm || '').trim();
+                if (!rm) return;
+                const nama = String(row.nama || '').trim();
+                const ruang = String(row.ruangan || '').trim();
+                const dpjp = String(row.dpjp || '').trim();
+                const penjamin = String(row.penjamin || '').trim();
+                const tp = row.tanggalPulang || '';
+                const key = rm;
+                if (!map.has(key)) {
+                    map.set(key, { rm, nama, ruangan: ruang, dpjp, penjamin, lastTanggal: tp, count: 1 });
+                } else {
+                    const ex = map.get(key);
+                    ex.count++;
+                    if (tp > (ex.lastTanggal || '')) {
+                        ex.lastTanggal = tp;
+                        ex.ruangan = ruang || ex.ruangan;
+                        ex.dpjp = dpjp || ex.dpjp;
+                        ex.penjamin = penjamin || ex.penjamin;
+                        ex.nama = nama || ex.nama;
+                    }
+                }
+            });
+            return Array.from(map.values()).filter(x =>
+                x.rm.toLowerCase().includes(q) || x.nama.toLowerCase().includes(q)
+            ).slice(0, 8);
+        }
+
+        function showRmSuggest(list) {
+            const box = document.getElementById('rmSuggest');
+            if (!list || list.length === 0) { box.classList.remove('show'); box.innerHTML = ''; return; }
+            box.innerHTML = list.map((x, i) => `
+                <div class="rm-suggest-item" onclick="pilihRmSuggest(${i})" data-idx="${i}">
+                    <strong>${escapeHtml(x.rm)}</strong> — ${escapeHtml(x.nama)}
+                    <div class="rm-sub">${escapeHtml(x.ruangan || '-')} • ${escapeHtml(x.dpjp || '-')} • ${x.count}x kunjungan</div>
+                </div>`).join('');
+            box.dataset.list = JSON.stringify(list);
+            box.classList.add('show');
+        }
+
+        function pilihRmSuggest(idx) {
+            const box = document.getElementById('rmSuggest');
+            let list = [];
+            try { list = JSON.parse(box.dataset.list || '[]'); } catch (e) {}
+            const item = list[idx];
+            if (!item) return;
+            document.getElementById('noRm').value = item.rm;
+            document.getElementById('nama').value = item.nama || '';
+            if (item.penjamin) document.getElementById('penjamin').value = item.penjamin;
+            if (item.ruangan) document.getElementById('ruangan').value = item.ruangan;
+            if (item.dpjp) document.getElementById('dpjp').value = item.dpjp;
+            box.classList.remove('show');
+            // trigger cek riwayat kunjungan
+            cekRiwayatNoRm(item.rm, false);
+        }
+
         let rmDebounceTimer = null;
         document.getElementById('noRm').addEventListener('input', function() {
             const rm = this.value.trim();
@@ -2151,6 +2238,10 @@
             hint.classList.remove('show');
             hint.onclick = null;
             if (rmDebounceTimer) clearTimeout(rmDebounceTimer);
+            if (rm.length < 2) { showRmSuggest([]); return; }
+            // autocomplete dari allData
+            const list = buildRmSuggestList(rm);
+            showRmSuggest(list);
             if (rm.length < 3) return;
             rmDebounceTimer = setTimeout(async () => {
                 const data = await cekRiwayatNoRm(rm, false);
@@ -2161,6 +2252,17 @@
                     hint.onclick = () => openRiwayatKunjunganModal(rm);
                 }
             }, 600);
+        });
+
+        document.getElementById('noRm').addEventListener('focus', function() {
+            const rm = this.value.trim();
+            if (rm.length >= 2) showRmSuggest(buildRmSuggestList(rm));
+        });
+
+        document.addEventListener('click', e => {
+            if (!e.target.closest('#noRm') && !e.target.closest('#rmSuggest')) {
+                document.getElementById('rmSuggest').classList.remove('show');
+            }
         });
 
         // ==================== SUBMIT FORM ====================
@@ -2239,7 +2341,6 @@
             toggleFilterRuangan();
             loadDataWithFilter();
             startRealtimeCountdown();
-            document.getElementById('cardInput').classList.add('collapsed');
         });
     </script>
 </body>
