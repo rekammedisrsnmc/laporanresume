@@ -43,7 +43,7 @@
 
         .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem 1rem; }
         .form-group { display: flex; flex-direction: column; gap: 0.25rem; }
-        .form-group label { font-weight: 600; font-size: 0.75rem; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
+        .form-group label { font-weight: 700; font-size: 0.72rem; color: var(--gray-600); letter-spacing: 0.3px; text-transform: uppercase; display: flex; align-items: center; gap: 4px; }
         .form-group input, .form-group select, .form-group textarea {
             padding: 7px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
             font-size: 0.82rem; background: #fafbfc; color: var(--gray-800); width: 100%; outline: none;
@@ -94,12 +94,13 @@
 
         .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 15px; padding: 12px 15px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); }
         .filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.25rem; }
-        .filter-bar label { font-weight: 600; font-size: 0.68rem; color: var(--gray-600); text-transform: uppercase; }
-        .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.82rem; outline: none; background: #fff; min-width: 160px; }
-        .filter-mode-wrap { display: none; }
-        .filter-mode-wrap.active { display: flex; flex-direction: column; gap: 0.25rem; }
+        .filter-bar label { font-weight: 700; font-size: 0.66rem; color: var(--gray-600); letter-spacing: 0.3px; text-transform: uppercase; }
+        .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.8rem; outline: none; background: #fff; min-width: 160px; }
+        /* FIX: hidden beneran walau .filter-group punya display:flex */
+        .filter-bar .filter-mode-wrap { display: none !important; flex-direction: column; gap: 0.25rem; }
+        .filter-bar .filter-mode-wrap.active { display: flex !important; }
 
-        /* Summary baru */
+        /* Summary */
         .summary-wrap { display: flex; flex-direction: column; gap: 12px; }
         .summary-total-card { background: linear-gradient(135deg, #1355b6 0%, #2b7de9 100%); color: #fff; border-radius: var(--radius); padding: 18px 20px; position: relative; overflow: hidden; box-shadow: 0 8px 22px rgba(19,85,182,0.25); }
         .summary-total-card::after { content: ""; position: absolute; right: -30px; top: -30px; width: 140px; height: 140px; background: rgba(255,255,255,0.12); border-radius: 50%; }
@@ -136,6 +137,7 @@
         th:last-child { border-right: none; }
         th.item-parent { background: #e6f0fa; color: var(--primary-blue); }
         th.item-child { background: #f0f6ff; color: var(--primary-blue); }
+        th.item-child.th-tl { background: #fde8e8; color: #b02a37; }
         th.pr-parent { background: #eaf3ea; color: #1e7e34; }
         th.pr-child { background: #f3f9f4; color: #1e7e34; }
         th.verif-parent { background: #fdf1e6; color: #c05621; }
@@ -149,7 +151,17 @@
         tbody tr:hover td { background: var(--gray-50); }
         td input[type="checkbox"] { width: 16px; height: 16px; cursor: not-allowed; accent-color: var(--primary-blue); }
         td input[type="checkbox"].row-check { cursor: pointer; }
+        td input[type="checkbox"].tl-check { accent-color: var(--red); }
+        td.tl-on { background: #fde8e8 !important; }
+        td.tl-on input[type="checkbox"] { accent-color: var(--red); }
+        td.l-on { background: #e6f8ec !important; }
+        td.l-on input[type="checkbox"] { accent-color: var(--green); }
         .ket-cell { font-size: 0.7rem; color: var(--gray-600); max-width: 130px; text-align: left; white-space: normal; line-height: 1.3; }
+
+        /* Pilih semua lebih kecil */
+        .check-all-label { font-size: 0.58rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; align-items: center; gap: 3px; line-height: 1.1; }
+        .check-all-label input[type="checkbox"] { width: 13px; height: 13px; margin: 0; }
+        th.th-check { width: 62px !important; padding: 6px 4px !important; }
 
         .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.8rem; color: var(--gray-600); }
         .pagination-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -223,9 +235,6 @@
         .alert-success { background: #e6f8ec; color: #155724; border: 1px solid #c3e6cb; }
         .alert-error { background: #fce8e8; color: #721c24; border: 1px solid #f5c6cb; }
 
-        .check-all-label { font-size: 0.68rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; }
-
-        /* Notif riwayat kunjungan */
         .rm-wrap { display: inline-flex; align-items: center; gap: 6px; }
         .riwayat-badge { display: inline-flex; align-items: center; gap: 3px; background: #fff3e0; color: #b45309; border: 1px solid #fcd34d; border-radius: 999px; padding: 2px 8px; font-size: 0.65rem; font-weight: 700; cursor: pointer; animation: pulseSoft 2.2s ease-in-out infinite; white-space: nowrap; }
         .riwayat-badge:hover { background: #fde68a; }
@@ -257,7 +266,7 @@
 
         <div class="top-grid">
             <div class="card" id="cardInput">
-                <div class="card-title clickable" onclick="toggleCardInput()">
+                <div class="card-title clickable" onclick="toggleCard('cardInput')">
                     <i class="fa-solid fa-file-medical"></i> Input Data Pasien
                     <i class="fa-solid fa-chevron-down chev"></i>
                 </div>
@@ -294,7 +303,39 @@
                                     <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
                                 </select>
                             </div>
-                            <div class="form-group"><label>DPJP <span style="color:red">*</span></label><input type="text" id="dpjp" required></div>
+                            <div class="form-group"><label>DPJP <span style="color:red">*</span></label>
+                                <select id="dpjp" required>
+                                    <option value="">-- Pilih DPJP --</option>
+                                    <option value="dr. ADHYATMA, Sp.M">dr. ADHYATMA, Sp.M</option>
+                                    <option value="dr. ADITYA RACHMAN, Sp.OG">dr. ADITYA RACHMAN, Sp.OG</option>
+                                    <option value="dr. ARIS KURNIAWAN, SP.OT">dr. ARIS KURNIAWAN, SP.OT</option>
+                                    <option value="dr. DIN ALFINA, M.Sc.,Sp.A">dr. DIN ALFINA, M.Sc.,Sp.A</option>
+                                    <option value="dr. DWI BUDHI SUSANTO, Sp.OT">dr. DWI BUDHI SUSANTO, Sp.OT</option>
+                                    <option value="dr. FITRIA PUSPITARINI, Sp.THT">dr. FITRIA PUSPITARINI, Sp.THT</option>
+                                    <option value="dr. HERMANTO, Sp.N">dr. HERMANTO, Sp.N</option>
+                                    <option value="dr. LEO WIJAYA TANGKILISAN, SP.B">dr. LEO WIJAYA TANGKILISAN, SP.B</option>
+                                    <option value="dr. MUHAMMAD HIDAYAT, Sp.A">dr. MUHAMMAD HIDAYAT, Sp.A</option>
+                                    <option value="dr. MUKHAMAD ARIF MUNANDAR, Sp.BA">dr. MUKHAMAD ARIF MUNANDAR, Sp.BA</option>
+                                    <option value="dr. NANI WIDORINI, Sp.PD">dr. NANI WIDORINI, Sp.PD</option>
+                                    <option value="dr. NINDRA OKTRAS VIANATA NURSETIYO, Sp.THT BKL">dr. NINDRA OKTRAS VIANATA NURSETIYO, Sp.THT BKL</option>
+                                    <option value="dr. NIRWAN FATHUR RAHMAN, Sp,PD">dr. NIRWAN FATHUR RAHMAN, Sp,PD</option>
+                                    <option value="dr. PURWA RIANA ISNAYA, Sp. KJ">dr. PURWA RIANA ISNAYA, Sp. KJ</option>
+                                    <option value="dr. PURWA SANTOSA, Sp.OG">dr. PURWA SANTOSA, Sp.OG</option>
+                                    <option value="dr. RACHMAD AJI SAKSANA, Sp.PD">dr. RACHMAD AJI SAKSANA, Sp.PD</option>
+                                    <option value="dr. SATRYA YUDHA DWI PUTRANTO, Sp.JP">dr. SATRYA YUDHA DWI PUTRANTO, Sp.JP</option>
+                                    <option value="dr. YANNY OCTAVIA SALLY RIDE, Sp.P">dr. YANNY OCTAVIA SALLY RIDE, Sp.P</option>
+                                    <option value="dr. EGGY JITA PRADANA, Sp.B.,FICS.,AIFO-K.,C.MMED">dr. EGGY JITA PRADANA, Sp.B.,FICS.,AIFO-K.,C.MMED</option>
+                                    <option value="dr. HENGKI S PERMANA PUTRA, Sp.PD">dr. HENGKI S PERMANA PUTRA, Sp.PD</option>
+                                    <option value="dr. ROIS HASYIM, SP.AN-TI">dr. ROIS HASYIM, SP.AN-TI</option>
+                                    <option value="dr. PRASETYO TRI KUNCORO, Sp.S">dr. PRASETYO TRI KUNCORO, Sp.S</option>
+                                    <option value="dr. NADILA ANINDITA, M.Med.Sc., Sp.A">dr. NADILA ANINDITA, M.Med.Sc., Sp.A</option>
+                                    <option value="dr. FERRY GUNAWAN, Sp.OG">dr. FERRY GUNAWAN, Sp.OG</option>
+                                    <option value="dr. SANIA NADIANISA MARUTO, Sp.M">dr. SANIA NADIANISA MARUTO, Sp.M</option>
+                                    <option value="dr. NOEGROHO HARBANI, M.Sc.,Sp.S">dr. NOEGROHO HARBANI, M.Sc.,Sp.S</option>
+                                    <option value="dr. FAISHAL HANIF, Sp,N">dr. FAISHAL HANIF, Sp,N</option>
+                                    <option value="dr. CORAEGA GENA ERNESTINE, M.Med.Sc.,Sp.A">dr. CORAEGA GENA ERNESTINE, M.Med.Sc.,Sp.A</option>
+                                </select>
+                            </div>
                             <div class="form-group"><label>TANGGAL PASIEN PULANG <span style="color:red">*</span></label><input type="date" id="tanggalPulang" required></div>
                             <div class="form-group"><label>TANGGAL &amp; JAM SETOR DRM <span style="color:red">*</span></label><input type="datetime-local" id="tanggalSetor" required></div>
                         </div>
@@ -306,26 +347,31 @@
                 </div>
             </div>
 
-            <div class="card">
-                <div class="card-title"><i class="fa-solid fa-chart-pie"></i> Ringkasan Review (Periode Filter)</div>
-                <div class="summary-wrap" id="summaryWrap">
-                    <div class="summary-total-card">
-                        <div class="label"><i class="fa-solid fa-users"></i> Total Pasien <span id="summaryRuanganLabel">(Semua Ruangan)</span></div>
-                        <div class="value" id="summaryTotalPasien">0</div>
-                        <div class="sub" id="summaryTotalSub">—</div>
-                    </div>
-                    <div class="summary-grid-cards" id="summaryItems"></div>
-                    <div class="summary-status">
-                        <div class="status-title">STATUS PR</div>
-                        <div id="summaryStatusPRList"></div>
-                    </div>
-                    <div class="summary-status">
-                        <div class="status-title">STATUS BERKAS</div>
-                        <div id="summaryStatusList"></div>
-                    </div>
-                    <div class="summary-status">
-                        <div class="status-title">LAMA PENYETORAN (PERIODE)</div>
-                        <div id="summarySetorList"></div>
+            <div class="card" id="cardSummary">
+                <div class="card-title clickable" onclick="toggleCard('cardSummary')">
+                    <i class="fa-solid fa-chart-pie"></i> Ringkasan Review (Periode Filter)
+                    <i class="fa-solid fa-chevron-down chev"></i>
+                </div>
+                <div class="card-body">
+                    <div class="summary-wrap" id="summaryWrap">
+                        <div class="summary-total-card">
+                            <div class="label"><i class="fa-solid fa-users"></i> Total Pasien <span id="summaryRuanganLabel">(Semua Ruangan)</span></div>
+                            <div class="value" id="summaryTotalPasien">0</div>
+                            <div class="sub" id="summaryTotalSub">—</div>
+                        </div>
+                        <div class="summary-grid-cards" id="summaryItems"></div>
+                        <div class="summary-status">
+                            <div class="status-title">STATUS PR</div>
+                            <div id="summaryStatusPRList"></div>
+                        </div>
+                        <div class="summary-status">
+                            <div class="status-title">STATUS BERKAS</div>
+                            <div id="summaryStatusList"></div>
+                        </div>
+                        <div class="summary-status">
+                            <div class="status-title">LAMA PENYETORAN (PERIODE)</div>
+                            <div id="summarySetorList"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -481,7 +527,39 @@
                         <option value="INTERMEDIATE">INTERMEDIATE</option><option value="SAKINAH 4">SAKINAH 4</option>
                     </select>
                 </div>
-                <div class="form-group"><label>DPJP <span style="color:red">*</span></label><input type="text" id="eddDpjp" required></div>
+                <div class="form-group"><label>DPJP <span style="color:red">*</span></label>
+                    <select id="eddDpjp" required>
+                        <option value="">-- Pilih DPJP --</option>
+                        <option value="dr. ADHYATMA, Sp.M">dr. ADHYATMA, Sp.M</option>
+                        <option value="dr. ADITYA RACHMAN, Sp.OG">dr. ADITYA RACHMAN, Sp.OG</option>
+                        <option value="dr. ARIS KURNIAWAN, SP.OT">dr. ARIS KURNIAWAN, SP.OT</option>
+                        <option value="dr. DIN ALFINA, M.Sc.,Sp.A">dr. DIN ALFINA, M.Sc.,Sp.A</option>
+                        <option value="dr. DWI BUDHI SUSANTO, Sp.OT">dr. DWI BUDHI SUSANTO, Sp.OT</option>
+                        <option value="dr. FITRIA PUSPITARINI, Sp.THT">dr. FITRIA PUSPITARINI, Sp.THT</option>
+                        <option value="dr. HERMANTO, Sp.N">dr. HERMANTO, Sp.N</option>
+                        <option value="dr. LEO WIJAYA TANGKILISAN, SP.B">dr. LEO WIJAYA TANGKILISAN, SP.B</option>
+                        <option value="dr. MUHAMMAD HIDAYAT, Sp.A">dr. MUHAMMAD HIDAYAT, Sp.A</option>
+                        <option value="dr. MUKHAMAD ARIF MUNANDAR, Sp.BA">dr. MUKHAMAD ARIF MUNANDAR, Sp.BA</option>
+                        <option value="dr. NANI WIDORINI, Sp.PD">dr. NANI WIDORINI, Sp.PD</option>
+                        <option value="dr. NINDRA OKTRAS VIANATA NURSETIYO, Sp.THT BKL">dr. NINDRA OKTRAS VIANATA NURSETIYO, Sp.THT BKL</option>
+                        <option value="dr. NIRWAN FATHUR RAHMAN, Sp,PD">dr. NIRWAN FATHUR RAHMAN, Sp,PD</option>
+                        <option value="dr. PURWA RIANA ISNAYA, Sp. KJ">dr. PURWA RIANA ISNAYA, Sp. KJ</option>
+                        <option value="dr. PURWA SANTOSA, Sp.OG">dr. PURWA SANTOSA, Sp.OG</option>
+                        <option value="dr. RACHMAD AJI SAKSANA, Sp.PD">dr. RACHMAD AJI SAKSANA, Sp.PD</option>
+                        <option value="dr. SATRYA YUDHA DWI PUTRANTO, Sp.JP">dr. SATRYA YUDHA DWI PUTRANTO, Sp.JP</option>
+                        <option value="dr. YANNY OCTAVIA SALLY RIDE, Sp.P">dr. YANNY OCTAVIA SALLY RIDE, Sp.P</option>
+                        <option value="dr. EGGY JITA PRADANA, Sp.B.,FICS.,AIFO-K.,C.MMED">dr. EGGY JITA PRADANA, Sp.B.,FICS.,AIFO-K.,C.MMED</option>
+                        <option value="dr. HENGKI S PERMANA PUTRA, Sp.PD">dr. HENGKI S PERMANA PUTRA, Sp.PD</option>
+                        <option value="dr. ROIS HASYIM, SP.AN-TI">dr. ROIS HASYIM, SP.AN-TI</option>
+                        <option value="dr. PRASETYO TRI KUNCORO, Sp.S">dr. PRASETYO TRI KUNCORO, Sp.S</option>
+                        <option value="dr. NADILA ANINDITA, M.Med.Sc., Sp.A">dr. NADILA ANINDITA, M.Med.Sc., Sp.A</option>
+                        <option value="dr. FERRY GUNAWAN, Sp.OG">dr. FERRY GUNAWAN, Sp.OG</option>
+                        <option value="dr. SANIA NADIANISA MARUTO, Sp.M">dr. SANIA NADIANISA MARUTO, Sp.M</option>
+                        <option value="dr. NOEGROHO HARBANI, M.Sc.,Sp.S">dr. NOEGROHO HARBANI, M.Sc.,Sp.S</option>
+                        <option value="dr. FAISHAL HANIF, Sp,N">dr. FAISHAL HANIF, Sp,N</option>
+                        <option value="dr. CORAEGA GENA ERNESTINE, M.Med.Sc.,Sp.A">dr. CORAEGA GENA ERNESTINE, M.Med.Sc.,Sp.A</option>
+                    </select>
+                </div>
                 <div class="form-group"><label>TANGGAL PASIEN PULANG <span style="color:red">*</span></label><input type="date" id="eddTanggalPulang" required></div>
                 <div class="form-group"><label>TANGGAL &amp; JAM SETOR DRM <span style="color:red">*</span></label><input type="datetime-local" id="eddTanggalSetor" required></div>
                 <div class="form-group"><label>Keterangan Tambahan</label><textarea id="eddKeteranganUmum"></textarea></div>
@@ -769,7 +847,7 @@
         const API_URL = "https://script.google.com/macros/s/AKfycbxewNgPVevXVFrL7NaKy9-ftQJ-1vMgKAVlaIR-9liYZxPgrZ6YqXRKZ-KI19pK6-o/exec";
 
         const ITEM_DEFS = [
-            { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUME", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUME"] },
+            { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
             { key: "informedConsent", label: "Informed Consent", tipeWajib: false, defaultKosong: "TIDAK ADA IC", options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","TTD DOKTER/PPA KOSONG","TTD PASIEN KOSONG","TANDA CEKLIST KOSONG","TIDAK ADA IC","HASIL UPLOAD ERROR"] },
             { key: "ekg", label: "EKG", tipeWajib: false, defaultKosong: "TIDAK ADA EKG", options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","HASIL UPLOAD TIDAK JELAS","BELUM ADA BACAAN","TIDAK ADA EKG","HASIL UPLOAD ERROR"] },
             { key: "kronologi", label: "Kronologi", tipeWajib: false, defaultKosong: "TIDAK ADA KRONOLOGI", options: ["SUDAH LENGKAP","SUDAH UPLOAD","BELUM UPLOAD","TTD YANG MENYATAKAN KOSONG","TIDAK ADA KRONOLOGI"] },
@@ -825,7 +903,7 @@
         }
 
         // ==================== HITUNG LAMA PENYETORAN ====================
-        // Deadline setor = tanggalPulang + 1 hari jam 00:00 (tutup buku)
+        // Deadline setor = tanggalPulang + 1 hari jam 09:00
         function hitungLamaPenyetoran(row) {
             if (!row.tanggalPulang || !row.tanggalSetor) return { teks: '', cls: 'cell-empty' };
             const tp = String(row.tanggalPulang).slice(0, 10);
@@ -833,7 +911,7 @@
             if (!m) return { teks: '', cls: 'cell-empty' };
             const deadline = new Date(parseInt(m[1]), parseInt(m[2]) - 1, parseInt(m[3]));
             deadline.setDate(deadline.getDate() + 1);
-            deadline.setHours(0, 0, 0, 0);
+            deadline.setHours(9, 0, 0, 0);
 
             const setor = new Date(String(row.tanggalSetor).replace(' ', 'T'));
             if (isNaN(setor)) return { teks: '', cls: 'cell-empty' };
@@ -852,10 +930,10 @@
         }
 
         // ==================== HITUNG LAMA MENGERJAKAN PR (realtime) ====================
+        // Hanya muncul kalau tglPembuatanPR ada
         function hitungLamaMengerjakanPR(row) {
-            const basis = row.tglPembuatanPR || row.createdAt;
-            if (!basis) return { teks: '', cls: 'cell-empty' };
-            const start = new Date(String(basis).replace(' ', 'T'));
+            if (!row.tglPembuatanPR) return { teks: '', cls: 'cell-empty' };
+            const start = new Date(String(row.tglPembuatanPR).replace(' ', 'T'));
             if (isNaN(start)) return { teks: '', cls: 'cell-empty' };
             const batas = new Date(start.getTime() + 48 * 3600 * 1000);
             const selesai = row.tglDikerjakan ? new Date(String(row.tglDikerjakan).replace(' ', 'T')) : new Date();
@@ -917,6 +995,7 @@
         }
 
         // ==================== FORM ITEMS + AUTO KETERANGAN ====================
+        // Radio default TIDAK ada yang checked (biar user pilih sendiri)
         function renderItemForm(containerId, itemsData = {}) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
@@ -931,7 +1010,7 @@
                     <div class="radio-row">
                         <label><input type="radio" name="${containerId}_${def.key}" value="TL" ${tipe === 'TL' ? 'checked' : ''}> TL</label>
                         <label><input type="radio" name="${containerId}_${def.key}" value="L" ${tipe === 'L' ? 'checked' : ''}> L</label>
-                        <label style="margin-left:auto;font-weight:500;color:#888;"><input type="radio" name="${containerId}_${def.key}" value="" ${!tipe ? 'checked' : ''}> Kosong</label>
+                        <label style="margin-left:auto;font-weight:500;color:#888;"><input type="radio" name="${containerId}_${def.key}" value="K" ${tipe === '' && itemsData[def.key] !== undefined ? '' : ''}> Kosong</label>
                     </div>
                     <select data-item="${def.key}">
                         <option value="">-- Keterangan --</option>
@@ -939,18 +1018,16 @@
                     </select>`;
                 container.appendChild(div);
 
-                // Auto keterangan saat radio berubah
                 const radios = div.querySelectorAll(`input[name="${containerId}_${def.key}"]`);
                 const sel = div.querySelector('select');
                 radios.forEach(r => {
                     r.addEventListener('change', () => {
                         if (r.checked && r.value === 'L') {
                             sel.value = 'SUDAH LENGKAP';
-                        } else if (r.checked && r.value === '') {
-                            if (!sel.value) sel.value = def.defaultKosong;
+                        } else if (r.checked && r.value === 'K') {
+                            sel.value = def.defaultKosong;
                         } else if (r.checked && r.value === 'TL') {
-                            // TL wajib keterangan - user isi sendiri
-                            if (sel.value === 'SUDAH LENGKAP') sel.value = '';
+                            if (sel.value === 'SUDAH LENGKAP' || sel.value === def.defaultKosong) sel.value = '';
                         }
                     });
                 });
@@ -964,7 +1041,9 @@
                 let tipe = '';
                 radios.forEach(r => { if (r.checked) tipe = r.value; });
                 const sel = document.querySelector(`#${containerId} select[data-item="${def.key}"]`);
-                items[def.key] = { tipe, keterangan: sel ? sel.value : '' };
+                const ket = sel ? sel.value : '';
+                // "K" (kosong) dikonversi jadi tipe kosong "" saat kirim
+                items[def.key] = { tipe: tipe === 'K' ? '' : tipe, keterangan: ket };
             });
             return items;
         }
@@ -976,7 +1055,7 @@
                 const tipe = (val.tipe || '').toUpperCase();
                 const ket = (val.keterangan || '').trim();
                 if (def.tipeWajib) {
-                    if (!tipe) { showAlert(`❌ ${def.label}: pilih TL atau L.`, 'error'); return false; }
+                    if (!tipe) { showAlert(`❌ ${def.label}: pilih TL, L, atau Kosong.`, 'error'); return false; }
                     if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
                 } else {
                     if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
@@ -999,8 +1078,8 @@
             document.getElementById('filterRuanganWrap').classList.toggle('active', jenis !== '');
         }
 
-        function toggleCardInput() {
-            document.getElementById('cardInput').classList.toggle('collapsed');
+        function toggleCard(id) {
+            document.getElementById(id).classList.toggle('collapsed');
         }
 
         function updateStatsUI() {
@@ -1088,7 +1167,7 @@
             applySortAndRender();
         }
 
-        // ==================== SUMMARY (versi animasi) ====================
+        // ==================== SUMMARY ====================
         function animateCountUp(el, target, duration = 700) {
             const start = 0;
             const startTime = performance.now();
@@ -1111,7 +1190,6 @@
             else if (jenisR === 'pr' && rf !== 'all') labelR = `(PR: ${rf})`;
             document.getElementById('summaryRuanganLabel').textContent = labelR;
 
-            // Sub: total tepat waktu / telat
             let tepat = 0, telat = 0, totalTelatMs = 0;
             data.forEach(row => {
                 const lp = hitungLamaPenyetoran(row);
@@ -1121,7 +1199,6 @@
             document.getElementById('summaryTotalSub').textContent =
                 `${tepat} tepat waktu • ${telat} telat setor`;
 
-            // Item cards
             const itemsContainer = document.getElementById('summaryItems');
             itemsContainer.innerHTML = '';
             ITEM_DEFS.forEach(def => {
@@ -1133,7 +1210,6 @@
                 });
                 const totalItem = l + tl || 1;
                 const pctL = Math.round((l / totalItem) * 100);
-                const pctTL = Math.round((tl / totalItem) * 100);
                 const card = document.createElement('div');
                 card.className = 'sum-card ' + (tl > l ? 'bad' : 'ok');
                 card.innerHTML = `
@@ -1145,7 +1221,6 @@
                 requestAnimationFrame(() => { bar.style.width = pctL + '%'; });
             });
 
-            // Status PR
             let cb = 0, cm = 0, cs = 0, ctap = 0;
             data.forEach(row => {
                 const s = getStatusPR(row);
@@ -1160,7 +1235,6 @@
                 <div class="status-row"><span class="status-label">Sudah Diverifikasi</span><span class="status-val">${cs}</span></div>
                 <div class="status-row"><span class="status-label">Tidak Ada PR</span><span class="status-val">${ctap}</span></div>`;
 
-            // Status berkas
             const sc = { 'Menunggu Verifikasi': 0, 'Lengkap': 0, 'Tidak Lengkap': 0 };
             data.forEach(row => {
                 const s = String(row.statusBerkasSaatIni || row.statusBerkas || 'Menunggu Verifikasi').trim() || 'Menunggu Verifikasi';
@@ -1175,7 +1249,6 @@
                 list.appendChild(el);
             });
 
-            // Lama penyetoran per periode
             const setorList = document.getElementById('summarySetorList');
             if (telat === 0) {
                 setorList.innerHTML = `<div class="status-row"><span class="status-label">Rata-rata telat</span><span class="status-val">0 menit</span></div>`;
@@ -1268,7 +1341,7 @@
         function renderTableHeader() {
             const thead = document.getElementById('tableHead');
             let r1 = `<tr>
-                <th rowspan="2" style="width:80px;"><span class="check-all-label"><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"> Pilih Semua</span></th>
+                <th rowspan="2" class="th-check"><span class="check-all-label"><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"> Pilih Semua</span></th>
                 <th rowspan="2">AKSI</th><th rowspan="2">NO</th>
                 <th rowspan="2" class="sortable" data-sort="noRm" onclick="sortBy('noRm')">NO RM</th>
                 <th rowspan="2" class="sortable" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN</th>
@@ -1284,7 +1357,7 @@
                 <th colspan="8" class="pr-parent">PR RUANGAN</th>
                 <th colspan="4" class="verif-parent">VERIFIKASI</th></tr>`;
             let r2 = `<tr>`;
-            ITEM_DEFS.forEach(() => { r2 += `<th class="item-child">TL</th><th class="item-child">L</th><th class="item-child">KET</th>`; });
+            ITEM_DEFS.forEach(() => { r2 += `<th class="item-child th-tl">TL</th><th class="item-child">L</th><th class="item-child">KET</th>`; });
             r2 += `
                 <th class="pr-child sortable" data-sort="tglPembuatanPR" onclick="sortBy('tglPembuatanPR')">TGL PEMBUATAN PR</th>
                 <th class="pr-child sortable" data-sort="ruanganPR" onclick="sortBy('ruanganPR')">RUANGAN PR</th>
@@ -1376,7 +1449,9 @@
                     const val = row.items && row.items[def.key] ? row.items[def.key] : {};
                     const tipe = (val.tipe || '').toUpperCase();
                     const ket = val.keterangan || '';
-                    itemCells += `<td><input type="checkbox" ${tipe === 'TL' ? 'checked' : ''} disabled></td><td><input type="checkbox" ${tipe === 'L' ? 'checked' : ''} disabled></td><td class="ket-cell">${ket ? escapeHtml(ket) : '<span class="cell-empty">-</span>'}</td>`;
+                    const tlCls = tipe === 'TL' ? ' class="tl-on"' : '';
+                    const lCls = tipe === 'L' ? ' class="l-on"' : '';
+                    itemCells += `<td${tlCls}><input type="checkbox" class="tl-check" ${tipe === 'TL' ? 'checked' : ''} disabled></td><td${lCls}><input type="checkbox" ${tipe === 'L' ? 'checked' : ''} disabled></td><td class="ket-cell">${ket ? escapeHtml(ket) : '<span class="cell-empty">-</span>'}</td>`;
                 });
 
                 const lamaSetor = hitungLamaPenyetoran(row);
@@ -1399,7 +1474,7 @@
                 let lamaKerjaCell;
                 if (lamaKerja.teks) {
                     const tepatBadge = lamaKerja.tepat ? '<span class="badge-tepat">Tepat Waktu</span>' : '';
-                    lamaKerjaCell = `<span class="${lamaKerja.cls}" data-countdown="1" data-basis="${escapeHtml(row.tglPembuatanPR || row.createdAt || '')}" data-selesai="${escapeHtml(row.tglDikerjakan || '')}">${escapeHtml(lamaKerja.teks)}</span>${tepatBadge}`;
+                    lamaKerjaCell = `<span class="${lamaKerja.cls}" data-countdown="1" data-basis="${escapeHtml(row.tglPembuatanPR || '')}" data-selesai="${escapeHtml(row.tglDikerjakan || '')}">${escapeHtml(lamaKerja.teks)}</span>${tepatBadge}`;
                 } else {
                     lamaKerjaCell = '<span class="cell-empty">-</span>';
                 }
@@ -1408,7 +1483,6 @@
                     ? `<span class="${lamaSetor.cls}">${escapeHtml(lamaSetor.teks)}</span>`
                     : '<span class="cell-empty">-</span>';
 
-                // Riwayat kunjungan badge (dari cache)
                 const rm = String(row.noRm || '').trim();
                 const cachedRiwayat = riwayatCache.get(rm);
                 const adaRiwayat = cachedRiwayat && cachedRiwayat.length > 1;
@@ -1439,7 +1513,6 @@
                     <td>${tglVer}</td><td>${petVer}</td>`;
                 tbody.appendChild(tr);
             });
-            // trigger riwayat cek untuk RM yang belum di-cache (async, gak block render)
             data.forEach(row => {
                 const rm = String(row.noRm || '').trim();
                 if (rm && !riwayatCache.has(rm)) cekRiwayatNoRm(rm, true);
@@ -1576,7 +1649,7 @@
                 nama: document.getElementById('eddNama').value.trim(),
                 penjamin: document.getElementById('eddPenjamin').value,
                 ruangan: document.getElementById('eddRuangan').value,
-                dpjp: document.getElementById('eddDpjp').value.trim(),
+                dpjp: document.getElementById('eddDpjp').value,
                 tanggalSetor: document.getElementById('eddTanggalSetor').value,
                 keteranganUmum: document.getElementById('eddKeteranganUmum').value.trim()
             };
@@ -2014,7 +2087,7 @@
         }
         function closeRiwayatModal() { document.getElementById('riwayatModal').classList.remove('show'); }
 
-        // ==================== RIWAYAT KUNJUNGAN (No RM) ====================
+        // ==================== RIWAYAT KUNJUNGAN ====================
         async function cekRiwayatNoRm(noRm, silent) {
             const rm = String(noRm || '').trim();
             if (!rm) return;
@@ -2071,7 +2144,6 @@
         }
         function closeRiwayatKunjunganModal() { document.getElementById('riwayatKunjunganModal').classList.remove('show'); }
 
-        // Deteksi No RM saat input form
         let rmDebounceTimer = null;
         document.getElementById('noRm').addEventListener('input', function() {
             const rm = this.value.trim();
@@ -2101,7 +2173,7 @@
                 nama: document.getElementById('nama').value.trim(),
                 penjamin: document.getElementById('penjamin').value,
                 ruangan: document.getElementById('ruangan').value,
-                dpjp: document.getElementById('dpjp').value.trim(),
+                dpjp: document.getElementById('dpjp').value,
                 tanggalPulang: document.getElementById('tanggalPulang').value,
                 tanggalSetor: document.getElementById('tanggalSetor').value,
                 items,
@@ -2167,7 +2239,7 @@
             toggleFilterRuangan();
             loadDataWithFilter();
             startRealtimeCountdown();
-            document.getElementById('cardInput').classList.add('collapsed'); // default tertutup? ganti sesuai selera
+            document.getElementById('cardInput').classList.add('collapsed');
         });
     </script>
 </body>
