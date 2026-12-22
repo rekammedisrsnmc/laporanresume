@@ -286,6 +286,18 @@
             body { padding: 12px; }
             .pagination-bar { flex-direction: column; align-items: stretch; }
         }
+
+                /* ===== INPUT BATCH OVERLAY ===== */
+        .batch-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2000; padding: 1rem; align-items: center; justify-content: center; }
+        .batch-overlay.show { display: flex; }
+        .batch-panel { background: #fff; border-radius: 12px; width: 100%; height: 100%; max-width: 1700px; max-height: 97vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+        .batch-panel-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: linear-gradient(90deg, #1355b6 0%, #2b7de9 100%); color: #fff; flex-shrink: 0; }
+        .batch-panel-header h3 { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; margin: 0; }
+        .batch-panel-close { background: rgba(255,255,255,0.18); border: none; color: #fff; font-size: 1.05rem; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .batch-panel-close:hover { background: rgba(255,255,255,0.35); }
+        .batch-panel-body { flex: 1; min-height: 0; background: #f4f7fb; }
+        .batch-iframe { width: 100%; height: 100%; border: none; display: block; }
+        
     </style>
 </head>
 <body>
@@ -454,6 +466,7 @@
                 <button type="button" class="btn-massal" id="btnVerifMassal" onclick="openVerifBerkasMassal()"><i class="fa-solid fa-layer-group"></i> Verifikasi Berkas Terpilih</button>
                 <button type="button" class="btn-massal-pr" id="btnKirimPRMassal" onclick="openBuatPrMassal()"><i class="fa-solid fa-paper-plane"></i> Kirim PR Terpilih</button>
                 <button type="button" class="btn-danger" id="btnHapusMassal" onclick="openHapusMassal()"><i class="fa-solid fa-trash-can"></i> Hapus Berkas Terpilih</button>
+                <button type="button" class="btn-massal" style="background:#0ea5e9;" id="btnInputBatch" onclick="openBatchOverlay()"><i class="fa-solid fa-table-list"></i> Input Batch</button>
             </div>
 
             <div class="table-info-bar">
@@ -842,7 +855,18 @@
             </div>
         </div>
     </div>
-
+    <!-- ===== MODAL INPUT BATCH (fullscreen iframe) ===== -->
+    <div class="batch-overlay" id="batchOverlay">
+        <div class="batch-panel">
+            <div class="batch-panel-header">
+                <h3><i class="fa-solid fa-table-list"></i> Input Batch Data Pasien</h3>
+                <button class="batch-panel-close" onclick="closeBatchOverlay()" title="Tutup (Esc)">✕</button>
+            </div>
+            <div class="batch-panel-body">
+                <iframe id="batchIframe" class="batch-iframe" src="about:blank" title="Input Batch Data Pasien"></iframe>
+            </div>
+        </div>
+    </div>
 <script>
         const API_URL = "https://script.google.com/macros/s/AKfycby4exQJWxxLn1Gr86E-KWL_SPVogrRkw2Pjz8Aocqpyq1xW-ilep0dtQ1ENOHasClc/exec";
 
@@ -2599,6 +2623,31 @@
             });
         }
 
+                    // ==================== INPUT BATCH OVERLAY ====================
+            function openBatchOverlay() {
+                const ov = document.getElementById('batchOverlay');
+                const ifr = document.getElementById('batchIframe');
+                const batchUrl = `${API_URL}?action=halamanBatch`;
+                if (ifr.getAttribute('data-loaded') !== '1') {
+                    ifr.src = batchUrl;
+                    ifr.setAttribute('data-loaded', '1');
+                }
+                ov.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeBatchOverlay() {
+                document.getElementById('batchOverlay').classList.remove('show');
+                document.body.style.overflow = '';
+                // Refresh data resume (barangkali ada baris batch yang sudah dikirim)
+                loadDataWithFilter();
+            }
+            // Tutup pakai Esc
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && document.getElementById('batchOverlay').classList.contains('show')) {
+                    closeBatchOverlay();
+                }
+            });
+    
         document.addEventListener('DOMContentLoaded', () => {
             populateRuanganSelects();
             initAllCombos();
