@@ -449,6 +449,7 @@
                 <button type="button" class="btn-export" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
                 <button type="button" class="btn-massal" id="btnVerifMassal" onclick="openVerifBerkasMassal()"><i class="fa-solid fa-layer-group"></i> Verifikasi Berkas Terpilih</button>
                 <button type="button" class="btn-massal-pr" id="btnKirimPRMassal" onclick="openBuatPrMassal()"><i class="fa-solid fa-paper-plane"></i> Kirim PR Terpilih</button>
+                <button type="button" class="btn-danger" id="btnHapusMassal" onclick="openHapusMassal()"><i class="fa-solid fa-trash-can"></i> Hapus Berkas Terpilih</button>
             </div>
 
             <div class="table-info-bar">
@@ -573,6 +574,21 @@
         </div>
     </div>
 
+    <!-- MODAL HAPUS DATA MASSAL -->
+    <div class="modal-overlay" id="hapusMassalModal">
+        <div class="modal">
+            <div class="confirm-box">
+                <div class="icon"><i class="fas fa-trash-alt"></i></div>
+                <h3>Yakin mau hapus <span id="hapusMassalCount">0</span> data terpilih?</h3>
+                <p style="font-size:0.82rem;color:#888;margin-top:6px;">Tindakan ini tidak bisa dibatalkan.</p>
+                <div class="btn-group">
+                    <button type="button" class="btn-outline" onclick="closeHapusMassal()">Batal</button>
+                    <button type="button" class="btn-danger" id="btnHapusMassalSubmit" onclick="prosesHapusMassal()"><i class="fas fa-trash"></i> Ya, Hapus Semua</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL BATAL VERIFIKASI BERKAS -->
     <div class="modal-overlay" id="batalVerifModal">
         <div class="modal">
@@ -673,9 +689,13 @@
                 <div id="verifyBerkasItemsSection" style="display:none;">
                     <div class="section-divider" id="verifyBerkasItemsTitle">Kelengkapan Berkas</div>
                     <div class="item-grid" id="verifyBerkasItems"></div>
-                    <div class="form-group" style="margin-top:10px;">
-                        <label id="verifyBerkasKetLabel">Keterangan PR</label>
+                    <div class="form-group" style="margin-top:10px;" id="verifyBerkasCatatanPRGroup">
+                        <label id="verifyBerkasKetLabel">Catatan PR</label>
                         <textarea id="verifyBerkasKeteranganPR"></textarea>
+                    </div>
+                    <div class="form-group" id="verifyBerkasKeteranganGroup">
+                        <label>Keterangan</label>
+                        <textarea id="verifyBerkasKeteranganUmum"></textarea>
                     </div>
                 </div>
 
@@ -811,7 +831,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbxHMPUfjfJ_9hwRKIaa3wRCZCnc4z7bYefWBzIOCMFur-JMpHJJIjfcbXuqW4AcCx8/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbyWaUv6PvAaKSl9CpO8QWWih7Cp_ZOm21C3PrXEjSRwBtBtUj-zpsTJxWiHkiJmPoU/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -1510,7 +1530,6 @@
                 const statusBerkasAsli = row.statusBerkas || 'Menunggu Verifikasi';
                 const statusBerkasSaatIni = row.statusBerkasSaatIni || statusBerkasAsli;
 
-                // REVISI: baris merah kalau Status Berkas = Menunggu Verifikasi
                 if (statusBerkasAsli === 'Menunggu Verifikasi') tr.classList.add('row-menunggu');
 
                 let statusBadge;
@@ -1717,9 +1736,9 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success');
-                    closeEditModal();
                     await loadDataWithFilter();
+                    closeEditModal();
+                    showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1780,9 +1799,9 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Data berhasil diupdate!', 'success');
-                    closeEditDataDasarModal();
                     await loadDataWithFilter();
+                    closeEditDataDasarModal();
+                    showAlert('✅ Data berhasil diupdate!', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1818,15 +1837,56 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Data berhasil dihapus!', 'success');
-                    closeHapusDataModal();
                     await loadDataWithFilter();
+                    closeHapusDataModal();
+                    showAlert('✅ Data berhasil dihapus!', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal hapus'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         }
 
-        // ==================== BATAL VERIFIKASI BERKAS (MODAL) ====================
+        // ==================== HAPUS MASSAL ====================
+        function openHapusMassal() {
+            if (selectedRows.size === 0) {
+                showAlert('❌ Pilih minimal 1 baris dulu (checkbox di kolom paling kiri).', 'error');
+                return;
+            }
+            document.getElementById('hapusMassalCount').textContent = selectedRows.size;
+            document.getElementById('hapusMassalModal').classList.add('show');
+        }
+        function closeHapusMassal() { document.getElementById('hapusMassalModal').classList.remove('show'); }
+
+        async function prosesHapusMassal() {
+            const btn = document.getElementById('btnHapusMassalSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
+            const records = [];
+            selectedRows.forEach(r => {
+                records.push({
+                    rowIndex: r.rowIndex,
+                    sheetName: r.sheetName,
+                    tanggalPulang: r.tanggalPulang
+                });
+            });
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "hapusDataMassal", records })
+                });
+                const json = await res.json();
+                if (json.success) {
+                    await loadDataWithFilter();
+                    selectedRows.clear();
+                    closeHapusMassal();
+                    showAlert('✅ Hapus massal selesai: ' + (json.message || ''), 'success');
+                } else showAlert('❌ ' + (json.error || 'Gagal hapus massal'), 'error');
+            } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = orig; }
+        }
+
+        // ==================== BATAL VERIFIKASI BERKAS ====================
         function batalVerifikasiBerkas(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
@@ -1857,9 +1917,9 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Verifikasi berkas dibatalkan!', 'success');
-                    closeBatalVerifModal();
                     await loadDataWithFilter();
+                    closeBatalVerifModal();
+                    showAlert('✅ Verifikasi berkas dibatalkan!', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal batal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1928,9 +1988,9 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Verifikasi PR berhasil!', 'success');
-                    closeReviewModal();
                     await loadDataWithFilter();
+                    closeReviewModal();
+                    showAlert('✅ Verifikasi PR berhasil!', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal verifikasi'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1952,6 +2012,7 @@
             document.getElementById('verifyBerkasRuangan').value = row.ruanganPR || row.ruangan || '';
             renderItemForm('verifyBerkasItems', row.items || {});
             document.getElementById('verifyBerkasKeteranganPR').value = '';
+            document.getElementById('verifyBerkasKeteranganUmum').value = row.keteranganUmum || '';
             toggleVerifyBerkasFields();
             document.getElementById('verifyBerkasModal').classList.add('show');
         }
@@ -1969,10 +2030,13 @@
             document.getElementById('verifyBerkasRuanganGroup').style.display = isTidak ? 'flex' : 'none';
             document.getElementById('verifyBerkasRuangan').required = isTidak;
 
-            // Form items muncul untuk Lengkap MAUPUN Tidak Lengkap
             document.getElementById('verifyBerkasItemsSection').style.display = (isLengkap || isTidak) ? 'block' : 'none';
             document.getElementById('verifyBerkasItemsTitle').textContent = isLengkap ? 'Kelengkapan Berkas (Lengkap)' : 'Kelengkapan Berkas (Tidak Lengkap)';
-            document.getElementById('verifyBerkasKetLabel').textContent = isLengkap ? 'Keterangan' : 'Keterangan PR';
+
+            // Label dinamis: Tidak Lengkap → "Catatan PR", Lengkap → "Keterangan"
+            document.getElementById('verifyBerkasKetLabel').textContent = isLengkap ? 'Keterangan' : 'Catatan PR';
+            document.getElementById('verifyBerkasCatatanPRGroup').style.display = isLengkap ? 'none' : 'flex';
+            document.getElementById('verifyBerkasKeteranganGroup').style.display = isTidak ? 'flex' : 'none';
 
             const btn = document.getElementById('btnVerifyBerkasSubmit');
             if (btn) btn.innerHTML = isTidak ? '<i class="fas fa-save"></i> Buat PR' : '<i class="fas fa-check"></i> Simpan';
@@ -1999,7 +2063,8 @@
                 payload.tglPembuatanPR = nowLocalISO();
                 payload.ruanganPR = document.getElementById('verifyBerkasRuangan').value;
                 payload.items = collectItemsFromForm('verifyBerkasItems');
-                payload.keteranganPR = document.getElementById('verifyBerkasKeteranganPR').value.trim();
+                payload.catatanPR = document.getElementById('verifyBerkasKeteranganPR').value.trim();
+                payload.keteranganUmum = document.getElementById('verifyBerkasKeteranganUmum').value.trim();
             }
             const btn = document.getElementById('btnVerifyBerkasSubmit');
             const orig = btn.innerHTML;
@@ -2013,9 +2078,9 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success');
-                    closeVerifyBerkasModal();
                     await loadDataWithFilter();
+                    closeVerifyBerkasModal();
+                    showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2073,10 +2138,10 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Verifikasi berkas massal selesai: ' + (json.message || ''), 'success');
+                    await loadDataWithFilter();
                     selectedRows.clear();
                     closeVerifBerkasMassal();
-                    await loadDataWithFilter();
+                    showAlert('✅ Verifikasi berkas massal selesai: ' + (json.message || ''), 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal proses massal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2127,9 +2192,9 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ PR berhasil dibuat!', 'success');
-                    closeBuatPrModal();
                     await loadDataWithFilter();
+                    closeBuatPrModal();
+                    showAlert('✅ PR berhasil dibuat!', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal simpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2175,10 +2240,10 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Kirim PR massal selesai: ' + (json.message || ''), 'success');
+                    await loadDataWithFilter();
                     selectedRows.clear();
                     closeBuatPrMassal();
-                    await loadDataWithFilter();
+                    showAlert('✅ Kirim PR massal selesai: ' + (json.message || ''), 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal proses massal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2251,9 +2316,9 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Riwayat PR dihapus!', 'success');
                     await loadDataWithFilter();
                     openRiwayatModal(payload.rowIndex, payload.sheetName, payload.tanggalPulang);
+                    showAlert('✅ Riwayat PR dihapus!', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal hapus riwayat'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
@@ -2436,7 +2501,7 @@
                 });
                 const json = await res.json();
                 if (json.success) {
-                    showAlert('✅ Data berhasil disimpan!', 'success');
+                    await loadDataWithFilter();
                     document.getElementById('pasienForm').reset();
                     renderItemForm('formItems');
                     ruanganCombo.setValue('');
@@ -2447,7 +2512,7 @@
                     document.getElementById('tanggalSetor').required = true;
                     document.getElementById('rmRiwayatHint').classList.remove('show');
                     riwayatCache.delete(data.noRm);
-                    await loadDataWithFilter();
+                    showAlert('✅ Data berhasil disimpan!', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal menyimpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally {
