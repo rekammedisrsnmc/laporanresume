@@ -148,7 +148,7 @@
 
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
         .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 560px; }
-        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.68rem; table-layout: fixed; }
+        table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.68rem; }
         thead { position: sticky; top: 0; z-index: 10; }
         th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.68rem; text-transform: uppercase; padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
         th:last-child { border-right: none; }
@@ -161,18 +161,17 @@
         th.sortable { cursor: pointer; }
         th .sort-icon { font-size: 0.62rem; margin-left: 4px; opacity: 0.4; }
         th.sort-asc .sort-icon, th.sort-desc .sort-icon { opacity: 1; color: var(--primary-blue); }
-        td { padding: 8px 8px; border-bottom: 1px solid var(--gray-100); border-right: 1px solid #eef0f4; color: var(--gray-700); vertical-align: middle; text-align: center; background: #fff; font-size: 0.68rem; }
+        td { padding: 8px 8px; border-bottom: 1px solid var(--gray-100); border-right: 1px solid #eef0f4; color: var(--gray-700); vertical-align: middle; text-align: center; background: #fff; font-size: 0.68rem; white-space: nowrap; }
         td:last-child { border-right: none; }
         td.text-left { text-align: left; }
         tbody tr:hover td { background: var(--gray-50); }
         td input[type="checkbox"] { width: 16px; height: 16px; cursor: not-allowed; accent-color: var(--primary-blue); }
         td input[type="checkbox"].row-check { cursor: pointer; }
-        .ket-cell { font-size: 0.68rem; color: var(--gray-600); min-width: unset; max-width: 140px; text-align: left; white-space: normal; line-height: 1.3; }
-        td.ket-td { min-width: unset; max-width: 140px; }
-        td.catatan-pr-td { min-width: 160px; max-width: 220px; }
+        .ket-cell { font-size: 0.68rem; color: var(--gray-600); max-width: 140px; text-align: left; white-space: normal; line-height: 1.3; }
+        td.ket-td { max-width: 140px; white-space: normal; }
+        td.catatan-pr-td { min-width: 160px; max-width: 220px; white-space: normal; }
 
-        /* ===== STICKY COLUMNS (HANYA 6 kolom pertama: Pilih, AKSI, NO, NO RM, NAMA, RUANGAN) ===== */
-        /* Penjamin TIDAK dibekukan */
+        /* Sticky columns: hanya 6 kolom pertama (Pilih, AKSI, NO, NO RM, NAMA, RUANGAN) */
         .sticky-col {
             position: sticky;
             z-index: 5;
@@ -182,30 +181,19 @@
             z-index: 15;
             background-color: var(--gray-50);
         }
-        /* Lebar dikunci persis agar offset tidak meleset */
-        .sticky-col-1 { left: 0;     width: 56px;  min-width: 56px;  max-width: 56px; }
-        .sticky-col-2 { left: 56px;  width: 88px;  min-width: 88px;  max-width: 88px; }
-        .sticky-col-3 { left: 144px; width: 44px;  min-width: 44px;  max-width: 44px; }
-        .sticky-col-4 { left: 188px; width: 110px; min-width: 110px; max-width: 110px; }
-        .sticky-col-5 { left: 298px; width: 170px; min-width: 170px; max-width: 170px; }
-        .sticky-col-6 { left: 468px; width: 130px; min-width: 130px; max-width: 130px; }
-        .sticky-col .action-btn { padding: 4px 6px; }
         .sticky-shadow-r { box-shadow: 2px 0 6px rgba(0,0,0,0.08); }
 
-        /* ===== HIGHLIGHT BARIS MENUNGGU VERIFIKASI (SOLID, TIDAK TRANSPARAN) ===== */
-        tbody tr.row-menunggu td { background-color: #fdeeee !important; }
+        /* Highlight baris menunggu verifikasi: SOLID (tidak transparan) */
+        tbody tr.row-menunggu td,
         tbody tr.row-menunggu td.sticky-col { background-color: #fdeeee !important; }
-        tbody tr.row-menunggu:hover td { background-color: #fadede !important; }
+        tbody tr.row-menunggu:hover td,
         tbody tr.row-menunggu:hover td.sticky-col { background-color: #fadede !important; }
-
-        /* Pastikan konten sticky tidak tertembus saat di-scroll */
-        .sticky-col > * { position: relative; z-index: 1; }
 
         .check-all-label { font-size: 0.68rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1; }
         .check-all-label input[type="checkbox"] { width: 14px; height: 14px; margin: 0; order: 3; }
         .check-all-label .lbl-top { order: 1; display: block; }
         .check-all-label .lbl-bot { order: 2; display: block; }
-        th.th-check { width: 56px !important; padding: 6px 4px !important; }
+        th.th-check { padding: 6px 4px !important; }
 
         .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.8rem; color: var(--gray-600); }
         .pagination-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -220,11 +208,11 @@
         .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 4px 8px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.68rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
         .action-btn:hover { background: var(--gray-200); }
 
-        /* Dropdown Aksi di-append ke body dengan position:fixed agar tidak tertutup sticky column */
+        /* Floating dropdown menu (di-append ke body, position fixed) */
         .action-menu-floating {
             display: none;
             position: fixed;
-            background: white;
+            background: #fff;
             min-width: 215px;
             box-shadow: var(--shadow-lg);
             border-radius: var(--radius-sm);
@@ -244,7 +232,7 @@
         .action-menu-floating .editdata-btn { color: var(--primary-blue); }
         .action-menu-floating .hapus-btn { color: var(--red); }
 
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000; justify-content: center; align-items: center; padding: 1rem; }
         .modal-overlay.show { display: flex; }
         .modal { background: white; border-radius: var(--radius); padding: 1.6rem; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
@@ -264,7 +252,7 @@
 
         .riwayat-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
         .riwayat-table th { background: var(--gray-100); padding: 7px 6px; font-size: 0.65rem; text-transform: uppercase; text-align: center; border: 1px solid var(--gray-200); white-space: nowrap; }
-        .riwayat-table td { padding: 6px 8px; border: 1px solid var(--gray-100); font-size: 0.75rem; vertical-align: top; text-align: left; }
+        .riwayat-table td { padding: 6px 8px; border: 1px solid var(--gray-100); font-size: 0.75rem; vertical-align: top; text-align: left; white-space: normal; }
         .riwayat-table .cell-center { text-align: center; }
         .riwayat-del-btn { background: #fce8e8; color: var(--red); border: 1px solid #f5c6cb; border-radius: 6px; padding: 3px 8px; font-size: 0.68rem; font-weight: 600; cursor: pointer; }
         .riwayat-del-btn:hover { background: #f8d0d4; }
@@ -512,7 +500,6 @@
         </div>
     </div>
 
-    <!-- Floating Dropdown Aksi -->
     <div id="floatingActionMenu" class="action-menu-floating"></div>
 
     <!-- MODAL KERJAKAN PR -->
@@ -1430,6 +1417,8 @@
             else { start = (currentPage - 1) * pageSize; pageData = sortedData.slice(start, start + pageSize); }
             renderTable(pageData, start);
             renderPagination(total, totalPages, isAll);
+            // Setelah tabel dirender, hitung offset sticky column sesuai lebar aslinya
+            requestAnimationFrame(setupStickyOffsets);
         }
 
         function renderPagination(total, totalPages, isAll) {
@@ -1470,7 +1459,7 @@
 
         function renderTableHeader() {
             const thead = document.getElementById('tableHead');
-            // Urutan: Pilih, AKSI, NO, NO RM, NAMA PASIEN, RUANGAN (sticky), PENJAMIN (tidak sticky), DPJP, items...
+            // Sticky: Pilih(1), AKSI(2), NO(3), NO RM(4), NAMA(5), RUANGAN(6). Penjamin TIDAK sticky.
             let r1 = `<tr>
                 <th rowspan="2" class="th-check sticky-col sticky-col-1"><span class="check-all-label"><span class="lbl-top">Pilih</span><span class="lbl-bot">Semua</span><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"></span></th>
                 <th rowspan="2" class="sticky-col sticky-col-2">AKSI</th>
@@ -1503,6 +1492,18 @@
                 <th class="verif-child sortable" data-sort="tglVerifikasi" onclick="sortBy('tglVerifikasi')">TGL VERIFIKASI</th>
                 <th class="verif-child">PETUGAS VERIFIKASI</th></tr>`;
             thead.innerHTML = r1 + r2;
+        }
+
+        // Hitung offset left sticky berdasarkan lebar asli kolom di thead
+        function setupStickyOffsets() {
+            const headRow = document.querySelector('#tableHead tr');
+            if (!headRow) return;
+            const ths = headRow.querySelectorAll('th.sticky-col');
+            let acc = 0;
+            ths.forEach(th => {
+                th.style.left = acc + 'px';
+                acc += th.getBoundingClientRect().width;
+            });
         }
 
         function toggleCheckAll(cb) {
@@ -1564,7 +1565,6 @@
 
                 const verifBerkasDone = isVerifBerkas(row);
 
-                // Simpan action menu dalam bentuk array tombol, nanti dirender di floating menu
                 const actions = [];
                 actions.push(`<button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-edit"></i> Kerjakan PR</button>`);
                 actions.push(`<button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>`);
@@ -1627,7 +1627,6 @@
                     ? `<span class="riwayat-badge" onclick="openRiwayatKunjunganModal('${escapeHtml(rm)}')" title="Klik untuk lihat riwayat kunjungan"><i class="fa-solid fa-bell"></i> ${cachedRiwayat.length}x</span>`
                     : '';
 
-                // Tombol Aksi sekarang menyimpan HTML menu di data attribute dan dipanggil via showActionMenu
                 tr.innerHTML = `
                     <td class="sticky-col sticky-col-1" style="text-align:center;"><input type="checkbox" class="row-check" data-row="${rowJson}" ${isSelected ? 'checked' : ''} onchange="toggleRowCheck(this)"></td>
                     <td class="sticky-col sticky-col-2" style="text-align:center;">
@@ -1675,7 +1674,6 @@
             menu.innerHTML = tpl.innerHTML;
             menu.dataset.owner = String(btn);
 
-            // Tampilkan dulu untuk hitung ukuran
             menu.style.visibility = 'hidden';
             menu.classList.add('show');
             const rect = btn.getBoundingClientRect();
@@ -1684,12 +1682,10 @@
             let top = rect.bottom + 6;
             let left = rect.left;
 
-            // Kalau melebihi bawah layar, buka ke atas
             if (top + menuRect.height > window.innerHeight - 8) {
                 top = rect.top - menuRect.height - 6;
                 if (top < 8) top = 8;
             }
-            // Kalau melebihi kanan layar, geser kiri
             if (left + menuRect.width > window.innerWidth - 8) {
                 left = window.innerWidth - menuRect.width - 8;
                 if (left < 8) left = 8;
@@ -1700,7 +1696,6 @@
             menu.style.visibility = 'visible';
         }
 
-        // Tutup menu kalau klik di luar, scroll, atau resize
         document.addEventListener('click', e => {
             const menu = document.getElementById('floatingActionMenu');
             if (!menu) return;
@@ -1710,7 +1705,7 @@
         });
         document.querySelector('.table-scroll')?.addEventListener('scroll', closeActionMenu);
         window.addEventListener('scroll', closeActionMenu, true);
-        window.addEventListener('resize', closeActionMenu);
+        window.addEventListener('resize', () => { closeActionMenu(); setupStickyOffsets(); });
 
         function updateCountdowns() {
             document.querySelectorAll('[data-countdown="1"]').forEach(el => {
@@ -2551,6 +2546,7 @@
             loadDataWithFilter();
             startRealtimeCountdown();
             document.querySelectorAll('.card.collapsed .card-body').forEach(b => { b.style.maxHeight = '0px'; });
+            setupStickyOffsets();
         });
     </script>
 </body>
