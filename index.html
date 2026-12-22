@@ -1086,7 +1086,7 @@
     </div>
 </div>
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycby_bMALhZtk6vwJltCjpaqIA9sScAvDE1AkTqUCCGx9JxkqZWtXZFsdcO2PZunUxVw/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbwlzBtLdJ737hW78C9HXlyTevfBij1InoaKA2_mNsYT-SPayWOZ6iKnBJhY21QisoA/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -1490,22 +1490,40 @@
         }
 
         function fetchJSONP(params, action) {
-            return new Promise((resolve, reject) => {
-                const cb = "jsonpCallback_" + Date.now() + Math.floor(Math.random()*1000);
-                const script = document.createElement('script');
-                let qs = `action=${encodeURIComponent(action)}`;
-                if (params) {
-                    Object.keys(params).forEach(k => {
-                        if (params[k]) qs += `&${k}=${encodeURIComponent(params[k])}`;
-                    });
-                }
-                const url = `${API_URL}?${qs}&callback=${cb}`;
-                window[cb] = r => { delete window[cb]; document.body.removeChild(script); resolve(r); };
-                script.onerror = () => { delete window[cb]; document.body.removeChild(script); reject(new Error("Network error")); };
-                script.src = url;
-                document.body.appendChild(script);
+    return new Promise((resolve, reject) => {
+        const cb = "jsonpCallback_" + Date.now() + Math.floor(Math.random()*1000);
+        const script = document.createElement('script');
+        let qs = `action=${encodeURIComponent(action)}`;
+        if (params) {
+            Object.keys(params).forEach(k => {
+                if (params[k]) qs += `&${k}=${encodeURIComponent(params[k])}`;
             });
         }
+        const url = `${API_URL}?${qs}&callback=${cb}`;
+        let done = false;
+        const cleanup = () => {
+            try { delete window[cb]; } catch (e) {}
+            if (script.parentNode) script.parentNode.removeChild(script);
+        };
+        const timer = setTimeout(() => {
+            if (done) return;
+            done = true; cleanup();
+            reject(new Error("Timeout (20s) — server tidak merespons"));
+        }, 20000);
+        window[cb] = r => {
+            if (done) return;
+            done = true; clearTimeout(timer); cleanup();
+            resolve(r);
+        };
+        script.onerror = () => {
+            if (done) return;
+            done = true; clearTimeout(timer); cleanup();
+            reject(new Error("Network error"));
+        };
+        script.src = url;
+        document.body.appendChild(script);
+    });
+}
 
         async function loadDataWithFilter() {
             const btn = document.getElementById('btnTampilkan');
@@ -3637,10 +3655,8 @@ function bDownloadTemplate() {
     showAlert('✅ Template CSV di-download.', 'success');
 }
 
-// ---- Batch: open/close overlay ----
 function openBatchOverlay() {
     renderBatchEmbedStructure();
-    // populasi filter ruangan
     const sel = document.getElementById('bFilterRuangan');
     sel.innerHTML = `<option value="all">Semua Ruangan</option>` + BATCH_RUANGAN_LIST.map(r=>`<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
     bRenderColgroup(); bRenderHead(); bRenderBody(); bRenderPagination(); bUpdateStats(); bUpdateSelectionUI();
@@ -3648,8 +3664,14 @@ function openBatchOverlay() {
     document.body.style.overflow = 'hidden';
     if (!batchInitialized) {
         batchInitialized = true;
+        // Tampilkan spinner singkat lalu langsung sembunyi (nggak nunggu network)
         bShowSpinner('Memuat data awal...');
-        Promise.all([loadAllDataCache(), bLoadDraftFromServer(true)]).finally(() => { bHideSpinner(); bRefreshDraftCount(); });
+        setTimeout(() => {
+            bHideSpinner();
+            loadAllDataCache().catch(()=>{});
+            bLoadDraftFromServer(true).catch(()=>{});
+            bRefreshDraftCount().catch(()=>{});
+        }, 150);
     }
 }
 function closeBatchOverlay() {
