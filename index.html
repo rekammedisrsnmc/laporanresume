@@ -20,7 +20,7 @@
             --radius: 12px; --radius-sm: 8px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg-light); color: var(--text-main); min-height: 100vh; padding: 16px 24px; }
+        body { background: var(--bg-light); color: #1f2937; min-height: 100vh; padding: 16px 24px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         .container { max-width: 100%; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
         .top-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
         .header-title h1 { font-size: 22px; color: #222; }
@@ -30,7 +30,7 @@
         .stat-badge strong { color: var(--primary-blue); }
 
         .card { background: var(--white); border-radius: var(--radius); padding: 20px 22px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border: 1px solid #eef0f4; }
-        .card-title { font-size: 16px; font-weight: 600; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #eef0f4; }
+        .card-title { font-size: 16px; font-weight: 600; color: #0e4394; display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #eef0f4; }
         .card-title .title-right { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--gray-500); }
         .card-title.clickable { cursor: pointer; user-select: none; }
         .card-title .chev { margin-left: auto; transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1); color: var(--gray-400); }
@@ -48,7 +48,7 @@
         .form-group label { font-weight: 700; font-size: 0.72rem; color: var(--gray-600); letter-spacing: 0.3px; text-transform: uppercase; display: flex; align-items: center; gap: 4px; }
         .form-group input, .form-group select, .form-group textarea {
             padding: 7px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
-            font-size: 0.82rem; background: #fafbfc; color: var(--gray-800); width: 100%; outline: none;
+            font-size: 0.82rem; background: #fafbfc; color: #1f2937; width: 100%; outline: none;
         }
         .form-group input:disabled { background: #eef2f7; color: #94a3b8; cursor: not-allowed; }
         .form-group textarea { resize: vertical; min-height: 50px; }
@@ -114,7 +114,7 @@
         .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 15px; padding: 12px 15px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); }
         .filter-bar .filter-group { display: flex; flex-direction: column; gap: 0.25rem; }
         .filter-bar label { font-weight: 700; font-size: 0.66rem; color: var(--gray-600); letter-spacing: 0.3px; text-transform: uppercase; }
-        .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.8rem; outline: none; background: #fff; min-width: 160px; }
+        .filter-bar input, .filter-bar select { padding: 6px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.8rem; outline: none; background: #fff; color: #1f2937; min-width: 160px; }
         .filter-bar .filter-mode-wrap { display: none !important; flex-direction: column; gap: 0.25rem; }
         .filter-bar .filter-mode-wrap.active { display: flex !important; }
 
@@ -150,7 +150,7 @@
         .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 560px; }
         table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.68rem; }
         thead { position: sticky; top: 0; z-index: 10; }
-        th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.68rem; text-transform: uppercase; padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
+        th { background: var(--gray-50); color: #334155; font-weight: 700; font-size: 0.68rem; text-transform: uppercase; padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
         th:last-child { border-right: none; }
         th.item-parent { background: #e6f0fa; color: var(--primary-blue); }
         th.item-child { background: #f0f6ff; color: var(--primary-blue); }
@@ -161,14 +161,14 @@
         th.sortable { cursor: pointer; }
         th .sort-icon { font-size: 0.62rem; margin-left: 4px; opacity: 0.4; }
         th.sort-asc .sort-icon, th.sort-desc .sort-icon { opacity: 1; color: var(--primary-blue); }
-        td { padding: 8px 8px; border-bottom: 1px solid var(--gray-100); border-right: 1px solid #eef0f4; color: var(--gray-700); vertical-align: middle; text-align: center; background: #fff; font-size: 0.68rem; }
+        td { padding: 8px 8px; border-bottom: 1px solid var(--gray-100); border-right: 1px solid #eef0f4; color: #1f2937; font-weight: 500; vertical-align: middle; text-align: center; background: #fff; font-size: 0.68rem; }
         td:last-child { border-right: none; }
         td.text-left { text-align: left; }
         tbody tr:hover td { background: var(--gray-50); }
         td input[type="checkbox"] { width: 16px; height: 16px; cursor: not-allowed; accent-color: var(--primary-blue); }
         td input[type="checkbox"].row-check { cursor: pointer; }
-        .ket-cell { font-size: 0.68rem; color: var(--gray-600); min-width: unset; max-width: 140px; text-align: left; white-space: normal; line-height: 1.3; }
-        td.ket-td { min-width: unset; max-width: 140px; }
+        .ket-cell { font-size: 0.68rem; color: #1f2937; min-width: unset; max-width: 320px; text-align: left; white-space: normal; line-height: 1.3; }
+        td.ket-td { min-width: 220px; max-width: 320px; }
         td.catatan-pr-td { min-width: 160px; max-width: 220px; }
         td.pr-ket-td { min-width: unset; max-width: 140px; }
 
@@ -249,8 +249,8 @@
         .badge-lebih { background: #fce8e8; color: #b02a37; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
         .badge-tepat { background: #d4f8e0; color: #157347; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; margin-left: 4px; border: 1px solid #a3e6b9; }
 
-        .cell-empty { color: #cbd5e1; font-style: italic; font-size: 0.68rem; }
-        .cell-date { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.68rem; }
+        .cell-empty { color: #94a3b8; font-style: italic; font-size: 0.68rem; }
+        .cell-date { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.68rem; color: #1f2937; }
 
         .alert { padding: 12px 15px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; display: none; }
         .alert-success { background: #e6f8ec; color: #155724; border: 1px solid #c3e6cb; }
@@ -268,7 +268,7 @@
 
         /* Combobox searchable */
         .combo-wrap { position: relative; }
-        .combo-wrap input[type="text"] { width: 100%; padding: 7px 28px 7px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.82rem; background: #fafbfc; color: var(--gray-800); outline: none; }
+        .combo-wrap input[type="text"] { width: 100%; padding: 7px 28px 7px 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.82rem; background: #fafbfc; color: #1f2937; outline: none; }
         .combo-wrap input[type="text"]:focus { border-color: var(--primary-blue); background: #fff; box-shadow: 0 0 0 3px rgba(19,85,182,0.1); }
         .combo-wrap .combo-arrow { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--gray-400); font-size: 0.7rem; pointer-events: none; }
         .combo-list { position: absolute; top: calc(100% + 2px); left: 0; right: 0; background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); z-index: 70; max-height: 220px; overflow-y: auto; display: none; }
@@ -697,6 +697,15 @@
                         <label>Keterangan</label>
                         <textarea id="verifyBerkasKeteranganUmum"></textarea>
                     </div>
+                    <div class="form-group" id="verifyBerkasSetorGroup">
+                        <label>Tanggal &amp; Jam Setor DRM</label>
+                        <div class="setor-row">
+                            <input type="datetime-local" id="verifyBerkasTanggalSetor">
+                            <label class="belum-setor-label" id="verifyBerkasBelumSetorLabel">
+                                <input type="checkbox" id="verifyBerkasBelumSetorCb" onchange="toggleBelumSetorVerify()"> BELUM SETOR
+                            </label>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="btn-group">
@@ -831,7 +840,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbyWaUv6PvAaKSl9CpO8QWWih7Cp_ZOm21C3PrXEjSRwBtBtUj-zpsTJxWiHkiJmPoU/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbw9b9MLlCc9Ovg6WvFN9YqvuZ6KN2QUUxhyu9Al8XaKk-n-OMKbrXm-NdH-BQnPNFQ/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -1031,6 +1040,20 @@
             } else {
                 inp.disabled = false;
                 inp.required = true;
+                lbl.classList.remove('checked');
+            }
+        }
+
+        function toggleBelumSetorVerify() {
+            const cb = document.getElementById('verifyBerkasBelumSetorCb');
+            const inp = document.getElementById('verifyBerkasTanggalSetor');
+            const lbl = document.getElementById('verifyBerkasBelumSetorLabel');
+            if (cb.checked) {
+                inp.value = '';
+                inp.disabled = true;
+                lbl.classList.add('checked');
+            } else {
+                inp.disabled = false;
                 lbl.classList.remove('checked');
             }
         }
@@ -2013,6 +2036,12 @@
             renderItemForm('verifyBerkasItems', row.items || {});
             document.getElementById('verifyBerkasKeteranganPR').value = '';
             document.getElementById('verifyBerkasKeteranganUmum').value = row.keteranganUmum || '';
+            const tsV = String(row.tanggalSetor || '').trim();
+            const isBelumV = tsV.toUpperCase() === 'BELUM SETOR';
+            document.getElementById('verifyBerkasBelumSetorCb').checked = isBelumV;
+            document.getElementById('verifyBerkasTanggalSetor').value = isBelumV ? '' : tsV;
+            document.getElementById('verifyBerkasTanggalSetor').disabled = isBelumV;
+            document.getElementById('verifyBerkasBelumSetorLabel').classList.toggle('checked', isBelumV);
             toggleVerifyBerkasFields();
             document.getElementById('verifyBerkasModal').classList.add('show');
         }
@@ -2033,10 +2062,10 @@
             document.getElementById('verifyBerkasItemsSection').style.display = (isLengkap || isTidak) ? 'block' : 'none';
             document.getElementById('verifyBerkasItemsTitle').textContent = isLengkap ? 'Kelengkapan Berkas (Lengkap)' : 'Kelengkapan Berkas (Tidak Lengkap)';
 
-            // Label dinamis: Tidak Lengkap → "Catatan PR", Lengkap → "Keterangan"
             document.getElementById('verifyBerkasKetLabel').textContent = isLengkap ? 'Keterangan' : 'Catatan PR';
             document.getElementById('verifyBerkasCatatanPRGroup').style.display = isLengkap ? 'none' : 'flex';
             document.getElementById('verifyBerkasKeteranganGroup').style.display = isTidak ? 'flex' : 'none';
+            document.getElementById('verifyBerkasSetorGroup').style.display = isLengkap ? 'flex' : 'none';
 
             const btn = document.getElementById('btnVerifyBerkasSubmit');
             if (btn) btn.innerHTML = isTidak ? '<i class="fas fa-save"></i> Buat PR' : '<i class="fas fa-check"></i> Simpan';
@@ -2058,6 +2087,7 @@
                 if (!validateItems('verifyBerkasItems')) return;
                 payload.items = collectItemsFromForm('verifyBerkasItems');
                 payload.keteranganUmum = document.getElementById('verifyBerkasKeteranganPR').value.trim();
+                payload.tanggalSetor = getTanggalSetorValue('verifyBerkasTanggalSetor', 'verifyBerkasBelumSetorCb');
             } else if (status === 'Tidak Lengkap') {
                 if (!validateItems('verifyBerkasItems')) return;
                 payload.tglPembuatanPR = nowLocalISO();
