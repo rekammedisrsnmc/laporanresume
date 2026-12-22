@@ -148,7 +148,7 @@
 
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
         .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 560px; }
-        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.68rem; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.68rem; table-layout: fixed; }
         thead { position: sticky; top: 0; z-index: 10; }
         th { background: var(--gray-50); color: var(--gray-600); font-weight: 600; font-size: 0.68rem; text-transform: uppercase; padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
         th:last-child { border-right: none; }
@@ -171,33 +171,41 @@
         td.ket-td { min-width: unset; max-width: 140px; }
         td.catatan-pr-td { min-width: 160px; max-width: 220px; }
 
-        /* ===== STICKY COLUMNS (7 kolom pertama) ===== */
-        .sticky-col { position: sticky; background: #fff; z-index: 5; }
-        thead th.sticky-col { z-index: 15; background: var(--gray-50); }
-        /* kiri offset bertahap: Pilih(0), AKSI(58), NO(112), NO RM(160), NAMA(240), RUANGAN(390), PENJAMIN(510) */
-        .sticky-col-1 { left: 0;     min-width: 56px;  width: 56px; }
-        .sticky-col-2 { left: 56px;  min-width: 92px;  width: 92px; }
-        .sticky-col-3 { left: 148px; min-width: 44px;  width: 44px; }
-        .sticky-col-4 { left: 192px; min-width: 110px; width: 110px; }
-        .sticky-col-5 { left: 302px; min-width: 170px; width: 170px; }
-        .sticky-col-6 { left: 472px; min-width: 130px; width: 130px; }
-        .sticky-col-7 { left: 602px; min-width: 130px; width: 130px; }
-        .sticky-col .action-btn { padding: 4px 6px; }
-        .sticky-shadow-r { box-shadow: 2px 0 6px rgba(0,0,0,0.06); }
-        @media (max-width: 900px) {
-            .sticky-col-5 { left: 302px; }
+        /* ===== STICKY COLUMNS (HANYA 6 kolom pertama: Pilih, AKSI, NO, NO RM, NAMA, RUANGAN) ===== */
+        /* Penjamin TIDAK dibekukan */
+        .sticky-col {
+            position: sticky;
+            z-index: 5;
+            background-color: #ffffff;
         }
+        thead th.sticky-col {
+            z-index: 15;
+            background-color: var(--gray-50);
+        }
+        /* Lebar dikunci persis agar offset tidak meleset */
+        .sticky-col-1 { left: 0;     width: 56px;  min-width: 56px;  max-width: 56px; }
+        .sticky-col-2 { left: 56px;  width: 88px;  min-width: 88px;  max-width: 88px; }
+        .sticky-col-3 { left: 144px; width: 44px;  min-width: 44px;  max-width: 44px; }
+        .sticky-col-4 { left: 188px; width: 110px; min-width: 110px; max-width: 110px; }
+        .sticky-col-5 { left: 298px; width: 170px; min-width: 170px; max-width: 170px; }
+        .sticky-col-6 { left: 468px; width: 130px; min-width: 130px; max-width: 130px; }
+        .sticky-col .action-btn { padding: 4px 6px; }
+        .sticky-shadow-r { box-shadow: 2px 0 6px rgba(0,0,0,0.08); }
 
-        /* ===== HIGHLIGHT BARIS MENUNGGU VERIFIKASI ===== */
-        tbody tr.row-menunggu td:not(.sticky-col) { background: rgba(220,53,69,0.08) !important; }
-        tbody tr.row-menunggu td.sticky-col { background: rgba(220,53,69,0.08) !important; }
-        tbody tr.row-menunggu:hover td { background: rgba(220,53,69,0.13) !important; }
+        /* ===== HIGHLIGHT BARIS MENUNGGU VERIFIKASI (SOLID, TIDAK TRANSPARAN) ===== */
+        tbody tr.row-menunggu td { background-color: #fdeeee !important; }
+        tbody tr.row-menunggu td.sticky-col { background-color: #fdeeee !important; }
+        tbody tr.row-menunggu:hover td { background-color: #fadede !important; }
+        tbody tr.row-menunggu:hover td.sticky-col { background-color: #fadede !important; }
+
+        /* Pastikan konten sticky tidak tertembus saat di-scroll */
+        .sticky-col > * { position: relative; z-index: 1; }
 
         .check-all-label { font-size: 0.68rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1; }
         .check-all-label input[type="checkbox"] { width: 14px; height: 14px; margin: 0; order: 3; }
         .check-all-label .lbl-top { order: 1; display: block; }
         .check-all-label .lbl-bot { order: 2; display: block; }
-        th.th-check { width: 66px !important; padding: 6px 4px !important; }
+        th.th-check { width: 56px !important; padding: 6px 4px !important; }
 
         .pagination-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 14px; background: var(--gray-50); border-radius: var(--radius-sm); border: 1px solid var(--gray-200); font-size: 0.8rem; color: var(--gray-600); }
         .pagination-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -211,18 +219,30 @@
         .action-dropdown { position: relative; display: inline-block; }
         .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 4px 8px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.68rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
         .action-btn:hover { background: var(--gray-200); }
-        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 210px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
-        .dropdown-content.show { display: block; }
-        .dropdown-content button { width: 100%; padding: 8px 13px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.74rem; display: flex; align-items: center; gap: 7px; }
-        .dropdown-content button:hover { background: var(--gray-50); }
-        .dropdown-content .edit-btn { color: var(--primary-blue); }
-        .dropdown-content .review-btn { color: var(--green); }
-        .dropdown-content .buatpr-btn { color: var(--orange); }
-        .dropdown-content .verifyberkas-btn { color: #0f766e; }
-        .dropdown-content .batalverif-btn { color: var(--red); }
-        .dropdown-content .riwayat-btn { color: #7c3aed; }
-        .dropdown-content .editdata-btn { color: var(--primary-blue); }
-        .dropdown-content .hapus-btn { color: var(--red); }
+
+        /* Dropdown Aksi di-append ke body dengan position:fixed agar tidak tertutup sticky column */
+        .action-menu-floating {
+            display: none;
+            position: fixed;
+            background: white;
+            min-width: 215px;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            z-index: 9999;
+            border: 1px solid var(--gray-200);
+        }
+        .action-menu-floating.show { display: block; }
+        .action-menu-floating button { width: 100%; padding: 8px 13px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.74rem; display: flex; align-items: center; gap: 7px; color: var(--gray-700); }
+        .action-menu-floating button:hover { background: var(--gray-50); }
+        .action-menu-floating .edit-btn { color: var(--primary-blue); }
+        .action-menu-floating .review-btn { color: var(--green); }
+        .action-menu-floating .buatpr-btn { color: var(--orange); }
+        .action-menu-floating .verifyberkas-btn { color: #0f766e; }
+        .action-menu-floating .batalverif-btn { color: var(--red); }
+        .action-menu-floating .riwayat-btn { color: #7c3aed; }
+        .action-menu-floating .editdata-btn { color: var(--primary-blue); }
+        .action-menu-floating .hapus-btn { color: var(--red); }
 
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
         .modal-overlay.show { display: flex; }
@@ -491,6 +511,9 @@
             </div>
         </div>
     </div>
+
+    <!-- Floating Dropdown Aksi -->
+    <div id="floatingActionMenu" class="action-menu-floating"></div>
 
     <!-- MODAL KERJAKAN PR -->
     <div class="modal-overlay" id="editModal">
@@ -1447,7 +1470,7 @@
 
         function renderTableHeader() {
             const thead = document.getElementById('tableHead');
-            // Urutan baru: Pilih, AKSI, NO, NO RM, NAMA PASIEN, RUANGAN, PENJAMIN, DPJP, item..., KETERANGAN, STATUS BERKAS, ...
+            // Urutan: Pilih, AKSI, NO, NO RM, NAMA PASIEN, RUANGAN (sticky), PENJAMIN (tidak sticky), DPJP, items...
             let r1 = `<tr>
                 <th rowspan="2" class="th-check sticky-col sticky-col-1"><span class="check-all-label"><span class="lbl-top">Pilih</span><span class="lbl-bot">Semua</span><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"></span></th>
                 <th rowspan="2" class="sticky-col sticky-col-2">AKSI</th>
@@ -1455,7 +1478,7 @@
                 <th rowspan="2" class="sortable sticky-col sticky-col-4" data-sort="noRm" onclick="sortBy('noRm')">NO RM</th>
                 <th rowspan="2" class="sortable sticky-col sticky-col-5" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN</th>
                 <th rowspan="2" class="sortable col-ruangan sticky-col sticky-col-6 sticky-shadow-r" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
-                <th rowspan="2" class="sortable sticky-col sticky-col-7" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN</th>
+                <th rowspan="2" class="sortable" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN</th>
                 <th rowspan="2" class="sortable col-dpjp" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP</th>`;
             ITEM_DEFS.forEach(def => { r1 += `<th colspan="3" class="item-parent">${def.label.toUpperCase()}</th>`; });
             r1 += `<th rowspan="2">KETERANGAN</th>
@@ -1467,7 +1490,6 @@
                 <th colspan="4" class="verif-parent">VERIFIKASI</th></tr>`;
             let r2 = `<tr>`;
             ITEM_DEFS.forEach(() => { r2 += `<th class="item-child">TL</th><th class="item-child">L</th><th class="item-child">KET</th>`; });
-            // PR RUANGAN: 7 kolom (Keterangan PR dihapus)
             r2 += `
                 <th class="pr-child sortable" data-sort="tglPembuatanPR" onclick="sortBy('tglPembuatanPR')">TGL PEMBUATAN PR</th>
                 <th class="pr-child sortable" data-sort="ruanganPR" onclick="sortBy('ruanganPR')">RUANGAN PR</th>
@@ -1513,7 +1535,6 @@
                 const statusBerkasAsli = row.statusBerkas || 'Menunggu Verifikasi';
                 const statusBerkasSaatIni = row.statusBerkasSaatIni || statusBerkasAsli;
 
-                // Highlight baris kalau STATUS BERKAS = "Menunggu Verifikasi"
                 if (statusBerkasAsli === 'Menunggu Verifikasi') tr.classList.add('row-menunggu');
 
                 let statusBadge;
@@ -1543,18 +1564,20 @@
 
                 const verifBerkasDone = isVerifBerkas(row);
 
-                let actionMenu = '';
-                actionMenu += `<button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-edit"></i> Kerjakan PR</button>`;
-                actionMenu += `<button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>`;
-                actionMenu += `<button class="review-btn" onclick="openReviewModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-check-circle"></i> Verifikasi PR</button>`;
+                // Simpan action menu dalam bentuk array tombol, nanti dirender di floating menu
+                const actions = [];
+                actions.push(`<button class="edit-btn" onclick="openEditModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-edit"></i> Kerjakan PR</button>`);
+                actions.push(`<button class="buatpr-btn" onclick="openBuatPrModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-folder-plus"></i> Buat PR</button>`);
+                actions.push(`<button class="review-btn" onclick="openReviewModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-check-circle"></i> Verifikasi PR</button>`);
                 if (!verifBerkasDone) {
-                    actionMenu += `<button class="verifyberkas-btn" onclick="openVerifyBerkasModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-file-signature"></i> Verifikasi Berkas</button>`;
+                    actions.push(`<button class="verifyberkas-btn" onclick="openVerifyBerkasModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-file-signature"></i> Verifikasi Berkas</button>`);
                 } else {
-                    actionMenu += `<button class="batalverif-btn" onclick="batalVerifikasiBerkas(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-times-circle"></i> Batal Verifikasi Berkas</button>`;
+                    actions.push(`<button class="batalverif-btn" onclick="batalVerifikasiBerkas(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-times-circle"></i> Batal Verifikasi Berkas</button>`);
                 }
-                actionMenu += `<button class="riwayat-btn" onclick="openRiwayatModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-history"></i> Riwayat PR</button>`;
-                actionMenu += `<button class="editdata-btn" onclick="openEditDataDasarModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-user-edit"></i> Edit Data</button>`;
-                actionMenu += `<button class="hapus-btn" onclick="openHapusDataModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-trash-alt"></i> Hapus Data</button>`;
+                actions.push(`<button class="riwayat-btn" onclick="openRiwayatModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-history"></i> Riwayat PR</button>`);
+                actions.push(`<button class="editdata-btn" onclick="openEditDataDasarModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-user-edit"></i> Edit Data</button>`);
+                actions.push(`<button class="hapus-btn" onclick="openHapusDataModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-trash-alt"></i> Hapus Data</button>`);
+                const actionMenuHtml = actions.join('');
 
                 let itemCells = '';
                 ITEM_DEFS.forEach(def => {
@@ -1604,18 +1627,18 @@
                     ? `<span class="riwayat-badge" onclick="openRiwayatKunjunganModal('${escapeHtml(rm)}')" title="Klik untuk lihat riwayat kunjungan"><i class="fa-solid fa-bell"></i> ${cachedRiwayat.length}x</span>`
                     : '';
 
-                // Urutan kolom baru: Pilih, AKSI, NO, NO RM, NAMA, RUANGAN, PENJAMIN, DPJP, items, KETERANGAN, STATUS BERKAS, ...
+                // Tombol Aksi sekarang menyimpan HTML menu di data attribute dan dipanggil via showActionMenu
                 tr.innerHTML = `
                     <td class="sticky-col sticky-col-1" style="text-align:center;"><input type="checkbox" class="row-check" data-row="${rowJson}" ${isSelected ? 'checked' : ''} onchange="toggleRowCheck(this)"></td>
-                    <td class="sticky-col sticky-col-2" style="text-align:center;"><div class="action-dropdown">
-                        <button class="action-btn" onclick="toggleDropdown('drop-${gi}')">Aksi <i class="fas fa-caret-down"></i></button>
-                        <div class="dropdown-content" id="drop-${gi}">${actionMenu}</div>
-                    </div></td>
+                    <td class="sticky-col sticky-col-2" style="text-align:center;">
+                        <button class="action-btn" onclick="showActionMenu(this)">Aksi <i class="fas fa-caret-down"></i></button>
+                        <template class="action-menu-tpl">${actionMenuHtml}</template>
+                    </td>
                     <td class="sticky-col sticky-col-3">${gi + 1}</td>
                     <td class="sticky-col sticky-col-4"><span class="rm-wrap">${escapeHtml(row.noRm || '')}${riwayatBadge}</span></td>
                     <td class="text-left sticky-col sticky-col-5">${escapeHtml(row.nama || '')}</td>
                     <td class="text-left col-ruangan sticky-col sticky-col-6 sticky-shadow-r">${escapeHtml(row.ruangan || '')}</td>
-                    <td class="text-left sticky-col sticky-col-7">${escapeHtml(row.penjamin || '')}</td>
+                    <td class="text-left">${escapeHtml(row.penjamin || '')}</td>
                     <td class="text-left col-dpjp">${escapeHtml(row.dpjp || '')}</td>
                     ${itemCells}
                     <td class="ket-td">${ketUmum}</td><td>${statusBadge}</td>
@@ -1634,18 +1657,60 @@
             });
         }
 
-        function toggleDropdown(id) {
-            const drop = document.getElementById(id);
-            const isOpen = drop && drop.classList.contains('show');
-            document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show'));
-            if (drop && !isOpen) drop.classList.add('show');
+        // ==================== FLOATING ACTION MENU ====================
+        function closeActionMenu() {
+            const menu = document.getElementById('floatingActionMenu');
+            if (menu) menu.classList.remove('show');
         }
 
-        document.addEventListener('click', e => {
-            if (!e.target.closest('.action-dropdown')) {
-                document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show'));
+        function showActionMenu(btn) {
+            const menu = document.getElementById('floatingActionMenu');
+            const tpl = btn.parentElement.querySelector('.action-menu-tpl');
+            if (!tpl) return;
+
+            const isOpenSame = menu.classList.contains('show') && menu.dataset.owner === String(btn);
+            closeActionMenu();
+            if (isOpenSame) return;
+
+            menu.innerHTML = tpl.innerHTML;
+            menu.dataset.owner = String(btn);
+
+            // Tampilkan dulu untuk hitung ukuran
+            menu.style.visibility = 'hidden';
+            menu.classList.add('show');
+            const rect = btn.getBoundingClientRect();
+            const menuRect = menu.getBoundingClientRect();
+
+            let top = rect.bottom + 6;
+            let left = rect.left;
+
+            // Kalau melebihi bawah layar, buka ke atas
+            if (top + menuRect.height > window.innerHeight - 8) {
+                top = rect.top - menuRect.height - 6;
+                if (top < 8) top = 8;
             }
+            // Kalau melebihi kanan layar, geser kiri
+            if (left + menuRect.width > window.innerWidth - 8) {
+                left = window.innerWidth - menuRect.width - 8;
+                if (left < 8) left = 8;
+            }
+
+            menu.style.top = top + 'px';
+            menu.style.left = left + 'px';
+            menu.style.visibility = 'visible';
+        }
+
+        // Tutup menu kalau klik di luar, scroll, atau resize
+        document.addEventListener('click', e => {
+            const menu = document.getElementById('floatingActionMenu');
+            if (!menu) return;
+            if (e.target.closest('#floatingActionMenu')) return;
+            if (e.target.closest('.action-btn')) return;
+            closeActionMenu();
         });
+        document.querySelector('.table-scroll')?.addEventListener('scroll', closeActionMenu);
+        window.addEventListener('scroll', closeActionMenu, true);
+        window.addEventListener('resize', closeActionMenu);
 
         function updateCountdowns() {
             document.querySelectorAll('[data-countdown="1"]').forEach(el => {
@@ -1899,8 +1964,6 @@
         });
 
         // ============ VERIFIKASI BERKAS ============
-        // Mode Lengkap: form item + catatan PR + status jadi Lengkap + verifikasi berkas Lengkap
-        // Mode Tidak Lengkap: form item + catatan PR + ruangan PR + PR dibuat
         function openVerifyBerkasModal(rowIndex, sheetName, tanggalPulang) {
             const row = findRow(rowIndex, sheetName, tanggalPulang);
             if (!row) return;
@@ -1926,15 +1989,12 @@
             const status = document.getElementById('verifyBerkasStatus').value;
             const isLengkap = status === 'Lengkap';
             const isTidak = status === 'Tidak Lengkap';
-            // Tanggal & petugas wajib untuk Lengkap (untuk verifikasi berkas), dan juga untuk Tidak Lengkap? 
-            // Sesuai desain: Tanggal & petugas selalu ditampilkan untuk kedua mode (Lengkap pakai untuk verif berkas, Tidak Lengkap pakai untuk buat PR)
             document.getElementById('verifyBerkasTglGroup').style.display = (isLengkap || isTidak) ? 'flex' : 'none';
             document.getElementById('verifyBerkasPetugasGroup').style.display = (isLengkap || isTidak) ? 'flex' : 'none';
             document.getElementById('verifyBerkasTgl').required = (isLengkap || isTidak);
             document.getElementById('verifyBerkasPetugas').required = (isLengkap || isTidak);
             document.getElementById('verifyBerkasRuanganGroup').style.display = isTidak ? 'flex' : 'none';
             document.getElementById('verifyBerkasRuangan').required = isTidak;
-            // Form item selalu muncul untuk kedua mode
             document.getElementById('verifyBerkasItemsSection').style.display = (isLengkap || isTidak) ? 'block' : 'none';
             const btn = document.getElementById('btnVerifyBerkasSubmit');
             if (btn) btn.innerHTML = isTidak ? '<i class="fas fa-save"></i> Buat PR' : '<i class="fas fa-check"></i> Simpan';
@@ -1950,7 +2010,6 @@
                 tanggalPulang: document.getElementById('verifyBerkasTanggalPulang').value,
                 statusBerkas: status
             };
-            // Validasi item (wajib untuk kedua mode)
             if (!validateItems('verifyBerkasItems')) return;
             payload.items = collectItemsFromForm('verifyBerkasItems');
             payload.catatanPR = document.getElementById('verifyBerkasCatatanPR').value.trim();
@@ -1961,7 +2020,6 @@
             } else if (status === 'Tidak Lengkap') {
                 payload.tglPembuatanPR = nowLocalISO();
                 payload.ruanganPR = document.getElementById('verifyBerkasRuangan').value;
-                // petugas & tgl verifikasi berkas (untuk Tidak Lengkap tidak wajib, tapi kita kirim kosong)
                 payload.tglVerifikasiBerkas = '';
                 payload.petugasVerifikasiBerkas = '';
             }
