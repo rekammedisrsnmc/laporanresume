@@ -172,6 +172,10 @@
         td.catatan-pr-td { min-width: 160px; max-width: 220px; }
         td.pr-ket-td { min-width: unset; max-width: 140px; }
 
+        /* BARIS MERAH untuk status Menunggu Verifikasi */
+        tbody tr.row-menunggu td { background: #ffe5e5 !important; }
+        tbody tr.row-menunggu:hover td { background: #ffd6d6 !important; }
+
         .check-all-label { font-size: 0.68rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1; }
         .check-all-label input[type="checkbox"] { width: 14px; height: 14px; margin: 0; order: 3; }
         .check-all-label .lbl-top { order: 1; display: block; }
@@ -569,6 +573,25 @@
         </div>
     </div>
 
+    <!-- MODAL BATAL VERIFIKASI BERKAS -->
+    <div class="modal-overlay" id="batalVerifModal">
+        <div class="modal">
+            <div class="confirm-box">
+                <div class="icon"><i class="fas fa-undo-alt"></i></div>
+                <h3>Yakin mau batalkan verifikasi berkas?</h3>
+                <p>Pasien: <strong id="batalVerifNama"></strong> (<span id="batalVerifNoRm"></span>)</p>
+                <p style="font-size:0.82rem;color:#888;margin-top:6px;">Status verifikasi berkas &amp; verifikasi PR akan direset.</p>
+                <input type="hidden" id="batalVerifRowIndex">
+                <input type="hidden" id="batalVerifSheetName">
+                <input type="hidden" id="batalVerifTanggalPulang">
+                <div class="btn-group">
+                    <button type="button" class="btn-outline" onclick="closeBatalVerifModal()">Batal</button>
+                    <button type="button" class="btn-danger" id="btnBatalVerifSubmit" onclick="prosesBatalVerifBerkas()"><i class="fas fa-undo"></i> Ya, Batalkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL VERIFIKASI PR -->
     <div class="modal-overlay" id="reviewModal">
         <div class="modal">
@@ -648,9 +671,12 @@
                 </div>
 
                 <div id="verifyBerkasItemsSection" style="display:none;">
-                    <div class="section-divider">Kelengkapan Berkas (Tidak Lengkap)</div>
+                    <div class="section-divider" id="verifyBerkasItemsTitle">Kelengkapan Berkas</div>
                     <div class="item-grid" id="verifyBerkasItems"></div>
-                    <div class="form-group" style="margin-top:10px;"><label>Keterangan PR</label><textarea id="verifyBerkasKeteranganPR"></textarea></div>
+                    <div class="form-group" style="margin-top:10px;">
+                        <label id="verifyBerkasKetLabel">Keterangan PR</label>
+                        <textarea id="verifyBerkasKeteranganPR"></textarea>
+                    </div>
                 </div>
 
                 <div class="btn-group">
@@ -785,7 +811,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzy61OTP2O9ez57_WEVlTkpF56JvPDezmEPUEisfcfLAyCRkj2JmkYGfgDpg1d3acU/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbxHMPUfjfJ_9hwRKIaa3wRCZCnc4z7bYefWBzIOCMFur-JMpHJJIjfcbXuqW4AcCx8/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -1027,7 +1053,6 @@
             });
             input.addEventListener('input', () => {
                 const val = input.value.trim();
-                // exact match -> set hidden
                 const exact = options.find(o => o.toLowerCase() === val.toLowerCase());
                 hidden.value = exact || '';
                 renderList(val);
@@ -1043,7 +1068,6 @@
                     } else if (val === '') {
                         hidden.value = '';
                     } else {
-                        // kalau gak exact match, biarin input apa adanya tapi hidden kosong
                         hidden.value = '';
                     }
                 }, 180);
@@ -1486,6 +1510,9 @@
                 const statusBerkasAsli = row.statusBerkas || 'Menunggu Verifikasi';
                 const statusBerkasSaatIni = row.statusBerkasSaatIni || statusBerkasAsli;
 
+                // REVISI: baris merah kalau Status Berkas = Menunggu Verifikasi
+                if (statusBerkasAsli === 'Menunggu Verifikasi') tr.classList.add('row-menunggu');
+
                 let statusBadge;
                 if (statusBerkasAsli === 'Tidak Lengkap') statusBadge = '<span class="badge-tidak-lengkap">Tidak Lengkap</span>';
                 else if (statusBerkasAsli === 'Lengkap') statusBadge = '<span class="badge-lengkap">Lengkap</span>';
@@ -1710,7 +1737,6 @@
             eddRuanganCombo.setValue(row.ruangan || '');
             eddDpjpCombo.setValue(row.dpjp || '');
             document.getElementById('eddTanggalPulang').value = row.tanggalPulang || '';
-            // Setor: cek BELUM SETOR
             const ts = String(row.tanggalSetor || '').trim();
             const isBelum = ts.toUpperCase() === 'BELUM SETOR';
             document.getElementById('eddBelumSetorCb').checked = isBelum;
@@ -1796,6 +1822,45 @@
                     closeHapusDataModal();
                     await loadDataWithFilter();
                 } else showAlert('❌ ' + (json.error || 'Gagal hapus'), 'error');
+            } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = orig; }
+        }
+
+        // ==================== BATAL VERIFIKASI BERKAS (MODAL) ====================
+        function batalVerifikasiBerkas(rowIndex, sheetName, tanggalPulang) {
+            const row = findRow(rowIndex, sheetName, tanggalPulang);
+            if (!row) return;
+            document.getElementById('batalVerifRowIndex').value = rowIndex;
+            document.getElementById('batalVerifSheetName').value = sheetName || '';
+            document.getElementById('batalVerifTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
+            document.getElementById('batalVerifNama').textContent = row.nama || '-';
+            document.getElementById('batalVerifNoRm').textContent = row.noRm || '-';
+            document.getElementById('batalVerifModal').classList.add('show');
+        }
+        function closeBatalVerifModal() { document.getElementById('batalVerifModal').classList.remove('show'); }
+
+        async function prosesBatalVerifBerkas() {
+            const btn = document.getElementById('btnBatalVerifSubmit');
+            const orig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            const payload = {
+                rowIndex: parseInt(document.getElementById('batalVerifRowIndex').value),
+                sheetName: document.getElementById('batalVerifSheetName').value,
+                tanggalPulang: document.getElementById('batalVerifTanggalPulang').value
+            };
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: "batalVerifikasiBerkas", record: payload })
+                });
+                const json = await res.json();
+                if (json.success) {
+                    showAlert('✅ Verifikasi berkas dibatalkan!', 'success');
+                    closeBatalVerifModal();
+                    await loadDataWithFilter();
+                } else showAlert('❌ ' + (json.error || 'Gagal batal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         }
@@ -1886,7 +1951,7 @@
             document.getElementById('verifyBerkasPetugas').value = '';
             document.getElementById('verifyBerkasRuangan').value = row.ruanganPR || row.ruangan || '';
             renderItemForm('verifyBerkasItems', row.items || {});
-            document.getElementById('verifyBerkasKeteranganPR').value = row.keteranganPR || '';
+            document.getElementById('verifyBerkasKeteranganPR').value = '';
             toggleVerifyBerkasFields();
             document.getElementById('verifyBerkasModal').classList.add('show');
         }
@@ -1896,13 +1961,19 @@
             const status = document.getElementById('verifyBerkasStatus').value;
             const isLengkap = status === 'Lengkap';
             const isTidak = status === 'Tidak Lengkap';
+
             document.getElementById('verifyBerkasTglGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('verifyBerkasPetugasGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('verifyBerkasTgl').required = isLengkap;
             document.getElementById('verifyBerkasPetugas').required = isLengkap;
             document.getElementById('verifyBerkasRuanganGroup').style.display = isTidak ? 'flex' : 'none';
             document.getElementById('verifyBerkasRuangan').required = isTidak;
-            document.getElementById('verifyBerkasItemsSection').style.display = isTidak ? 'block' : 'none';
+
+            // Form items muncul untuk Lengkap MAUPUN Tidak Lengkap
+            document.getElementById('verifyBerkasItemsSection').style.display = (isLengkap || isTidak) ? 'block' : 'none';
+            document.getElementById('verifyBerkasItemsTitle').textContent = isLengkap ? 'Kelengkapan Berkas (Lengkap)' : 'Kelengkapan Berkas (Tidak Lengkap)';
+            document.getElementById('verifyBerkasKetLabel').textContent = isLengkap ? 'Keterangan' : 'Keterangan PR';
+
             const btn = document.getElementById('btnVerifyBerkasSubmit');
             if (btn) btn.innerHTML = isTidak ? '<i class="fas fa-save"></i> Buat PR' : '<i class="fas fa-check"></i> Simpan';
         }
@@ -1920,6 +1991,9 @@
             if (status === 'Lengkap') {
                 payload.tglVerifikasiBerkas = document.getElementById('verifyBerkasTgl').value;
                 payload.petugasVerifikasiBerkas = document.getElementById('verifyBerkasPetugas').value;
+                if (!validateItems('verifyBerkasItems')) return;
+                payload.items = collectItemsFromForm('verifyBerkasItems');
+                payload.keteranganUmum = document.getElementById('verifyBerkasKeteranganPR').value.trim();
             } else if (status === 'Tidak Lengkap') {
                 if (!validateItems('verifyBerkasItems')) return;
                 payload.tglPembuatanPR = nowLocalISO();
@@ -1946,23 +2020,6 @@
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
-
-        async function batalVerifikasiBerkas(rowIndex, sheetName, tanggalPulang) {
-            if (!confirm('Batalkan verifikasi berkas untuk pasien ini?')) return;
-            const payload = { rowIndex, sheetName, tanggalPulang };
-            try {
-                const res = await fetch(API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: "batalVerifikasiBerkas", record: payload })
-                });
-                const json = await res.json();
-                if (json.success) {
-                    showAlert('✅ Verifikasi berkas dibatalkan!', 'success');
-                    await loadDataWithFilter();
-                } else showAlert('❌ ' + (json.error || 'Gagal batal'), 'error');
-            } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
-        }
 
         function openVerifBerkasMassal() {
             if (selectedRows.size === 0) { showAlert('❌ Pilih minimal 1 baris dulu (checkbox di kolom paling kiri).', 'error'); return; }
