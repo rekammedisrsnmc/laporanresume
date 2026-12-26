@@ -117,6 +117,10 @@
         .filter-bar .filter-mode-wrap { display: none !important; flex-direction: column; gap: 0.25rem; }
         .filter-bar .filter-mode-wrap.active { display: flex !important; }
 
+        .filter-hint { display: none; align-items: center; gap: 8px; padding: 14px 16px; background: #fff8e1; border: 1px dashed #e2c26a; border-radius: 8px; color: #7c5a00; font-size: 0.82rem; font-weight: 600; margin-bottom: 10px; }
+        .filter-hint.show { display: flex; }
+        .filter-hint i { font-size: 1.1rem; color: #d97706; }
+
         .summary-wrap { display: flex; flex-direction: column; gap: 12px; }
         .summary-total-card { background: linear-gradient(135deg, #1355b6 0%, #2b7de9 100%); color: #fff; border-radius: var(--radius); padding: 18px 20px; position: relative; overflow: hidden; box-shadow: 0 8px 22px rgba(19,85,182,0.25); }
         .summary-total-card::after { content: ""; position: absolute; right: -30px; top: -30px; width: 140px; height: 140px; background: rgba(255,255,255,0.12); border-radius: 50%; }
@@ -614,6 +618,11 @@
                 <span id="activeFilterText"><i class="fa-solid fa-filter"></i> Filter aktif: —</span>
             </div>
 
+            <div id="filterHint" class="filter-hint show">
+                <i class="fa-solid fa-calendar-day"></i>
+                <span>Pilih <strong>filter tanggal</strong> (Per Hari / Per Bulan / Rentang), lalu klik <strong>Tampilkan</strong> untuk memuat data.</span>
+            </div>
+
             <div class="table-info-bar">
                 <span><i class="fa-solid fa-circle-info"></i> Menampilkan <strong id="infoDitampilkan">0</strong> dari <strong id="infoTotal">0</strong> data (setelah filter)</span>
                 <span>Total keseluruhan (hasil filter tanggal): <strong id="infoTotalAll">0</strong></span>
@@ -1083,7 +1092,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzWPuAT_qTjGiq3K3vjYdJSft2yxjjk5dencjWBa1-MmBMjMquBtP62KmP7huN8f_g/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbwpLfI3H-UxqQkdCwmu04lUlaFgsXVtd3wi6E0astVd6hXTMzEhSD-07nbg7Q3FaXg/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -1416,11 +1425,24 @@
         }
 
         async function loadDataWithFilter() {
+            const mode = document.getElementById('filterMode').value;
+            let valid = true;
+            if (mode === 'bulan' && !document.getElementById('filterBulan').value) valid = false;
+            else if (mode === 'hari' && !document.getElementById('filterHari').value) valid = false;
+            else if (mode === 'rentang' && (!document.getElementById('filterDari').value && !document.getElementById('filterSampai').value)) valid = false;
+            else if (!mode) valid = false;
+
+            if (!valid) {
+                document.getElementById('filterHint').classList.add('show');
+                showAlert('⚠️ Pilih jenis filter dan isi tanggalnya dulu sebelum Tampilkan.', 'error');
+                return;
+            }
+            document.getElementById('filterHint').classList.remove('show');
+
             const btn = document.getElementById('btnTampilkan');
             const orig = btn.innerHTML;
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat...';
-            const mode = document.getElementById('filterMode').value;
             const params = {};
             if (mode === 'bulan') params.bulan = document.getElementById('filterBulan').value || '';
             else if (mode === 'hari') params.tanggal = document.getElementById('filterHari').value || '';
@@ -2578,7 +2600,7 @@
             });
         }
 
-        // ==================== INPUT BATCH EMBED (dengan notif di depan) ====================
+        // ==================== INPUT BATCH EMBED ====================
         let batchInitialized = false;
         let batchRows = [], batchNextRowId = 1, batchLastDraftCount = 0;
         let batchAutosaveTimer = null, batchAutosaveBusy = false, batchCurrentPage = 1, batchPageSize = 25;
@@ -3039,7 +3061,7 @@
                 if (f==='tanggalSetor' && !row.belumSetor && !row.tanggalSetor) el.classList.add('invalid');
             });
         }
-        function bUpdateStats() { /* noop: header stats in batch overlay removed */ }
+        function bUpdateStats() { /* noop */ }
 
         function bBuildPayload(row) {
             const items = {};
@@ -3083,15 +3105,27 @@
                 if (res.success) {
                     const drafts = res.data || [];
                     batchLastDraftCount = drafts.length;
-                    const keyOf = d => `${(d.noRm||'').trim()}|${(d.nama||'').trim()}|${d.tanggalPulang||''}`;
-                    const draftByKey = new Map();
-                    drafts.forEach(d => { const k=keyOf(d); if(!draftByKey.has(k)) draftByKey.set(k,[]); draftByKey.get(k).push(d); });
+                    const draftById = new Map();
+                    drafts.forEach(d => draftById.set(String(d.id || '').trim(), d));
+
                     batchRows.forEach(r => {
-                        if (!r.serverId) {
-                            const k = `${r.noRm.trim()}|${r.nama.trim()}|${r.tanggalPulang||''}`;
-                            const arr = draftByKey.get(k);
-                            if (arr && arr.length>0) { const d = arr.shift(); r.serverId = d.id; r.rowIndexServer = d.rowIndex; }
-                        } else { const d = drafts.find(x=>x.id===r.serverId); if (d) r.rowIndexServer = d.rowIndex; }
+                        if (r.serverId) {
+                            const d = draftById.get(String(r.serverId).trim());
+                            if (d) { r.rowIndexServer = d.rowIndex; return; }
+                        }
+                    });
+
+                    const keyOf = d => `${(d.noRm||'').trim().toLowerCase()}|${(d.nama||'').trim().toLowerCase()}`;
+                    const usedIds = new Set(batchRows.map(r => String(r.serverId||'').trim()).filter(Boolean));
+                    batchRows.forEach(r => {
+                        if (r.serverId) return;
+                        const k = keyOf(r);
+                        const found = drafts.find(d => !usedIds.has(String(d.id||'').trim()) && keyOf(d) === k);
+                        if (found) {
+                            r.serverId = found.id;
+                            r.rowIndexServer = found.rowIndex;
+                            usedIds.add(String(found.id).trim());
+                        }
                     });
                 }
             } catch (e) {}
@@ -3174,15 +3208,15 @@
                 if (res.success) {
                     const drafts = res.data || [];
                     batchLastDraftCount = drafts.length;
-                    const draftById = new Map(); drafts.forEach(d=>draftById.set(d.id, d));
-                    batchRows.forEach(r => { if (r.serverId && draftById.has(r.serverId)) { const d=draftById.get(r.serverId); r.rowIndexServer=d.rowIndex; r.serverId=d.id; } });
-                    const keyOf = (noRm,nama,tp) => `${String(noRm||'').trim()}|${String(nama||'').trim()}|${String(tp||'').trim()}`;
+                    const draftById = new Map(); drafts.forEach(d=>draftById.set(String(d.id||'').trim(), d));
+                    batchRows.forEach(r => { if (r.serverId && draftById.has(String(r.serverId).trim())) { const d=draftById.get(String(r.serverId).trim()); r.rowIndexServer=d.rowIndex; r.serverId=d.id; } });
+                    const keyOf = (noRm,nama) => `${String(noRm||'').trim().toLowerCase()}|${String(nama||'').trim().toLowerCase()}`;
                     const localKeys = new Set();
-                    batchRows.forEach(r => { if (r.noRm.trim()||r.nama.trim()) localKeys.add(keyOf(r.noRm,r.nama,r.tanggalPulang)); });
+                    batchRows.forEach(r => { if (r.noRm.trim()||r.nama.trim()) localKeys.add(keyOf(r.noRm,r.nama)); });
                     let added = 0;
                     drafts.forEach(d => {
-                        if (batchRows.some(r=>r.serverId===d.id)) return;
-                        const k = keyOf(d.noRm, d.nama, d.tanggalPulang);
+                        if (batchRows.some(r=>String(r.serverId||'').trim() === String(d.id||'').trim())) return;
+                        const k = keyOf(d.noRm, d.nama);
                         if (localKeys.has(k)) return;
                         const row = bCreateEmptyRow();
                         row.serverId = d.id; row.rowIndexServer = d.rowIndex;
@@ -3416,15 +3450,11 @@
             toggleFilterMode();
             toggleFilterRuangan();
 
-            // Default filter: tanggal kemarin
-            const y = new Date();
-            y.setDate(y.getDate() - 1);
-            const yStr = `${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;
-            document.getElementById('filterMode').value = 'hari';
-            document.getElementById('filterHari').value = yStr;
-            toggleFilterMode();
+            // JANGAN auto-load data. Tampilkan hint.
+            document.getElementById('filterHint').classList.add('show');
+            document.getElementById('tbody-data').innerHTML = `<tr><td colspan="${10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4 + 2}"><div class="empty-state"><i class="fa-solid fa-calendar-day"></i>Pilih filter tanggal lalu klik <strong>Tampilkan</strong></div></td></tr>`;
+            document.getElementById('activeFilterBanner').style.display = 'none';
 
-            loadDataWithFilter();
             startRealtimeCountdown();
             document.querySelectorAll('.card.collapsed .card-body').forEach(b => { b.style.maxHeight = '0px'; });
         });
