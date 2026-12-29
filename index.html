@@ -40,8 +40,8 @@
         .card-body { overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease, padding 0.35s ease; opacity: 1; }
         .card.collapsed .card-body { max-height: 0 !important; opacity: 0; padding-top: 0; padding-bottom: 0; }
 
-        .top-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
-        @media (max-width: 1024px) { .top-grid { grid-template-columns: 1fr; } }
+        /* Layout atas-bawah (Ringkasan di atas, lalu tabel) */
+        .top-grid { display: flex; flex-direction: column; gap: 16px; }
 
         .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem 0.9rem; }
         .form-group { display: flex; flex-direction: column; gap: 0.25rem; position: relative; }
@@ -150,7 +150,7 @@
         .table-info-bar strong { color: var(--primary-blue); }
 
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
-        .table-scroll { overflow-x: auto; overflow-y: auto; max-height: calc(100vh - 320px); min-height: 300px; }
+        .table-scroll { overflow-x: auto; overflow-y: auto; max-height: calc(100vh - 260px); min-height: 300px; }
         table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.68rem; }
         thead { position: sticky; top: 0; z-index: 10; }
         th { background: var(--gray-50); color: #334155; font-weight: 700; font-size: 0.68rem; text-transform: uppercase; padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
@@ -283,7 +283,7 @@
         .combo-item:hover, .combo-item.highlight { background: var(--gray-50); color: var(--primary-blue); }
         .combo-empty { padding: 8px 12px; font-size: 0.78rem; color: var(--gray-400); font-style: italic; }
 
-        /* ===== INPUT BATCH OVERLAY ===== */
+        /* ===== MODAL OVERLAY FULLSCREEN (Input Data Pasien + Input Batch) ===== */
         .batch-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2000; padding: 1rem; align-items: center; justify-content: center; }
         .batch-overlay.show { display: flex; }
         .batch-panel { background: #fff; border-radius: 12px; width: 100%; height: 100%; max-width: 1700px; max-height: 97vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
@@ -439,6 +439,10 @@
         #batchOverlay .batch-inner-modal .dup-item { padding:5px 8px; font-size:0.72rem; border-bottom:1px solid #eef2f7; }
         #batchOverlay .batch-inner-modal .dup-item strong { color:#1355b6; }
 
+        /* Input Data Pasien modal body */
+        #inputDataOverlay .batch-panel-body { padding: 18px 22px; overflow-y: auto; background: #f4f7fb; }
+        #inputDataOverlay .id-card { background:#fff; border-radius:12px; padding:18px 20px; border:1px solid #eef0f4; box-shadow:0 4px 15px rgba(0,0,0,0.03); }
+
         @media (max-width: 900px) {
             body { padding: 12px; }
             .pagination-bar { flex-direction: column; align-items: stretch; }
@@ -461,68 +465,8 @@
 
         <div id="alertBox" class="alert"></div>
 
+        <!-- ATAS-BAWAH: Ringkasan Review di atas -->
         <div class="top-grid">
-            <div class="card collapsed" id="cardInput">
-                <div class="card-title clickable" onclick="toggleCard('cardInput')">
-                    <i class="fa-solid fa-file-medical"></i> Input Data Pasien
-                    <i class="fa-solid fa-chevron-down chev"></i>
-                </div>
-                <div class="card-body">
-                    <form id="pasienForm">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>NO RM <span style="color:red">*</span></label>
-                                <input type="text" id="noRm" required autocomplete="off">
-                                <div class="rm-suggest" id="rmSuggest"></div>
-                                <div class="rm-riwayat-hint" id="rmRiwayatHint"></div>
-                            </div>
-                            <div class="form-group"><label>NAMA PASIEN <span style="color:red">*</span></label><input type="text" id="nama" required></div>
-                            <div class="form-group"><label>PENJAMIN <span style="color:red">*</span></label>
-                                <select id="penjamin" required>
-                                    <option value="">-- Pilih Penjamin --</option>
-                                    <option value="BPJS-PBI">BPJS-PBI</option>
-                                    <option value="BPJS-NON PBI">BPJS-NON PBI</option>
-                                    <option value="BPJS KETENAGAKERJAAN">BPJS KETENAGAKERJAAN</option>
-                                    <option value="BAYAR SENDIRI">BAYAR SENDIRI</option>
-                                    <option value="JASA RAHARJA">JASA RAHARJA</option>
-                                    <option value="ASURANSI">ASURANSI</option>
-                                </select>
-                            </div>
-                            <div class="form-group"><label>RUANGAN <span style="color:red">*</span></label>
-                                <div class="combo-wrap" id="ruanganComboWrap">
-                                    <input type="text" id="ruanganInput" placeholder="Ketik / pilih ruangan..." autocomplete="off" required>
-                                    <i class="fa-solid fa-caret-down combo-arrow"></i>
-                                    <div class="combo-list" id="ruanganComboList"></div>
-                                </div>
-                                <input type="hidden" id="ruangan" required>
-                            </div>
-                            <div class="form-group"><label>DPJP <span style="color:red">*</span></label>
-                                <div class="combo-wrap" id="dpjpComboWrap">
-                                    <input type="text" id="dpjpInput" placeholder="Ketik / pilih DPJP..." autocomplete="off" required>
-                                    <i class="fa-solid fa-caret-down combo-arrow"></i>
-                                    <div class="combo-list" id="dpjpComboList"></div>
-                                </div>
-                                <input type="hidden" id="dpjp" required>
-                            </div>
-                            <div class="form-group"><label>TANGGAL PASIEN PULANG <span style="color:red">*</span></label><input type="date" id="tanggalPulang" required></div>
-                            <div class="form-group" style="grid-column: span 2;">
-                                <label>TANGGAL &amp; JAM SETOR DRM <span style="color:red">*</span></label>
-                                <div class="setor-row">
-                                    <input type="datetime-local" id="tanggalSetor" required>
-                                    <label class="belum-setor-label" id="belumSetorLabel">
-                                        <input type="checkbox" id="belumSetorCb" onchange="toggleBelumSetor()"> BELUM SETOR
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="section-divider">Kelengkapan Berkas</div>
-                        <div class="item-grid" id="formItems"></div>
-                        <div class="form-group" style="margin-top:14px;"><label>Keterangan Tambahan</label><textarea id="keteranganUmum"></textarea></div>
-                        <button type="submit" class="btn-submit" id="btnSubmit"><i class="fa-solid fa-paper-plane"></i> Simpan Data</button>
-                    </form>
-                </div>
-            </div>
-
             <div class="card collapsed" id="cardSummary">
                 <div class="card-title clickable" onclick="toggleCard('cardSummary')">
                     <i class="fa-solid fa-chart-pie"></i> Ringkasan Review (Periode Filter)
@@ -608,17 +552,18 @@
 
                 <button type="button" class="btn-tampil" id="btnTampilkan" onclick="loadDataWithFilter()"><i class="fa-solid fa-filter"></i> Tampilkan</button>
                 <button type="button" class="btn-export" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i> Export Excel</button>
+                <button type="button" class="btn-massal" style="background:#1355b6;" onclick="openInputDataOverlay()"><i class="fa-solid fa-file-medical"></i> Input Data Pasien</button>
+                <button type="button" class="btn-massal" style="background:#0ea5e9;" id="btnInputBatch" onclick="openBatchOverlay()"><i class="fa-solid fa-table-list"></i> Input Batch</button>
                 <button type="button" class="btn-massal" id="btnVerifMassal" onclick="openVerifBerkasMassal()"><i class="fa-solid fa-layer-group"></i> Verifikasi Berkas Terpilih</button>
                 <button type="button" class="btn-massal-pr" id="btnKirimPRMassal" onclick="openBuatPrMassal()"><i class="fa-solid fa-paper-plane"></i> Kirim PR Terpilih</button>
                 <button type="button" class="btn-danger" id="btnHapusMassal" onclick="openHapusMassal()"><i class="fa-solid fa-trash-can"></i> Hapus Berkas Terpilih</button>
-                <button type="button" class="btn-massal" style="background:#0ea5e9;" id="btnInputBatch" onclick="openBatchOverlay()"><i class="fa-solid fa-table-list"></i> Input Batch</button>
             </div>
 
             <div id="activeFilterBanner" class="table-info-bar" style="background:#fff8e1;border-color:#e2c26a;color:#7c5a00;margin-bottom:8px;display:none;">
                 <span id="activeFilterText"><i class="fa-solid fa-filter"></i> Filter aktif: —</span>
             </div>
 
-            <div id="filterHint" class="filter-hint show">
+            <div id="filterHint" class="filter-hint">
                 <i class="fa-solid fa-calendar-day"></i>
                 <span>Pilih <strong>filter tanggal</strong> (Per Hari / Per Bulan / Rentang), lalu klik <strong>Tampilkan</strong> untuk memuat data.</span>
             </div>
@@ -643,6 +588,72 @@
                     <span id="paginationTotalInfo" style="color:var(--gray-500); margin-left:8px;"></span>
                 </div>
                 <div class="pagination-right" id="paginationControls"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INPUT DATA PASIEN (single, form lama dipindah ke sini) -->
+    <div class="batch-overlay" id="inputDataOverlay">
+        <div class="batch-panel" style="max-width:920px;">
+            <div class="batch-panel-header">
+                <h3><i class="fa-solid fa-file-medical"></i> Input Data Pasien</h3>
+                <button class="batch-panel-close" onclick="closeInputDataOverlay()" title="Tutup (Esc)">✕</button>
+            </div>
+            <div class="batch-panel-body">
+                <div class="id-card">
+                    <form id="pasienForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>NO RM <span style="color:red">*</span></label>
+                                <input type="text" id="noRm" required autocomplete="off">
+                                <div class="rm-suggest" id="rmSuggest"></div>
+                                <div class="rm-riwayat-hint" id="rmRiwayatHint"></div>
+                            </div>
+                            <div class="form-group"><label>NAMA PASIEN <span style="color:red">*</span></label><input type="text" id="nama" required></div>
+                            <div class="form-group"><label>PENJAMIN <span style="color:red">*</span></label>
+                                <select id="penjamin" required>
+                                    <option value="">-- Pilih Penjamin --</option>
+                                    <option value="BPJS-PBI">BPJS-PBI</option>
+                                    <option value="BPJS-NON PBI">BPJS-NON PBI</option>
+                                    <option value="BPJS KETENAGAKERJAAN">BPJS KETENAGAKERJAAN</option>
+                                    <option value="BAYAR SENDIRI">BAYAR SENDIRI</option>
+                                    <option value="JASA RAHARJA">JASA RAHARJA</option>
+                                    <option value="ASURANSI">ASURANSI</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>RUANGAN <span style="color:red">*</span></label>
+                                <div class="combo-wrap" id="ruanganComboWrap">
+                                    <input type="text" id="ruanganInput" placeholder="Ketik / pilih ruangan..." autocomplete="off" required>
+                                    <i class="fa-solid fa-caret-down combo-arrow"></i>
+                                    <div class="combo-list" id="ruanganComboList"></div>
+                                </div>
+                                <input type="hidden" id="ruangan" required>
+                            </div>
+                            <div class="form-group"><label>DPJP <span style="color:red">*</span></label>
+                                <div class="combo-wrap" id="dpjpComboWrap">
+                                    <input type="text" id="dpjpInput" placeholder="Ketik / pilih DPJP..." autocomplete="off" required>
+                                    <i class="fa-solid fa-caret-down combo-arrow"></i>
+                                    <div class="combo-list" id="dpjpComboList"></div>
+                                </div>
+                                <input type="hidden" id="dpjp" required>
+                            </div>
+                            <div class="form-group"><label>TANGGAL PASIEN PULANG <span style="color:red">*</span></label><input type="date" id="tanggalPulang" required></div>
+                            <div class="form-group" style="grid-column: span 2;">
+                                <label>TANGGAL &amp; JAM SETOR DRM <span style="color:red">*</span></label>
+                                <div class="setor-row">
+                                    <input type="datetime-local" id="tanggalSetor" required>
+                                    <label class="belum-setor-label" id="belumSetorLabel">
+                                        <input type="checkbox" id="belumSetorCb" onchange="toggleBelumSetor()"> BELUM SETOR
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-divider">Kelengkapan Berkas</div>
+                        <div class="item-grid" id="formItems"></div>
+                        <div class="form-group" style="margin-top:14px;"><label>Keterangan Tambahan</label><textarea id="keteranganUmum"></textarea></div>
+                        <button type="submit" class="btn-submit" id="btnSubmit"><i class="fa-solid fa-paper-plane"></i> Simpan Data</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -1092,7 +1103,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbwpLfI3H-UxqQkdCwmu04lUlaFgsXVtd3wi6E0astVd6hXTMzEhSD-07nbg7Q3FaXg/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbxS9zhi40L7RsDzCMLk7HHo50GLj4OpR8qKzWg_n27xry-bmSX6FIVEpBSNCukTPA8/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -1126,7 +1137,7 @@
         ].sort((a, b) => a.localeCompare(b, 'id', { sensitivity: 'base' }));
 
         let allData = [], filteredData = [], sortedData = [];
-        let alertTimer = null, currentPage = 1, pageSize = 25, sortField = null, sortDir = 'asc';
+        let alertTimer = null, currentPage = 1, pageSize = 25, sortField = 'tanggalPulang', sortDir = 'desc';
         let selectedRows = new Map();
         let timerRealtime = null;
         let riwayatCache = new Map();
@@ -1424,18 +1435,18 @@
             });
         }
 
-        async function loadDataWithFilter() {
-            const mode = document.getElementById('filterMode').value;
-            let valid = true;
-            if (mode === 'bulan' && !document.getElementById('filterBulan').value) valid = false;
-            else if (mode === 'hari' && !document.getElementById('filterHari').value) valid = false;
-            else if (mode === 'rentang' && (!document.getElementById('filterDari').value && !document.getElementById('filterSampai').value)) valid = false;
-            else if (!mode) valid = false;
-
-            if (!valid) {
-                document.getElementById('filterHint').classList.add('show');
-                showAlert('⚠️ Pilih jenis filter dan isi tanggalnya dulu sebelum Tampilkan.', 'error');
-                return;
+        async function loadDataWithFilter(forceAll) {
+            const mode = forceAll ? '' : document.getElementById('filterMode').value;
+            const params = {};
+            if (!forceAll) {
+                if (mode === 'bulan' && document.getElementById('filterBulan').value) params.bulan = document.getElementById('filterBulan').value;
+                else if (mode === 'hari' && document.getElementById('filterHari').value) params.tanggal = document.getElementById('filterHari').value;
+                else if (mode === 'rentang') {
+                    const d = document.getElementById('filterDari').value;
+                    const s = document.getElementById('filterSampai').value;
+                    if (d) params.dari = d;
+                    if (s) params.sampai = s;
+                }
             }
             document.getElementById('filterHint').classList.remove('show');
 
@@ -1443,20 +1454,19 @@
             const orig = btn.innerHTML;
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat...';
-            const params = {};
-            if (mode === 'bulan') params.bulan = document.getElementById('filterBulan').value || '';
-            else if (mode === 'hari') params.tanggal = document.getElementById('filterHari').value || '';
-            else if (mode === 'rentang') {
-                params.dari = document.getElementById('filterDari').value || '';
-                params.sampai = document.getElementById('filterSampai').value || '';
-            }
             const TOTAL_COLS_TABLE = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4 + 2;
             const tbody = document.getElementById('tbody-data');
             tbody.innerHTML = `<tr><td colspan="${TOTAL_COLS_TABLE}"><div class="table-loading"><div class="spinner-ring"></div><div class="loading-msg">Memuat data...</div></div></td></tr>`;
             try {
                 const res = await fetchJSONP(params, 'getDataPasien');
-                if (res.success) { allData = res.data || []; selectedRows.clear(); currentPage = 1; applyFilter(); }
-                else showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
+                if (res.success) {
+                    allData = res.data || [];
+                    selectedRows.clear();
+                    currentPage = 1;
+                    // Default urut: terbaru di atas
+                    if (!sortField) { sortField = 'tanggalPulang'; sortDir = 'desc'; }
+                    applyFilter();
+                } else showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
             } catch (err) { showAlert('❌ Gagal koneksi: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         }
@@ -1510,7 +1520,7 @@
             document.getElementById('filterDari').value = '';
             document.getElementById('filterSampai').value = '';
             toggleFilterMode();
-            loadDataWithFilter();
+            loadDataWithFilter(true);
         }
 
         function animateCountUp(el, target, duration = 700) {
@@ -1922,7 +1932,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "editDataPasien", record: payload }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); closeEditModal(); showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success'); }
+                if (json.success) { await loadDataWithFilter(true); closeEditModal(); showAlert('✅ Data disimpan! Menunggu verifikasi PR.', 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -1978,7 +1988,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "editDataDasar", record: payload }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); closeEditDataDasarModal(); showAlert('✅ Data berhasil diupdate!', 'success'); }
+                if (json.success) { await loadDataWithFilter(true); closeEditDataDasarModal(); showAlert('✅ Data berhasil diupdate!', 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal update'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2009,7 +2019,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "hapusData", record: payload }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); closeHapusDataModal(); showAlert('✅ Data berhasil dihapus!', 'success'); }
+                if (json.success) { await loadDataWithFilter(true); closeHapusDataModal(); showAlert('✅ Data berhasil dihapus!', 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal hapus'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2032,7 +2042,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "hapusDataMassal", records }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); selectedRows.clear(); closeHapusMassal(); showAlert('✅ Hapus massal selesai: ' + (json.message || ''), 'success'); }
+                if (json.success) { await loadDataWithFilter(true); selectedRows.clear(); closeHapusMassal(); showAlert('✅ Hapus massal selesai: ' + (json.message || ''), 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal hapus massal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2063,7 +2073,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "batalVerifikasiBerkas", record: payload }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); closeBatalVerifModal(); showAlert('✅ Verifikasi berkas dibatalkan!', 'success'); }
+                if (json.success) { await loadDataWithFilter(true); closeBatalVerifModal(); showAlert('✅ Verifikasi berkas dibatalkan!', 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal batal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2127,7 +2137,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "reviewPR", record: payload }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); closeReviewModal(); showAlert('✅ Verifikasi PR berhasil!', 'success'); }
+                if (json.success) { await loadDataWithFilter(true); closeReviewModal(); showAlert('✅ Verifikasi PR berhasil!', 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal verifikasi'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2176,7 +2186,8 @@
             document.getElementById('verifyBerkasKetLabel').textContent = isLengkap ? 'KETERANGAN' : 'Catatan PR';
             document.getElementById('verifyBerkasCatatanPRGroup').style.display = isLengkap ? 'none' : 'flex';
             document.getElementById('verifyBerkasKeteranganGroup').style.display = isLengkap ? 'flex' : 'none';
-            document.getElementById('verifyBerkasSetorGroup').style.display = isLengkap ? 'flex' : 'none';
+            // Tanggal & Jam Setor + BELUM SETOR muncul di KEDUA status (Lengkap & Tidak Lengkap)
+            document.getElementById('verifyBerkasSetorGroup').style.display = (isLengkap || isTidak) ? 'flex' : 'none';
             const btn = document.getElementById('btnVerifyBerkasSubmit');
             if (btn) btn.innerHTML = isTidak ? '<i class="fas fa-save"></i> Buat PR' : '<i class="fas fa-check"></i> Simpan';
         }
@@ -2205,6 +2216,7 @@
                 payload.items = collectItemsFromForm('verifyBerkasItems');
                 payload.catatanPR = document.getElementById('verifyBerkasKeteranganPR').value.trim();
                 payload.keteranganUmum = document.getElementById('verifyBerkasKeteranganUmum').value.trim();
+                payload.tanggalSetor = getTanggalSetorValue('verifyBerkasTanggalSetor', 'verifyBerkasBelumSetorCb');
             }
             const btn = document.getElementById('btnVerifyBerkasSubmit');
             const orig = btn.innerHTML;
@@ -2214,7 +2226,7 @@
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkas", record: payload }) });
                 const json = await res.json();
                 if (json.success) {
-                    await loadDataWithFilter();
+                    await loadDataWithFilter(true);
                     closeVerifyBerkasModal();
                     showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
@@ -2264,7 +2276,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkasMassal", records }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); selectedRows.clear(); closeVerifBerkasMassal(); showAlert('✅ Verifikasi berkas massal selesai: ' + (json.message || ''), 'success'); }
+                if (json.success) { await loadDataWithFilter(true); selectedRows.clear(); closeVerifBerkasMassal(); showAlert('✅ Verifikasi berkas massal selesai: ' + (json.message || ''), 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal proses massal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2307,7 +2319,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "buatPR", record: payload }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); closeBuatPrModal(); showAlert('✅ PR berhasil dibuat!', 'success'); }
+                if (json.success) { await loadDataWithFilter(true); closeBuatPrModal(); showAlert('✅ PR berhasil dibuat!', 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal simpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2340,7 +2352,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "buatPRMassal", records }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); selectedRows.clear(); closeBuatPrMassal(); showAlert('✅ Kirim PR massal selesai: ' + (json.message || ''), 'success'); }
+                if (json.success) { await loadDataWithFilter(true); selectedRows.clear(); closeBuatPrMassal(); showAlert('✅ Kirim PR massal selesai: ' + (json.message || ''), 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal proses massal'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
@@ -2387,7 +2399,7 @@
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "hapusRiwayatPR", record: payload }) });
                 const json = await res.json();
-                if (json.success) { await loadDataWithFilter(); openRiwayatModal(payload.rowIndex, payload.sheetName, payload.tanggalPulang); showAlert('✅ Riwayat PR dihapus!', 'success'); }
+                if (json.success) { await loadDataWithFilter(true); openRiwayatModal(payload.rowIndex, payload.sheetName, payload.tanggalPulang); showAlert('✅ Riwayat PR dihapus!', 'success'); }
                 else showAlert('❌ ' + (json.error || 'Gagal hapus riwayat'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
@@ -2545,7 +2557,7 @@
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "simpanDataPasien", record: data }) });
                 const json = await res.json();
                 if (json.success) {
-                    await loadDataWithFilter();
+                    await loadDataWithFilter(true);
                     document.getElementById('pasienForm').reset();
                     renderItemForm('formItems');
                     ruanganCombo.setValue('');
@@ -2557,6 +2569,7 @@
                     document.getElementById('rmRiwayatHint').classList.remove('show');
                     riwayatCache.delete(data.noRm);
                     showAlert('✅ Data berhasil disimpan!', 'success');
+                    closeInputDataOverlay();
                 } else showAlert('❌ ' + (json.error || 'Gagal menyimpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Simpan Data'; }
@@ -2598,6 +2611,16 @@
                 if (firstOpt) sel.appendChild(firstOpt);
                 RUANGAN_LIST.forEach(r => { const opt = document.createElement('option'); opt.value = r; opt.textContent = r; sel.appendChild(opt); });
             });
+        }
+
+        // ==================== MODAL INPUT DATA PASIEN (single) ====================
+        function openInputDataOverlay() {
+            document.getElementById('inputDataOverlay').classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeInputDataOverlay() {
+            document.getElementById('inputDataOverlay').classList.remove('show');
+            document.body.style.overflow = '';
         }
 
         // ==================== INPUT BATCH EMBED ====================
@@ -3107,14 +3130,12 @@
                     batchLastDraftCount = drafts.length;
                     const draftById = new Map();
                     drafts.forEach(d => draftById.set(String(d.id || '').trim(), d));
-
                     batchRows.forEach(r => {
                         if (r.serverId) {
                             const d = draftById.get(String(r.serverId).trim());
                             if (d) { r.rowIndexServer = d.rowIndex; return; }
                         }
                     });
-
                     const keyOf = d => `${(d.noRm||'').trim().toLowerCase()}|${(d.nama||'').trim().toLowerCase()}`;
                     const usedIds = new Set(batchRows.map(r => String(r.serverId||'').trim()).filter(Boolean));
                     batchRows.forEach(r => {
@@ -3413,7 +3434,7 @@
             document.body.style.overflow = '';
             if (batchAdaKirim) {
                 batchAdaKirim = false;
-                loadDataWithFilter();
+                loadDataWithFilter(true);
             }
         }
         async function loadAllDataCache() {
@@ -3423,11 +3444,16 @@
             } catch (e) {}
         }
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && document.getElementById('batchOverlay').classList.contains('show')) {
-                if (document.getElementById('pasteModal').classList.contains('show')) { closePasteModal(); return; }
-                if (document.getElementById('dupModal').classList.contains('show')) { closeDupModal(); return; }
-                if (document.getElementById('bulkDateModal').classList.contains('show')) { closeBulkDateModal(); return; }
-                closeBatchOverlay();
+            if (e.key === 'Escape') {
+                if (document.getElementById('batchOverlay').classList.contains('show')) {
+                    if (document.getElementById('pasteModal').classList.contains('show')) { closePasteModal(); return; }
+                    if (document.getElementById('dupModal').classList.contains('show')) { closeDupModal(); return; }
+                    if (document.getElementById('bulkDateModal').classList.contains('show')) { closeBulkDateModal(); return; }
+                    closeBatchOverlay(); return;
+                }
+                if (document.getElementById('inputDataOverlay').classList.contains('show')) {
+                    closeInputDataOverlay(); return;
+                }
             }
         });
         document.addEventListener('scroll', e => {
@@ -3450,10 +3476,9 @@
             toggleFilterMode();
             toggleFilterRuangan();
 
-            // JANGAN auto-load data. Tampilkan hint.
-            document.getElementById('filterHint').classList.add('show');
-            document.getElementById('tbody-data').innerHTML = `<tr><td colspan="${10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4 + 2}"><div class="empty-state"><i class="fa-solid fa-calendar-day"></i>Pilih filter tanggal lalu klik <strong>Tampilkan</strong></div></td></tr>`;
-            document.getElementById('activeFilterBanner').style.display = 'none';
+            // Langsung tampilkan SEMUA data (terbaru di atas)
+            document.getElementById('filterHint').classList.remove('show');
+            loadDataWithFilter(true);
 
             startRealtimeCountdown();
             document.querySelectorAll('.card.collapsed .card-body').forEach(b => { b.style.maxHeight = '0px'; });
