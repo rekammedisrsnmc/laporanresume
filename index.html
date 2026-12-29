@@ -453,6 +453,26 @@
         .master-btn-del { background: #fce8e8; color: #dc3545; }
         .master-btn-del:hover { background: #f8d0d4; }
 
+        /* ===== Modal internal Batch (paste, dup, bulk date) ===== */
+        #cardBatch .batch-inner-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:2200; align-items:center; justify-content:center; padding:1rem; }
+        #cardBatch .batch-inner-modal.show { display:flex; }
+        #cardBatch .batch-inner-modal .modal { background:#fff; border-radius:12px; padding:1.3rem; max-width:720px; width:100%; max-height:90vh; overflow-y:auto; box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+        #cardBatch .batch-inner-modal .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; }
+        #cardBatch .batch-inner-modal .modal-header h3 { font-size:1rem; color:#1355b6; display:flex; align-items:center; gap:0.5rem; }
+        #cardBatch .batch-inner-modal .modal-close { background:none; border:none; font-size:1.2rem; cursor:pointer; color:#94a3b8; padding:4px 8px; border-radius:8px; }
+        #cardBatch .batch-inner-modal .modal-close:hover { color:#475569; background:#eef2f7; }
+        #cardBatch .batch-inner-modal textarea { width:100%; min-height:140px; padding:9px; border:1px solid #e0e0e0; border-radius:8px; font-family:monospace; font-size:0.72rem; resize:vertical; outline:none; }
+        #cardBatch .batch-inner-modal .btn-group { display:flex; gap:8px; margin-top:1rem; justify-content:flex-end; }
+        #cardBatch .batch-inner-modal .modal-info { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px; font-size:0.72rem; color:#475569; line-height:1.5; margin-bottom:8px; }
+        #cardBatch .batch-inner-modal .modal-info code { background:#fff; border:1px solid #e2e8f0; padding:1px 4px; border-radius:4px; font-size:0.66rem; }
+        #cardBatch .batch-inner-modal .form-group { margin-bottom:8px; }
+        #cardBatch .batch-inner-modal .form-group label { font-size:0.68rem; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:3px; }
+        #cardBatch .batch-inner-modal .form-group input, #cardBatch .batch-inner-modal .form-group select { width:100%; padding:6px 9px; border:1px solid #e0e0e0; border-radius:6px; font-size:0.74rem; outline:none; }
+        #cardBatch .batch-inner-modal .form-group small { font-size:0.64rem; color:#64748b; display:block; margin-top:2px; }
+        #cardBatch .batch-inner-modal .dup-list { max-height:200px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:6px; padding:6px; margin:8px 0; background:#f8fafc; }
+        #cardBatch .batch-inner-modal .dup-item { padding:5px 8px; font-size:0.72rem; border-bottom:1px solid #eef2f7; }
+        #cardBatch .batch-inner-modal .dup-item strong { color:#1355b6; }
+
         @media (max-width: 900px) {
             body { padding: 12px; }
             .pagination-bar { flex-direction: column; align-items: stretch; }
@@ -504,7 +524,76 @@
                 </div>
                 <div class="card-body">
                     <div class="batch-embed" id="batchEmbedRoot"></div>
+
+                    <!-- MODAL PASTE EXCEL -->
+                    <div class="batch-inner-modal" id="pasteModal">
+                        <div class="modal">
+                            <div class="modal-header">
+                                <h3><i class="fa-solid fa-paste"></i> Paste dari Excel / Google Sheets</h3>
+                                <button class="modal-close" onclick="closePasteModal()">✕</button>
+                            </div>
+                            <div class="modal-info">
+                                Copy range dari Excel/Sheets (mulai dari <strong>No RM</strong>), lalu paste di kotak bawah.<br>
+                                Urutan: <code>No RM</code> → <code>Nama</code> → <code>Penjamin</code> → <code>Ruangan</code> → <code>DPJP</code> → <code>Tgl Pulang (YYYY-MM-DD)</code> → <code>Tgl Setor (YYYY-MM-DD HH:MM)</code> → <code>Keterangan Umum</code>.
+                                Tgl Setor kosong / <code>-</code> → otomatis <strong>BELUM SETOR</strong>.
+                            </div>
+                            <textarea id="pasteArea" placeholder="Paste di sini..."></textarea>
+                            <div class="btn-group">
+                                <button class="btn btn-outline" onclick="closePasteModal()">Batal</button>
+                                <button class="btn btn-primary" onclick="applyPaste()"><i class="fa-solid fa-check"></i> Proses Paste</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODAL DUPLIKAT PASTE -->
+                    <div class="batch-inner-modal" id="dupModal">
+                        <div class="modal">
+                            <div class="modal-header">
+                                <h3><i class="fa-solid fa-triangle-exclamation" style="color:#fd7e14"></i> Data Duplikat Terdeteksi</h3>
+                                <button class="modal-close" onclick="closeDupModal()">✕</button>
+                            </div>
+                            <div class="modal-info">
+                                <strong id="dupCount">0</strong> baris duplikat (No RM + Nama sudah ada).
+                            </div>
+                            <div class="dup-list" id="dupList"></div>
+                            <div class="btn-group">
+                                <button class="btn btn-outline" onclick="closeDupModal()">Batal</button>
+                                <button class="btn btn-outline" style="color:#334155;" onclick="confirmDupSkip()"><i class="fa-solid fa-forward"></i> Lewati Semua Duplikat</button>
+                                <button class="btn btn-primary" onclick="confirmDupForce()"><i class="fa-solid fa-check"></i> Tetap Masukkan Semua</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODAL ISI TANGGAL MASSAL -->
+                    <div class="batch-inner-modal" id="bulkDateModal">
+                        <div class="modal">
+                            <div class="modal-header">
+                                <h3><i class="fa-solid fa-calendar-days"></i> Isi Tanggal Massal</h3>
+                                <button class="modal-close" onclick="closeBulkDateModal()">✕</button>
+                            </div>
+                            <div class="modal-info">Kalau ada baris dipilih → hanya terpilih. Kalau tidak → semua yang tampil.</div>
+                            <div class="form-group">
+                                <label>Tanggal Pasien Pulang</label>
+                                <input type="date" id="bulkTanggalPulang">
+                            </div>
+                            <div class="form-group">
+                                <label>Tanggal &amp; Jam Setor DRM</label>
+                                <input type="datetime-local" id="bulkTanggalSetor">
+                            </div>
+                            <div class="form-group">
+                                <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;font-size:0.74rem;">
+                                    <input type="checkbox" id="bulkBelumSetor" style="width:14px;height:14px;accent-color:#fd7e14;">
+                                    Set semua baris ke <strong>BELUM SETOR</strong>
+                                </label>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-outline" onclick="closeBulkDateModal()">Batal</button>
+                                <button class="btn btn-primary" onclick="applyBulkDate()"><i class="fa-solid fa-check"></i> Terapkan</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+              
             </div>
         </div>
 
