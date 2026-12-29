@@ -1341,6 +1341,12 @@
             const card = document.getElementById(id);
             const body = card.querySelector('.card-body');
             if (card.classList.contains('collapsed')) {
+                if (id === 'cardBatch' && typeof initBatchEmbedOnce === 'function') {
+                    initBatchEmbedOnce(); // render konten batch dulu
+                    card.classList.remove('collapsed');
+                    body.style.maxHeight = 'none'; // langsung tampil penuh
+                    return;
+                }
                 card.classList.remove('collapsed');
                 body.style.maxHeight = body.scrollHeight + 'px';
                 setTimeout(() => { if (!card.classList.contains('collapsed')) body.style.maxHeight = 'none'; }, 460);
@@ -3105,9 +3111,6 @@
             loadDataWithFilter(true);
             startRealtimeCountdown();
             document.querySelectorAll('.card.collapsed .card-body').forEach(b => { b.style.maxHeight = '0px'; });
-            document.querySelector('#cardBatch .card-title').addEventListener('click', () => {
-                setTimeout(() => { if (!document.getElementById('cardBatch').classList.contains('collapsed')) initBatchEmbedOnce(); }, 60);
-            });
         });
     </script>
 </body>
