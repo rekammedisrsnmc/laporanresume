@@ -38,7 +38,6 @@
         .card.collapsed .card-title .chev { transform: rotate(-90deg); }
         .card-body { overflow: hidden; transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease, padding 0.35s ease; opacity: 1; }
         .card.collapsed .card-body { max-height: 0 !important; opacity: 0; padding-top: 0; padding-bottom: 0; }
-
         .top-grid { display: flex; flex-direction: column; gap: 16px; }
 
         .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem 0.9rem; }
@@ -141,9 +140,9 @@
         .table-wrapper { border-radius: var(--radius-sm); border: 1px solid var(--gray-200); overflow: hidden; }
         .table-scroll { overflow-x: auto; overflow-y: auto; max-height: calc(100vh - 260px); min-height: 300px; }
 
-        /* ===== TABEL RESUME: freeze kolom kiri ===== */
+        /* ===== TABEL RESUME ===== */
         table#dataTable { border-collapse: separate; border-spacing: 0; font-size: 0.68rem; table-layout: fixed; width: max-content; }
-        thead { position: sticky; top: 0; z-index: 20; }
+        thead { position: static; }
         th { background: var(--gray-50); color: #334155; font-weight: 700; font-size: 0.68rem; text-transform: uppercase; padding: 9px 8px; text-align: center; border-bottom: 1px solid var(--gray-200); border-right: 1px solid #eef0f4; white-space: nowrap; }
         th:last-child { border-right: none; }
         th.item-parent { background: #e6f0fa; color: var(--primary-blue); }
@@ -153,8 +152,14 @@
         th.verif-parent { background: #fdf1e6; color: #c05621; }
         th.verif-child { background: #fff6ee; color: #c05621; }
         th.sortable { cursor: pointer; }
-        th .sort-icon { font-size: 0.62rem; margin-left: 4px; opacity: 0.4; }
-        th.sort-asc .sort-icon, th.sort-desc .sort-icon { opacity: 1; color: var(--primary-blue); }
+
+        /* Sticky header 2 baris */
+        #tableHead tr:nth-child(1) th { position: sticky; top: 0; z-index: 30; height: 37px; }
+        #tableHead tr:nth-child(2) th { position: sticky; top: 37px; z-index: 30; }
+        #tableHead tr:nth-child(1) th.stk-1, #tableHead tr:nth-child(1) th.stk-2, #tableHead tr:nth-child(1) th.stk-3,
+        #tableHead tr:nth-child(1) th.stk-4, #tableHead tr:nth-child(1) th.stk-5, #tableHead tr:nth-child(1) th.stk-6,
+        #tableHead tr:nth-child(1) th.stk-7 { z-index: 45; }
+
         td { padding: 8px 8px; border-bottom: 1px solid var(--gray-100); border-right: 1px solid #eef0f4; color: #1f2937; font-weight: 500; vertical-align: middle; text-align: center; background: #fff; font-size: 0.68rem; }
         td:last-child { border-right: none; }
         td.text-left { text-align: left; }
@@ -166,24 +171,23 @@
         td.catatan-pr-td { min-width: 160px; max-width: 220px; }
         td.pr-ket-td { min-width: unset; max-width: 140px; }
 
-        /* Sticky kiri (freeze kolom): Pilih, AKSI, NO, NO RM, NAMA, PENJAMIN, RUANGAN */
-        .stk-1 { position: sticky; left: 0;      z-index: 25; background: var(--gray-50); }
-        .stk-2 { position: sticky; left: 42px;   z-index: 25; background: var(--gray-50); }
-        .stk-3 { position: sticky; left: 112px;  z-index: 25; background: var(--gray-50); }
-        .stk-4 { position: sticky; left: 154px;  z-index: 25; background: var(--gray-50); }
-        .stk-5 { position: sticky; left: 254px;  z-index: 25; background: var(--gray-50); }
-        .stk-6 { position: sticky; left: 424px;  z-index: 25; background: var(--gray-50); }
-        .stk-7 { position: sticky; left: 534px;  z-index: 25; background: var(--gray-50); box-shadow: 2px 0 6px -2px rgba(0,0,0,0.18); }
-        td.stk-1, td.stk-2, td.stk-3, td.stk-4, td.stk-5, td.stk-6, td.stk-7 { background: #fff; }
+        /* Freeze kolom kiri body */
+        td.stk-1, td.stk-2, td.stk-3, td.stk-4, td.stk-5, td.stk-6, td.stk-7 { position: sticky; z-index: 25; background: #fff; }
+        .stk-1 { left: 0; }
+        .stk-2 { left: 42px; }
+        .stk-3 { left: 112px; }
+        .stk-4 { left: 154px; }
+        .stk-5 { left: 254px; }
+        .stk-6 { left: 424px; }
+        .stk-7 { left: 534px; box-shadow: 2px 0 6px -2px rgba(0,0,0,0.18); }
         tbody tr:hover td.stk-1, tbody tr:hover td.stk-2, tbody tr:hover td.stk-3,
         tbody tr:hover td.stk-4, tbody tr:hover td.stk-5, tbody tr:hover td.stk-6, tbody tr:hover td.stk-7 { background: var(--gray-50); }
+        tbody tr.row-menunggu td { background: #ffe5e5 !important; }
+        tbody tr.row-menunggu:hover td { background: #ffd6d6 !important; }
         tbody tr.row-menunggu td.stk-1, tbody tr.row-menunggu td.stk-2, tbody tr.row-menunggu td.stk-3,
         tbody tr.row-menunggu td.stk-4, tbody tr.row-menunggu td.stk-5, tbody tr.row-menunggu td.stk-6, tbody tr.row-menunggu td.stk-7 { background: #ffe5e5 !important; }
         tbody tr.row-menunggu:hover td.stk-1, tbody tr.row-menunggu:hover td.stk-2, tbody tr.row-menunggu:hover td.stk-3,
         tbody tr.row-menunggu:hover td.stk-4, tbody tr.row-menunggu:hover td.stk-5, tbody tr.row-menunggu:hover td.stk-6, tbody tr.row-menunggu:hover td.stk-7 { background: #ffd6d6 !important; }
-
-        tbody tr.row-menunggu td { background: #ffe5e5 !important; }
-        tbody tr.row-menunggu:hover td { background: #ffd6d6 !important; }
 
         .check-all-label { font-size: 0.68rem; color: var(--gray-600); font-weight: 600; text-transform: uppercase; display: inline-flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1; }
         .check-all-label input[type="checkbox"] { width: 14px; height: 14px; margin: 0; order: 3; }
@@ -203,18 +207,20 @@
         .action-dropdown { position: relative; display: inline-block; }
         .action-btn { background: var(--gray-100); border: 1px solid var(--gray-300); padding: 4px 8px; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.68rem; font-weight: 600; color: var(--gray-700); display: flex; align-items: center; gap: 4px; }
         .action-btn:hover { background: var(--gray-200); }
-        .dropdown-content { display: none; position: absolute; left: 0; top: calc(100% + 6px); background: white; min-width: 210px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 30; border: 1px solid var(--gray-200); }
-        .dropdown-content.show { display: block; }
-        .dropdown-content button { width: 100%; padding: 8px 13px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.74rem; display: flex; align-items: center; gap: 7px; }
-        .dropdown-content button:hover { background: var(--gray-50); }
-        .dropdown-content .edit-btn { color: var(--primary-blue); }
-        .dropdown-content .review-btn { color: var(--green); }
-        .dropdown-content .buatpr-btn { color: var(--orange); }
-        .dropdown-content .verifyberkas-btn { color: #0f766e; }
-        .dropdown-content .batalverif-btn { color: var(--red); }
-        .dropdown-content .riwayat-btn { color: #7c3aed; }
-        .dropdown-content .editdata-btn { color: var(--primary-blue); }
-        .dropdown-content .hapus-btn { color: var(--red); }
+
+        /* Portal dropdown Aksi (fixed di body) */
+        .action-dropdown-portal { position: fixed; background: #fff; min-width: 210px; box-shadow: var(--shadow-lg); border-radius: var(--radius-sm); overflow: hidden; z-index: 3000; border: 1px solid var(--gray-200); display: none; }
+        .action-dropdown-portal.show { display: block; }
+        .action-dropdown-portal button { width: 100%; padding: 8px 13px; border: none; background: none; text-align: left; cursor: pointer; font-size: 0.74rem; display: flex; align-items: center; gap: 7px; }
+        .action-dropdown-portal button:hover { background: var(--gray-50); }
+        .action-dropdown-portal .edit-btn { color: var(--primary-blue); }
+        .action-dropdown-portal .review-btn { color: var(--green); }
+        .action-dropdown-portal .buatpr-btn { color: var(--orange); }
+        .action-dropdown-portal .verifyberkas-btn { color: #0f766e; }
+        .action-dropdown-portal .batalverif-btn { color: var(--red); }
+        .action-dropdown-portal .riwayat-btn { color: #7c3aed; }
+        .action-dropdown-portal .editdata-btn { color: var(--primary-blue); }
+        .action-dropdown-portal .hapus-btn { color: var(--red); }
 
         .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
         .modal-overlay.show { display: flex; }
@@ -350,20 +356,38 @@
         @keyframes bspin { to { transform: rotate(360deg); } }
 
         #cardBatch .batch-embed table#batchTable { border-collapse:separate; border-spacing:0; table-layout:fixed; width:max-content; font-size:0.72rem; }
-        #cardBatch .batch-embed #batchTable thead { position:sticky; top:0; z-index:12; }
+        #cardBatch .batch-embed #batchTable thead { position: static; }
         #cardBatch .batch-embed #batchTable th { background:#f8fafc; color:#475569; font-weight:700; font-size:0.62rem; text-transform:uppercase; padding:7px 6px; text-align:center; border-bottom:1px solid #e2e8f0; border-right:1px solid #eef0f4; white-space:nowrap; height:30px; }
         #cardBatch .batch-embed #batchTable th:last-child { border-right:none; }
         #cardBatch .batch-embed #batchTable th.item-parent { background:#e6f0fa; color:#1355b6; }
         #cardBatch .batch-embed #batchTable th.item-child { background:#f0f6ff; color:#1355b6; }
-        #cardBatch .batch-embed #batchTable .bstk-1 { position:sticky; left:0; z-index:15; background:#f8fafc; }
-        #cardBatch .batch-embed #batchTable .bstk-2 { position:sticky; left:42px; z-index:15; background:#f8fafc; }
-        #cardBatch .batch-embed #batchTable .bstk-3 { position:sticky; left:80px; z-index:15; background:#f8fafc; }
-        #cardBatch .batch-embed #batchTable .bstk-4 { position:sticky; left:190px; z-index:15; background:#f8fafc; }
-        #cardBatch .batch-embed #batchTable .bstk-5 { position:sticky; left:370px; z-index:15; background:#f8fafc; }
-        #cardBatch .batch-embed #batchTable .bstk-6 { position:sticky; left:495px; z-index:15; background:#f8fafc; box-shadow:2px 0 5px -2px rgba(0,0,0,0.12); }
+        /* Sticky header Batch 2 baris */
+        #cardBatch .batch-embed #batchHead tr:nth-child(1) th { position:sticky; top:0; z-index:30; height:30px; }
+        #cardBatch .batch-embed #batchHead tr:nth-child(2) th { position:sticky; top:30px; z-index:30; }
+        #cardBatch .batch-embed #batchHead tr:nth-child(1) th.bstk-1,
+        #cardBatch .batch-embed #batchHead tr:nth-child(1) th.bstk-2,
+        #cardBatch .batch-embed #batchHead tr:nth-child(1) th.bstk-3,
+        #cardBatch .batch-embed #batchHead tr:nth-child(1) th.bstk-4,
+        #cardBatch .batch-embed #batchHead tr:nth-child(1) th.bstk-5,
+        #cardBatch .batch-embed #batchHead tr:nth-child(1) th.bstk-6 { z-index:45; }
+
+        /* Freeze kolom Batch */
+        #cardBatch .batch-embed #batchTable td.bstk-1, #cardBatch .batch-embed #batchTable td.bstk-2,
+        #cardBatch .batch-embed #batchTable td.bstk-3, #cardBatch .batch-embed #batchTable td.bstk-4,
+        #cardBatch .batch-embed #batchTable td.bstk-5, #cardBatch .batch-embed #batchTable td.bstk-6 { position:sticky; z-index:25; background:#fff; }
+        #cardBatch .batch-embed .bstk-1 { left:0; }
+        #cardBatch .batch-embed .bstk-2 { left:42px; }
+        #cardBatch .batch-embed .bstk-3 { left:80px; }
+        #cardBatch .batch-embed .bstk-4 { left:164px; }
+        #cardBatch .batch-embed .bstk-5 { left:274px; }
+        #cardBatch .batch-embed .bstk-6 { left:454px; box-shadow:2px 0 5px -2px rgba(0,0,0,0.12); }
+
         #cardBatch .batch-embed #batchTable td { border-bottom:1px solid #eef2f7; border-right:1px solid #eef0f4; padding:4px; vertical-align:middle; background:#fff; overflow:visible; }
         #cardBatch .batch-embed #batchTable td:last-child { border-right:none; }
         #cardBatch .batch-embed #batchTable tbody tr:hover td { background:#fbfdff; }
+        #cardBatch .batch-embed #batchTable tbody tr:hover td.bstk-1, #cardBatch .batch-embed #batchTable tbody tr:hover td.bstk-2,
+        #cardBatch .batch-embed #batchTable tbody tr:hover td.bstk-3, #cardBatch .batch-embed #batchTable tbody tr:hover td.bstk-4,
+        #cardBatch .batch-embed #batchTable tbody tr:hover td.bstk-5, #cardBatch .batch-embed #batchTable tbody tr:hover td.bstk-6 { background:#fbfdff; }
         #cardBatch .batch-embed #batchTable tr.row-invalid td { background:#fff5f5 !important; }
         #cardBatch .batch-embed #batchTable tr.row-saved td { background:#f0fdf4 !important; }
         #cardBatch .batch-embed #batchTable tr.row-saving td { background:#fffbea !important; }
@@ -408,23 +432,44 @@
         #cardBatch .batch-embed .badge-status.wait { background:#fff8e1; color:#b7791f; }
         #cardBatch .batch-embed .badge-status.draft { background:#ede9fe; color:#5b21b6; }
 
-        #cardBatch .combo-list-portal { position:fixed; background:#fff; border:1px solid #e2e8f0; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:2100; max-height:200px; overflow-y:auto; display:none; }
-        #cardBatch .combo-list-portal.show { display:block; }
-        #cardBatch .combo-item { padding:5px 10px; cursor:pointer; font-size:0.7rem; border-bottom:1px solid #eef2f7; }
-        #cardBatch .combo-item:hover { background:#f8fafc; color:#1355b6; }
-        #cardBatch .combo-empty { padding:5px 10px; font-size:0.68rem; color:#94a3b8; font-style:italic; }
-        #cardBatch .rm-suggest-portal { position:fixed; background:#fff; border:1px solid #e2e8f0; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:2100; max-height:200px; overflow-y:auto; display:none; min-width:260px; }
-        #cardBatch .rm-suggest-portal.show { display:block; }
-        #cardBatch .rm-suggest-item { padding:5px 10px; cursor:pointer; font-size:0.7rem; border-bottom:1px solid #eef2f7; }
-        #cardBatch .rm-suggest-item:hover { background:#f8fafc; }
-        #cardBatch .rm-suggest-item strong { color:#1355b6; }
-        #cardBatch .rm-suggest-item .sub { font-size:0.6rem; color:#64748b; margin-top:1px; }
+        /* Portal combo Batch */
+        .combo-list-portal { position: fixed; background:#fff; border:1px solid #e2e8f0; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:3100; max-height:200px; overflow-y:auto; display:none; }
+        .combo-list-portal.show { display:block; }
+        .combo-list-portal .combo-item { padding:5px 10px; cursor:pointer; font-size:0.7rem; border-bottom:1px solid #eef2f7; }
+        .combo-list-portal .combo-item:hover { background:#f8fafc; color:#1355b6; }
+        .combo-list-portal .combo-empty { padding:5px 10px; font-size:0.68rem; color:#94a3b8; font-style:italic; }
+        .rm-suggest-portal { position: fixed; background:#fff; border:1px solid #e2e8f0; border-radius:6px; box-shadow:0 10px 40px rgba(0,0,0,0.15); z-index:3100; max-height:200px; overflow-y:auto; display:none; min-width:260px; }
+        .rm-suggest-portal.show { display:block; }
+        .rm-suggest-portal .rm-suggest-item { padding:5px 10px; cursor:pointer; font-size:0.7rem; border-bottom:1px solid #eef2f7; }
+        .rm-suggest-portal .rm-suggest-item:hover { background:#f8fafc; }
+        .rm-suggest-portal .rm-suggest-item strong { color:#1355b6; }
+        .rm-suggest-portal .rm-suggest-item .sub { font-size:0.6rem; color:#64748b; margin-top:1px; }
 
-        #cardBatch .autosave-ind { position:fixed; bottom:16px; right:16px; background:#fff; border:1px solid #e2e8f0; border-radius:999px; padding:6px 14px; font-size:0.7rem; font-weight:600; color:#475569; box-shadow:0 10px 40px rgba(0,0,0,0.12); display:none; align-items:center; gap:6px; z-index:500; }
-        #cardBatch .autosave-ind.show { display:inline-flex; }
-        #cardBatch .autosave-ind.saving { color:#1355b6; border-color:#b6d4fe; background:#eef4ff; }
-        #cardBatch .autosave-ind.saved { color:#1e7e34; border-color:#a3e6b9; background:#e6f8ec; }
-        #cardBatch .autosave-ind.error { color:#dc3545; border-color:#f5c6cb; background:#fce8e8; }
+        .autosave-ind { position:fixed; bottom:16px; right:16px; background:#fff; border:1px solid #e2e8f0; border-radius:999px; padding:6px 14px; font-size:0.7rem; font-weight:600; color:#475569; box-shadow:0 10px 40px rgba(0,0,0,0.12); display:none; align-items:center; gap:6px; z-index:500; }
+        .autosave-ind.show { display:inline-flex; }
+        .autosave-ind.saving { color:#1355b6; border-color:#b6d4fe; background:#eef4ff; }
+        .autosave-ind.saved { color:#1e7e34; border-color:#a3e6b9; background:#e6f8ec; }
+        .autosave-ind.error { color:#dc3545; border-color:#f5c6cb; background:#fce8e8; }
+
+        /* Modal internal Batch (paste, dup, bulk date) */
+        .batch-inner-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:2200; align-items:center; justify-content:center; padding:1rem; }
+        .batch-inner-modal.show { display:flex; }
+        .batch-inner-modal .modal { background:#fff; border-radius:12px; padding:1.3rem; max-width:720px; width:100%; max-height:90vh; overflow-y:auto; box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+        .batch-inner-modal .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; }
+        .batch-inner-modal .modal-header h3 { font-size:1rem; color:#1355b6; display:flex; align-items:center; gap:0.5rem; }
+        .batch-inner-modal .modal-close { background:none; border:none; font-size:1.2rem; cursor:pointer; color:#94a3b8; padding:4px 8px; border-radius:8px; }
+        .batch-inner-modal .modal-close:hover { color:#475569; background:#eef2f7; }
+        .batch-inner-modal textarea { width:100%; min-height:140px; padding:9px; border:1px solid #e0e0e0; border-radius:8px; font-family:monospace; font-size:0.72rem; resize:vertical; outline:none; }
+        .batch-inner-modal .btn-group { display:flex; gap:8px; margin-top:1rem; justify-content:flex-end; }
+        .batch-inner-modal .modal-info { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px; font-size:0.72rem; color:#475569; line-height:1.5; margin-bottom:8px; }
+        .batch-inner-modal .modal-info code { background:#fff; border:1px solid #e2e8f0; padding:1px 4px; border-radius:4px; font-size:0.66rem; }
+        .batch-inner-modal .form-group { margin-bottom:8px; }
+        .batch-inner-modal .form-group label { font-size:0.68rem; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:3px; }
+        .batch-inner-modal .form-group input, .batch-inner-modal .form-group select { width:100%; padding:6px 9px; border:1px solid #e0e0e0; border-radius:6px; font-size:0.74rem; outline:none; }
+        .batch-inner-modal .form-group small { font-size:0.64rem; color:#64748b; display:block; margin-top:2px; }
+        .batch-inner-modal .dup-list { max-height:200px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:6px; padding:6px; margin:8px 0; background:#f8fafc; }
+        .batch-inner-modal .dup-item { padding:5px 8px; font-size:0.72rem; border-bottom:1px solid #eef2f7; }
+        .batch-inner-modal .dup-item strong { color:#1355b6; }
 
         /* ===== POPUP MASTER DATA ===== */
         #masterOverlay .batch-panel { max-width: 1200px; }
@@ -453,26 +498,6 @@
         .master-btn-del { background: #fce8e8; color: #dc3545; }
         .master-btn-del:hover { background: #f8d0d4; }
 
-        /* ===== Modal internal Batch (paste, dup, bulk date) ===== */
-        #cardBatch .batch-inner-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:2200; align-items:center; justify-content:center; padding:1rem; }
-        #cardBatch .batch-inner-modal.show { display:flex; }
-        #cardBatch .batch-inner-modal .modal { background:#fff; border-radius:12px; padding:1.3rem; max-width:720px; width:100%; max-height:90vh; overflow-y:auto; box-shadow:0 10px 25px rgba(0,0,0,0.2); }
-        #cardBatch .batch-inner-modal .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; }
-        #cardBatch .batch-inner-modal .modal-header h3 { font-size:1rem; color:#1355b6; display:flex; align-items:center; gap:0.5rem; }
-        #cardBatch .batch-inner-modal .modal-close { background:none; border:none; font-size:1.2rem; cursor:pointer; color:#94a3b8; padding:4px 8px; border-radius:8px; }
-        #cardBatch .batch-inner-modal .modal-close:hover { color:#475569; background:#eef2f7; }
-        #cardBatch .batch-inner-modal textarea { width:100%; min-height:140px; padding:9px; border:1px solid #e0e0e0; border-radius:8px; font-family:monospace; font-size:0.72rem; resize:vertical; outline:none; }
-        #cardBatch .batch-inner-modal .btn-group { display:flex; gap:8px; margin-top:1rem; justify-content:flex-end; }
-        #cardBatch .batch-inner-modal .modal-info { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 10px; font-size:0.72rem; color:#475569; line-height:1.5; margin-bottom:8px; }
-        #cardBatch .batch-inner-modal .modal-info code { background:#fff; border:1px solid #e2e8f0; padding:1px 4px; border-radius:4px; font-size:0.66rem; }
-        #cardBatch .batch-inner-modal .form-group { margin-bottom:8px; }
-        #cardBatch .batch-inner-modal .form-group label { font-size:0.68rem; font-weight:700; color:#475569; text-transform:uppercase; display:block; margin-bottom:3px; }
-        #cardBatch .batch-inner-modal .form-group input, #cardBatch .batch-inner-modal .form-group select { width:100%; padding:6px 9px; border:1px solid #e0e0e0; border-radius:6px; font-size:0.74rem; outline:none; }
-        #cardBatch .batch-inner-modal .form-group small { font-size:0.64rem; color:#64748b; display:block; margin-top:2px; }
-        #cardBatch .batch-inner-modal .dup-list { max-height:200px; overflow-y:auto; border:1px solid #e2e8f0; border-radius:6px; padding:6px; margin:8px 0; background:#f8fafc; }
-        #cardBatch .batch-inner-modal .dup-item { padding:5px 8px; font-size:0.72rem; border-bottom:1px solid #eef2f7; }
-        #cardBatch .batch-inner-modal .dup-item strong { color:#1355b6; }
-
         @media (max-width: 900px) {
             body { padding: 12px; }
             .pagination-bar { flex-direction: column; align-items: stretch; }
@@ -495,7 +520,6 @@
 
         <div id="alertBox" class="alert"></div>
 
-        <!-- ATAS-BAWAH: Ringkasan di atas, lalu Input Batch (collapsible), lalu tabel -->
         <div class="top-grid">
             <div class="card collapsed" id="cardSummary">
                 <div class="card-title clickable" onclick="toggleCard('cardSummary')">
@@ -524,76 +548,7 @@
                 </div>
                 <div class="card-body">
                     <div class="batch-embed" id="batchEmbedRoot"></div>
-
-                    <!-- MODAL PASTE EXCEL -->
-                    <div class="batch-inner-modal" id="pasteModal">
-                        <div class="modal">
-                            <div class="modal-header">
-                                <h3><i class="fa-solid fa-paste"></i> Paste dari Excel / Google Sheets</h3>
-                                <button class="modal-close" onclick="closePasteModal()">✕</button>
-                            </div>
-                            <div class="modal-info">
-                                Copy range dari Excel/Sheets (mulai dari <strong>No RM</strong>), lalu paste di kotak bawah.<br>
-                                Urutan: <code>No RM</code> → <code>Nama</code> → <code>Penjamin</code> → <code>Ruangan</code> → <code>DPJP</code> → <code>Tgl Pulang (YYYY-MM-DD)</code> → <code>Tgl Setor (YYYY-MM-DD HH:MM)</code> → <code>Keterangan Umum</code>.
-                                Tgl Setor kosong / <code>-</code> → otomatis <strong>BELUM SETOR</strong>.
-                            </div>
-                            <textarea id="pasteArea" placeholder="Paste di sini..."></textarea>
-                            <div class="btn-group">
-                                <button class="btn btn-outline" onclick="closePasteModal()">Batal</button>
-                                <button class="btn btn-primary" onclick="applyPaste()"><i class="fa-solid fa-check"></i> Proses Paste</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- MODAL DUPLIKAT PASTE -->
-                    <div class="batch-inner-modal" id="dupModal">
-                        <div class="modal">
-                            <div class="modal-header">
-                                <h3><i class="fa-solid fa-triangle-exclamation" style="color:#fd7e14"></i> Data Duplikat Terdeteksi</h3>
-                                <button class="modal-close" onclick="closeDupModal()">✕</button>
-                            </div>
-                            <div class="modal-info">
-                                <strong id="dupCount">0</strong> baris duplikat (No RM + Nama sudah ada).
-                            </div>
-                            <div class="dup-list" id="dupList"></div>
-                            <div class="btn-group">
-                                <button class="btn btn-outline" onclick="closeDupModal()">Batal</button>
-                                <button class="btn btn-outline" style="color:#334155;" onclick="confirmDupSkip()"><i class="fa-solid fa-forward"></i> Lewati Semua Duplikat</button>
-                                <button class="btn btn-primary" onclick="confirmDupForce()"><i class="fa-solid fa-check"></i> Tetap Masukkan Semua</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- MODAL ISI TANGGAL MASSAL -->
-                    <div class="batch-inner-modal" id="bulkDateModal">
-                        <div class="modal">
-                            <div class="modal-header">
-                                <h3><i class="fa-solid fa-calendar-days"></i> Isi Tanggal Massal</h3>
-                                <button class="modal-close" onclick="closeBulkDateModal()">✕</button>
-                            </div>
-                            <div class="modal-info">Kalau ada baris dipilih → hanya terpilih. Kalau tidak → semua yang tampil.</div>
-                            <div class="form-group">
-                                <label>Tanggal Pasien Pulang</label>
-                                <input type="date" id="bulkTanggalPulang">
-                            </div>
-                            <div class="form-group">
-                                <label>Tanggal &amp; Jam Setor DRM</label>
-                                <input type="datetime-local" id="bulkTanggalSetor">
-                            </div>
-                            <div class="form-group">
-                                <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;font-size:0.74rem;">
-                                    <input type="checkbox" id="bulkBelumSetor" style="width:14px;height:14px;accent-color:#fd7e14;">
-                                    Set semua baris ke <strong>BELUM SETOR</strong>
-                                </label>
-                            </div>
-                            <div class="btn-group">
-                                <button class="btn btn-outline" onclick="closeBulkDateModal()">Batal</button>
-                                <button class="btn btn-primary" onclick="applyBulkDate()"><i class="fa-solid fa-check"></i> Terapkan</button>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-              
             </div>
         </div>
 
@@ -679,7 +634,79 @@
         </div>
     </div>
 
-    <!-- MODAL INPUT DATA PASIEN (single) -->
+    <!-- Portal dropdown Aksi (fixed di body) -->
+    <div class="action-dropdown-portal" id="actionDropdownPortal"></div>
+
+    <!-- Portal combo & RM suggest (Batch) -->
+    <div class="combo-list-portal" id="comboPortal"></div>
+    <div class="rm-suggest-portal" id="rmSuggestPortal"></div>
+
+    <!-- Autosave indicator -->
+    <div class="autosave-ind" id="autosaveInd"><i class="fa-solid fa-circle-check"></i> <span id="autosaveText">Tersimpan</span></div>
+
+    <!-- ===== MODAL INTERNAL BATCH (paste, dup, bulk date) ===== -->
+    <div class="batch-inner-modal" id="pasteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-paste"></i> Paste dari Excel / Google Sheets</h3>
+                <button class="modal-close" onclick="closePasteModal()">✕</button>
+            </div>
+            <div class="modal-info">
+                Copy range dari Excel/Sheets (mulai dari <strong>No RM</strong>), lalu paste di kotak bawah.<br>
+                Urutan: <code>No RM</code> → <code>Nama</code> → <code>Penjamin</code> → <code>Ruangan</code> → <code>DPJP</code> → <code>Tgl Pulang (YYYY-MM-DD)</code> → <code>Tgl Setor (YYYY-MM-DD HH:MM)</code> → <code>Keterangan Umum</code>.
+                Tgl Setor kosong / <code>-</code> → otomatis <strong>BELUM SETOR</strong>.
+            </div>
+            <textarea id="pasteArea" placeholder="Paste di sini..."></textarea>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="closePasteModal()">Batal</button>
+                <button class="btn btn-primary" onclick="applyPaste()"><i class="fa-solid fa-check"></i> Proses Paste</button>
+            </div>
+        </div>
+    </div>
+    <div class="batch-inner-modal" id="dupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-triangle-exclamation" style="color:#fd7e14"></i> Data Duplikat Terdeteksi</h3>
+                <button class="modal-close" onclick="closeDupModal()">✕</button>
+            </div>
+            <div class="modal-info"><strong id="dupCount">0</strong> baris duplikat (No RM + Nama sudah ada).</div>
+            <div class="dup-list" id="dupList"></div>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="closeDupModal()">Batal</button>
+                <button class="btn btn-outline" style="color:#334155;" onclick="confirmDupSkip()"><i class="fa-solid fa-forward"></i> Lewati Semua Duplikat</button>
+                <button class="btn btn-primary" onclick="confirmDupForce()"><i class="fa-solid fa-check"></i> Tetap Masukkan Semua</button>
+            </div>
+        </div>
+    </div>
+    <div class="batch-inner-modal" id="bulkDateModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calendar-days"></i> Isi Tanggal Massal</h3>
+                <button class="modal-close" onclick="closeBulkDateModal()">✕</button>
+            </div>
+            <div class="modal-info">Kalau ada baris dipilih → hanya terpilih. Kalau tidak → semua yang tampil.</div>
+            <div class="form-group">
+                <label>Tanggal Pasien Pulang</label>
+                <input type="date" id="bulkTanggalPulang">
+            </div>
+            <div class="form-group">
+                <label>Tanggal &amp; Jam Setor DRM</label>
+                <input type="datetime-local" id="bulkTanggalSetor">
+            </div>
+            <div class="form-group">
+                <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;font-size:0.74rem;">
+                    <input type="checkbox" id="bulkBelumSetor" style="width:14px;height:14px;accent-color:#fd7e14;">
+                    Set semua baris ke <strong>BELUM SETOR</strong>
+                </label>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="closeBulkDateModal()">Batal</button>
+                <button class="btn btn-primary" onclick="applyBulkDate()"><i class="fa-solid fa-check"></i> Terapkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INPUT DATA PASIEN -->
     <div class="batch-overlay" id="inputDataOverlay">
         <div class="batch-panel" style="max-width:920px;">
             <div class="batch-panel-header">
@@ -697,9 +724,7 @@
                                 <div class="rm-riwayat-hint" id="rmRiwayatHint"></div>
                             </div>
                             <div class="form-group"><label>NAMA PASIEN <span style="color:red">*</span></label><input type="text" id="nama" required></div>
-                            <div class="form-group"><label>PENJAMIN <span style="color:red">*</span></label>
-                                <select id="penjamin" required></select>
-                            </div>
+                            <div class="form-group"><label>PENJAMIN <span style="color:red">*</span></label><select id="penjamin" required></select></div>
                             <div class="form-group"><label>RUANGAN <span style="color:red">*</span></label>
                                 <div class="combo-wrap" id="ruanganComboWrap">
                                     <input type="text" id="ruanganInput" placeholder="Ketik / pilih ruangan..." autocomplete="off" required>
@@ -1081,13 +1106,8 @@
         </div>
     </div>
 
-    <!-- Portal & Autosave untuk Batch -->
-    <div class="combo-list-portal" id="comboPortal" style="position:fixed;background:#fff;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,0.15);z-index:2100;max-height:200px;overflow-y:auto;display:none;"></div>
-    <div class="rm-suggest-portal" id="rmSuggestPortal" style="position:fixed;background:#fff;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,0.15);z-index:2100;max-height:200px;overflow-y:auto;display:none;min-width:260px;"></div>
-    <div class="autosave-ind" id="autosaveInd" style="position:fixed;bottom:16px;right:16px;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:6px 14px;font-size:0.7rem;font-weight:600;color:#475569;box-shadow:0 10px 40px rgba(0,0,0,0.12);display:none;align-items:center;gap:6px;z-index:500;"><i class="fa-solid fa-circle-check"></i> <span id="autosaveText">Tersimpan</span></div>
-
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbwMTcxAHXd3PgHeXhh3VrwuHIDkTqfkZy1ram5d9hY1fmzGqQpeOoMcJ_2t_H2j89A/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbxbF7Nt4cX5BoZZUWBFt5zKjF0UDMsoGqOAGG9gLgMFVz8_iKTthajqM6HyX_4pdrY/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -1098,13 +1118,11 @@
             { key: "aps", label: "APS", tipeWajib: false, defaultKosong: "TIDAK APS", options: ["SUDAH LENGKAP","TTD SIMRS KOSONG SEMUA","TTD SIMRS SAKSI 1 KOSONG","TTD SIMRS SAKSI 2 KOSONG","TTD SIMRS YANG MEMBUAT PERNYATAAN KOSONG","TIDAK APS"] }
         ];
 
-        // Default (fallback kalau master data gagal di-load)
         const DEFAULT_RUANGAN = ["HCU","IBS","ICU","INTERMEDIATE","Isolasi ICU","Mawadah 3","Mawadah 4","NICU","Perinatologi","PICU","Rahmah 2 Isolasi","Rahmah 3","Rahmah 4","SAKINAH 4","Sakinah 3","VK"].sort((a,b)=>a.localeCompare(b,'id',{sensitivity:'base'}));
         const DEFAULT_DPJP = ["dr. ADHYATMA, Sp.M","dr. ADITYA RACHMAN, Sp.OG","dr. ARIS KURNIAWAN, SP.OT","dr. DIN ALFINA, M.Sc.,Sp.A","dr. DWI BUDHI SUSANTO, Sp.OT","dr. FITRIA PUSPITARINI, Sp.THT","dr. HERMANTO, Sp.N","dr. LEO WIJAYA TANGKILISAN, SP.B","dr. MUHAMMAD HIDAYAT, Sp.A","dr. MUKHAMAD ARIF MUNANDAR, Sp.BA","dr. NANI WIDORINI, Sp.PD","dr. NINDRA OKTRAS VIANATA NURSETIYO, Sp.THT BKL","dr. NIRWAN FATHUR RAHMAN, Sp,PD","dr. PURWA RIANA ISNAYA, Sp. KJ","dr. PURWA SANTOSA, Sp.OG","dr. RACHMAD AJI SAKSANA, Sp.PD","dr. SATRYA YUDHA DWI PUTRANTO, Sp.JP","dr. YANNY OCTAVIA SALLY RIDE, Sp.P","dr. EGGY JITA PRADANA, Sp.B.,FICS.,AIFO-K.,C.MMED","dr. HENGKI S PERMANA PUTRA, Sp.PD","dr. ROIS HASYIM, SP.AN-TI","dr. PRASETYO TRI KUNCORO, Sp.S","dr. NADILA ANINDITA, M.Med.Sc., Sp.A","dr. FERRY GUNAWAN, Sp.OG","dr. SANIA NADIANISA MARUTO, Sp.M","dr. NOEGROHO HARBANI, M.Sc.,Sp.S","dr. FAISHAL HANIF, Sp,N","dr. CORAEGA GENA ERNESTINE, M.Med.Sc.,Sp.A"].sort((a,b)=>a.localeCompare(b,'id',{sensitivity:'base'}));
         const DEFAULT_PENJAMIN = ["BPJS-PBI","BPJS-NON PBI","BPJS KETENAGAKERJAAN","BAYAR SENDIRI","JASA RAHARJA","ASURANSI"];
         const DEFAULT_PETUGAS = ["Yoga Dwi Aditya, A.Md.RMIK","Fatimatuzzahroh, A.Md.Kes"];
 
-        // List dinamis (diisi dari Master Data)
         let RUANGAN_LIST = DEFAULT_RUANGAN.slice();
         let DPJP_LIST = DEFAULT_DPJP.slice();
         let PENJAMIN_LIST = DEFAULT_PENJAMIN.slice();
@@ -1115,16 +1133,13 @@
 
         let allData = [], filteredData = [], sortedData = [];
         let alertTimer = null, currentPage = 1, pageSize = 25;
-        let sortField = 'lastModified', sortDir = 'desc'; // default: terakhir diubah paling atas
+        let sortField = 'lastModified', sortDir = 'desc';
         let selectedRows = new Map();
         let timerRealtime = null;
         let riwayatCache = new Map();
 
-        // ===== FREEZE KOLOM: lebar fix + offset =====
         const RESUME_COL_W = { chk:42, act:70, num:42, noRm:100, nama:170, penjamin:110, ruangan:120 };
-        const RESUME_STK = {
-            chk: 0, act: 42, num: 112, noRm: 154, nama: 254, penjamin: 424, ruangan: 534
-        };
+        const RESUME_STK = { chk:0, act:42, num:112, noRm:154, nama:254, penjamin:424, ruangan:534 };
 
         function showAlert(msg, type = 'success') {
             const el = document.getElementById('alertBox');
@@ -1174,62 +1189,47 @@
                         penjamin: res.data.penjamin || [],
                         petugas: res.data.petugas || []
                     };
-                    RUANGAN_LIST = masterData.ruangan.length ? masterData.ruangan : DEFAULT_RUANGAN.slice();
-                    DPJP_LIST = masterData.dpjp.length ? masterData.dpjp : DEFAULT_DPJP.slice();
-                    PENJAMIN_LIST = masterData.penjamin.length ? masterData.penjamin : DEFAULT_PENJAMIN.slice();
-                    PETUGAS_LIST = masterData.petugas.length ? masterData.petugas : DEFAULT_PETUGAS.slice();
-                } else {
-                    masterData = {
-                        ruangan: DEFAULT_RUANGAN.map((v,i)=>({id:'R'+(i+1), nilai:v, aktif:true})),
-                        dpjp: DEFAULT_DPJP.map((v,i)=>({id:'D'+(i+1), nilai:v, aktif:true})),
-                        penjamin: DEFAULT_PENJAMIN.map((v,i)=>({id:'P'+(i+1), nilai:v, aktif:true})),
-                        petugas: DEFAULT_PETUGAS.map((v,i)=>({id:'T'+(i+1), nilai:v, aktif:true}))
-                    };
+                    RUANGAN_LIST = (masterData.ruangan||[]).filter(x=>x.aktif!==false).map(x=>x.nilai).filter(Boolean);
+                    DPJP_LIST = (masterData.dpjp||[]).filter(x=>x.aktif!==false).map(x=>x.nilai).filter(Boolean);
+                    PENJAMIN_LIST = (masterData.penjamin||[]).filter(x=>x.aktif!==false).map(x=>x.nilai).filter(Boolean);
+                    PETUGAS_LIST = (masterData.petugas||[]).filter(x=>x.aktif!==false).map(x=>x.nilai).filter(Boolean);
+                    if (!RUANGAN_LIST.length) RUANGAN_LIST = DEFAULT_RUANGAN.slice();
+                    if (!DPJP_LIST.length) DPJP_LIST = DEFAULT_DPJP.slice();
+                    if (!PENJAMIN_LIST.length) PENJAMIN_LIST = DEFAULT_PENJAMIN.slice();
+                    if (!PETUGAS_LIST.length) PETUGAS_LIST = DEFAULT_PETUGAS.slice();
                 }
-            } catch (e) {
-                // fallback diam-diam
-            }
+            } catch (e) {}
             refreshDynamicSelectors();
         }
 
         function refreshDynamicSelectors() {
-            // select penjamin di form input & edit
             ['penjamin','eddPenjamin'].forEach(id => {
-                const sel = document.getElementById(id);
-                if (!sel) return;
+                const sel = document.getElementById(id); if (!sel) return;
                 const cur = sel.value;
                 sel.innerHTML = `<option value="">-- Pilih Penjamin --</option>` + PENJAMIN_LIST.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
                 if (cur) sel.value = cur;
             });
-            // select petugas (verif berkas, verif PR, massal)
             ['reviewPetugas','verifyBerkasPetugas','massalPetugas'].forEach(id => {
-                const sel = document.getElementById(id);
-                if (!sel) return;
+                const sel = document.getElementById(id); if (!sel) return;
                 const cur = sel.value;
                 sel.innerHTML = `<option value="">-- Pilih Petugas --</option>` + PETUGAS_LIST.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
                 if (cur) sel.value = cur;
             });
-            // select ruangan
             const ruanganSelectIds = ['filterRuangan','reviewRuanganPR','verifyBerkasRuangan','massalRuangan','buatPrRuangan','massalPrRuangan'];
             ruanganSelectIds.forEach(id => {
-                const sel = document.getElementById(id);
-                if (!sel) return;
+                const sel = document.getElementById(id); if (!sel) return;
                 const cur = sel.value;
                 const firstOptText = id === 'filterRuangan' ? 'Semua Ruangan' : '-- Pilih Ruangan --';
                 const firstOptVal = id === 'filterRuangan' ? 'all' : '';
                 sel.innerHTML = `<option value="${firstOptVal}">${firstOptText}</option>` + RUANGAN_LIST.map(r=>`<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
                 if (cur) sel.value = cur;
             });
-            // combo list dinamis: ruangan, dpjp (initAllCombos tidak perlu di-init ulang; fungsi initCombo sudah pake closure options yang di-inject).
-            // Supaya combo ikut list terbaru, kita reset objek combo:
             initAllCombos();
         }
 
-        // ==================== MASTER DATA OVERLAY ====================
         function openMasterOverlay() {
             masterActiveTab = 'ruangan';
-            renderMasterTabs();
-            renderMasterTable();
+            renderMasterTabs(); renderMasterTable();
             document.getElementById('masterOverlay').classList.add('show');
             document.body.style.overflow = 'hidden';
             document.getElementById('masterAddInput').value = '';
@@ -1237,10 +1237,7 @@
         function closeMasterOverlay() {
             document.getElementById('masterOverlay').classList.remove('show');
             document.body.style.overflow = '';
-            loadMasterData().then(() => {
-                // setelah master data berubah, refresh filter & combo
-                applyFilter();
-            });
+            loadMasterData().then(() => { applyFilter(); });
         }
         function renderMasterTabs() {
             const tabs = [
@@ -1256,29 +1253,23 @@
         }
         function masterSwitchTab(key) {
             masterActiveTab = key;
-            renderMasterTabs();
-            renderMasterTable();
+            renderMasterTabs(); renderMasterTable();
             document.getElementById('masterAddInput').value = '';
         }
         function renderMasterTable() {
             const list = masterData[masterActiveTab] || [];
             const tbody = document.getElementById('masterTbody');
-            if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:24px;">Belum ada data. Tambah di atas.</td></tr>`;
-                return;
-            }
+            if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#94a3b8;padding:24px;">Belum ada data. Tambah di atas.</td></tr>`; return; }
             tbody.innerHTML = list.map(item => `
                 <tr class="${item.aktif ? '' : 'inactive'}">
                     <td class="master-id">${escapeHtml(item.id)}</td>
                     <td>${escapeHtml(item.nilai)}</td>
                     <td>${item.aktif ? '<span class="badge-lengkap">Aktif</span>' : '<span class="badge-tidak-lengkap">Nonaktif</span>'}</td>
-                    <td>
-                        <div class="master-actions">
-                            <button class="master-btn master-btn-edit" onclick="masterEditItem('${escapeHtml(item.id)}')"><i class="fa-solid fa-pen"></i> Edit</button>
-                            <button class="master-btn master-btn-toggle" onclick="masterToggleItem('${escapeHtml(item.id)}')"><i class="fa-solid fa-power-off"></i> ${item.aktif?'Nonaktifkan':'Aktifkan'}</button>
-                            <button class="master-btn master-btn-del" onclick="masterHapusItem('${escapeHtml(item.id)}')"><i class="fa-solid fa-trash"></i> Hapus</button>
-                        </div>
-                    </td>
+                    <td><div class="master-actions">
+                        <button class="master-btn master-btn-edit" onclick="masterEditItem('${escapeHtml(item.id)}')"><i class="fa-solid fa-pen"></i> Edit</button>
+                        <button class="master-btn master-btn-toggle" onclick="masterToggleItem('${escapeHtml(item.id)}')"><i class="fa-solid fa-power-off"></i> ${item.aktif?'Nonaktifkan':'Aktifkan'}</button>
+                        <button class="master-btn master-btn-del" onclick="masterHapusItem('${escapeHtml(item.id)}')"><i class="fa-solid fa-trash"></i> Hapus</button>
+                    </div></td>
                 </tr>`).join('');
         }
         async function masterTambahItem() {
@@ -1291,8 +1282,7 @@
             input.value = '';
         }
         async function masterEditItem(id) {
-            const item = (masterData[masterActiveTab] || []).find(x => x.id === id);
-            if (!item) return;
+            const item = (masterData[masterActiveTab] || []).find(x => x.id === id); if (!item) return;
             const baru = prompt('Edit nilai:', item.nilai);
             if (baru === null) return;
             const v = baru.trim();
@@ -1300,8 +1290,7 @@
             await masterSaveItem({ id, kategori: masterActiveTab, nilai: v, aktif: item.aktif });
         }
         async function masterToggleItem(id) {
-            const item = (masterData[masterActiveTab] || []).find(x => x.id === id);
-            if (!item) return;
+            const item = (masterData[masterActiveTab] || []).find(x => x.id === id); if (!item) return;
             await masterSaveItem({ id, kategori: masterActiveTab, nilai: item.nilai, aktif: !item.aktif });
         }
         async function masterHapusItem(id) {
@@ -1309,37 +1298,32 @@
             try {
                 const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'hapusMasterItem', record:{ kategori: masterActiveTab, id } }) });
                 const json = await res.json();
-                if (json.success) { await reloadMasterDataOnly(); }
-                else showAlert('❌ ' + (json.error || 'Gagal hapus'), 'error');
+                if (json.success) { await reloadMasterDataOnly(); } else showAlert('❌ ' + (json.error || 'Gagal hapus'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
         async function masterSaveItem(record) {
             try {
                 const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:'simpanMasterItem', record }) });
                 const json = await res.json();
-                if (json.success) { await reloadMasterDataOnly(); }
-                else showAlert('❌ ' + (json.error || 'Gagal simpan'), 'error');
+                if (json.success) { await reloadMasterDataOnly(); } else showAlert('❌ ' + (json.error || 'Gagal simpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
         async function reloadMasterDataOnly() {
             try {
                 const res = await fetchJSONP({}, 'getMasterData');
                 if (res.success && res.data) {
-                    masterData = {
-                        ruangan: res.data.ruangan || [],
-                        dpjp: res.data.dpjp || [],
-                        penjamin: res.data.penjamin || [],
-                        petugas: res.data.petugas || []
-                    };
-                    RUANGAN_LIST = masterData.ruangan.length ? masterData.ruangan : DEFAULT_RUANGAN.slice();
-                    DPJP_LIST = masterData.dpjp.length ? masterData.dpjp : DEFAULT_DPJP.slice();
-                    PENJAMIN_LIST = masterData.penjamin.length ? masterData.penjamin : DEFAULT_PENJAMIN.slice();
-                    PETUGAS_LIST = masterData.petugas.length ? masterData.petugas : DEFAULT_PETUGAS.slice();
+                    masterData = { ruangan: res.data.ruangan||[], dpjp: res.data.dpjp||[], penjamin: res.data.penjamin||[], petugas: res.data.petugas||[] };
+                    RUANGAN_LIST = (masterData.ruangan||[]).filter(x=>x.aktif!==false).map(x=>x.nilai).filter(Boolean);
+                    DPJP_LIST = (masterData.dpjp||[]).filter(x=>x.aktif!==false).map(x=>x.nilai).filter(Boolean);
+                    PENJAMIN_LIST = (masterData.penjamin||[]).filter(x=>x.aktif!==false).map(x=>x.nilai).filter(Boolean);
+                    PETUGAS_LIST = (masterData.petugas||[]).filter(x=>x.aktif!==false).map(x=>x.nilai).filter(Boolean);
+                    if (!RUANGAN_LIST.length) RUANGAN_LIST = DEFAULT_RUANGAN.slice();
+                    if (!DPJP_LIST.length) DPJP_LIST = DEFAULT_DPJP.slice();
+                    if (!PENJAMIN_LIST.length) PENJAMIN_LIST = DEFAULT_PENJAMIN.slice();
+                    if (!PETUGAS_LIST.length) PETUGAS_LIST = DEFAULT_PETUGAS.slice();
                 }
             } catch (e) {}
-            renderMasterTabs();
-            renderMasterTable();
-            refreshDynamicSelectors();
+            renderMasterTabs(); renderMasterTable(); refreshDynamicSelectors();
         }
 
         // ==================== FILTER + SORT ====================
@@ -1414,12 +1398,8 @@
             tbody.innerHTML = `<tr><td colspan="${TOTAL_COLS_TABLE}"><div class="table-loading"><div class="spinner-ring"></div><div class="loading-msg">Memuat data...</div></div></td></tr>`;
             try {
                 const res = await fetchJSONP(params, 'getDataPasien');
-                if (res.success) {
-                    allData = res.data || [];
-                    selectedRows.clear();
-                    currentPage = 1;
-                    applyFilter();
-                } else showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
+                if (res.success) { allData = res.data || []; selectedRows.clear(); currentPage = 1; applyFilter(); }
+                else showAlert('❌ Gagal memuat: ' + (res.error || 'Unknown'), 'error');
             } catch (err) { showAlert('❌ Gagal koneksi: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         }
@@ -1435,9 +1415,7 @@
                 if (jenisR === 'pr' && rf !== 'all' && String(item.ruanganPR || '') !== rf) return false;
                 return true;
             });
-            selectedRows.clear();
-            currentPage = 1;
-            updateStatsUI();
+            selectedRows.clear(); currentPage = 1; updateStatsUI();
             renderSummary(filteredData, jenisR, rf);
             applySortAndRender();
             renderActiveFilterBanner();
@@ -1564,33 +1542,26 @@
         }
         function renderPagination(total, totalPages, isAll) {
             document.getElementById('paginationTotalInfo').textContent = `Total ${total} baris`;
-            const ctrl = document.getElementById('paginationControls');
-            ctrl.innerHTML = '';
+            const ctrl = document.getElementById('paginationControls'); ctrl.innerHTML = '';
             if (isAll || totalPages <= 1) {
                 const info = document.createElement('span'); info.className='page-info'; info.textContent = isAll ? 'Menampilkan semua baris' : 'Hal 1 / 1'; ctrl.appendChild(info); return;
             }
             const bp = document.createElement('button'); bp.type='button'; bp.className='page-btn'; bp.innerHTML='<i class="fa-solid fa-angle-left"></i> Prev'; bp.disabled = currentPage===1;
-            bp.onclick = () => { if (currentPage>1) { currentPage--; renderTablePaginated(); } };
-            ctrl.appendChild(bp);
+            bp.onclick = () => { if (currentPage>1) { currentPage--; renderTablePaginated(); } }; ctrl.appendChild(bp);
             const info = document.createElement('span'); info.className='page-info'; info.textContent=`Hal ${currentPage} / ${totalPages}`; ctrl.appendChild(info);
             const bn = document.createElement('button'); bn.type='button'; bn.className='page-btn'; bn.innerHTML='Next <i class="fa-solid fa-angle-right"></i>'; bn.disabled = currentPage===totalPages;
-            bn.onclick = () => { if (currentPage<totalPages) { currentPage++; renderTablePaginated(); } };
-            ctrl.appendChild(bn);
+            bn.onclick = () => { if (currentPage<totalPages) { currentPage++; renderTablePaginated(); } }; ctrl.appendChild(bn);
         }
         function changePageSize() { const v = document.getElementById('pageSize').value; pageSize = v==='all'?'all':(parseInt(v)||25); currentPage = 1; renderTablePaginated(); }
 
-        // ===== COLGROUP & HEADER RESUME (freeze kolom) =====
         function renderResumeColgroup() {
             const cg = document.getElementById('resumeColgroup');
             const fixed = [RESUME_COL_W.chk, RESUME_COL_W.act, RESUME_COL_W.num, RESUME_COL_W.noRm, RESUME_COL_W.nama, RESUME_COL_W.penjamin, RESUME_COL_W.ruangan];
-            const rest = [190, 130, 150]; // dpjp, tgl pulang, tgl setor (bebas)
+            const rest = [190, 130, 150];
             let html = fixed.map(w=>`<col style="width:${w}px;">`).join('');
             html += rest.map(w=>`<col style="width:${w}px;">`).join('');
-            // keterangan
             html += `<col style="width:120px;">`;
-            // items (6 × 3 = 18)
             for (let i=0;i<ITEM_DEFS.length;i++) html += `<col style="width:42px;"><col style="width:42px;"><col style="width:130px;">`;
-            // PR (8) & verif (4)
             for (let i=0;i<8;i++) html += `<col style="width:130px;">`;
             for (let i=0;i<4;i++) html += `<col style="width:120px;">`;
             cg.innerHTML = html;
@@ -1599,13 +1570,13 @@
         function renderTableHeader() {
             const thead = document.getElementById('tableHead');
             let r1 = `<tr>
-                <th rowspan="2" class="stk-1 th-check" style="left:${RESUME_STK.chk}px;"><span class="check-all-label"><span class="lbl-top">Pilih</span><span class="lbl-bot">Semua</span><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"></span></th>
-                <th rowspan="2" class="stk-2" style="left:${RESUME_STK.act}px;">AKSI</th>
-                <th rowspan="2" class="stk-3" style="left:${RESUME_STK.num}px;">NO</th>
-                <th rowspan="2" class="stk-4 sortable" style="left:${RESUME_STK.noRm}px;" data-sort="noRm" onclick="sortBy('noRm')">NO RM</th>
-                <th rowspan="2" class="stk-5 sortable" style="left:${RESUME_STK.nama}px;" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN</th>
-                <th rowspan="2" class="stk-6 sortable" style="left:${RESUME_STK.penjamin}px;" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN</th>
-                <th rowspan="2" class="stk-7 sortable" style="left:${RESUME_STK.ruangan}px;" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
+                <th rowspan="2" class="stk-1 th-check"><span class="check-all-label"><span class="lbl-top">Pilih</span><span class="lbl-bot">Semua</span><input type="checkbox" id="checkAll" onchange="toggleCheckAll(this)"></span></th>
+                <th rowspan="2" class="stk-2">AKSI</th>
+                <th rowspan="2" class="stk-3">NO</th>
+                <th rowspan="2" class="stk-4 sortable" data-sort="noRm" onclick="sortBy('noRm')">NO RM</th>
+                <th rowspan="2" class="stk-5 sortable" data-sort="nama" onclick="sortBy('nama')">NAMA PASIEN</th>
+                <th rowspan="2" class="stk-6 sortable" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN</th>
+                <th rowspan="2" class="stk-7 sortable" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
                 <th rowspan="2" class="sortable" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP</th>
                 <th rowspan="2" class="sortable" data-sort="tanggalPulang" onclick="sortBy('tanggalPulang')">TANGGAL PASIEN PULANG</th>
                 <th rowspan="2" class="sortable" data-sort="tanggalSetor" onclick="sortBy('tanggalSetor')">TANGGAL SETOR DRM</th>
@@ -1635,223 +1606,54 @@
             document.querySelectorAll('.row-check').forEach(c => {
                 c.checked = cb.checked;
                 const r = JSON.parse(c.dataset.row);
-                if (cb.checked) selectedRows.set(rowKey(r), r);
-                else selectedRows.delete(rowKey(r));
+                if (cb.checked) selectedRows.set(rowKey(r), r); else selectedRows.delete(rowKey(r));
             });
         }
         function toggleRowCheck(cb) {
             const r = JSON.parse(cb.dataset.row);
-            if (cb.checked) selectedRows.set(rowKey(r), r);
-            else selectedRows.delete(rowKey(r));
+            if (cb.checked) selectedRows.set(rowKey(r), r); else selectedRows.delete(rowKey(r));
         }
 
-                // ==================== BADGE & STATUS HELPERS ====================
-        function hitungLamaPenyetoran(row) {
-            const ts = String(row.tanggalSetor || '').trim();
-            if (!row.tanggalPulang || !ts) return { teks: '', cls: 'cell-empty' };
-            if (ts.toUpperCase() === 'BELUM SETOR') return { teks: 'Belum Setor', cls: 'badge-menunggu' };
-            const tp = String(row.tanggalPulang).slice(0, 10);
-            const m = tp.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-            if (!m) return { teks: '', cls: 'cell-empty' };
-            const deadline = new Date(parseInt(m[1]), parseInt(m[2]) - 1, parseInt(m[3]));
-            deadline.setDate(deadline.getDate() + 1);
-            deadline.setHours(9, 0, 0, 0);
-            const setor = new Date(ts.replace(' ', 'T'));
-            if (isNaN(setor)) return { teks: '', cls: 'cell-empty' };
-            const diff = setor - deadline;
-            if (diff <= 0) return { teks: 'Tepat Waktu', cls: 'badge-tepat' };
-            const abs = diff;
-            const hari = Math.floor(abs / 86400000);
-            const jam = Math.floor((abs % 86400000) / 3600000);
-            const menit = Math.floor((abs % 3600000) / 60000);
-            let bag = '';
-            if (hari > 0) bag = `${hari} hari ${jam} jam`;
-            else if (jam > 0) bag = `${jam} jam ${menit} menit`;
-            else bag = `${menit} menit`;
-            return { teks: `Telat ${bag}`, cls: 'badge-lebih', diffMs: diff };
+        // ===== PORTAL DROPDOWN AKSI (Resume) =====
+        let activeActionBtn = null;
+        function toggleActionDropdown(btn) {
+            const portal = document.getElementById('actionDropdownPortal');
+            if (activeActionBtn === btn && portal.classList.contains('show')) { portal.classList.remove('show'); activeActionBtn = null; return; }
+            const menuHtml = btn.getAttribute('data-action-menu') || '';
+            portal.innerHTML = menuHtml;
+            portal.classList.add('show');
+            const rect = btn.getBoundingClientRect();
+            const portalRect = portal.getBoundingClientRect();
+            let top = rect.bottom + 6;
+            if (top + portalRect.height > window.innerHeight - 8) top = Math.max(8, rect.top - portalRect.height - 6);
+            let left = rect.left;
+            if (left + portalRect.width > window.innerWidth - 8) left = window.innerWidth - portalRect.width - 8;
+            portal.style.top = top + 'px'; portal.style.left = left + 'px';
+            activeActionBtn = btn;
         }
-
-        function hitungLamaMengerjakanPR(row) {
-            if (!row.tglPembuatanPR) return { teks: '', cls: 'cell-empty' };
-            const start = new Date(String(row.tglPembuatanPR).replace(' ', 'T'));
-            if (isNaN(start)) return { teks: '', cls: 'cell-empty' };
-            const batas = new Date(start.getTime() + 48 * 3600 * 1000);
-            const selesai = row.tglDikerjakan ? new Date(String(row.tglDikerjakan).replace(' ', 'T')) : new Date();
-            if (isNaN(selesai)) return { teks: '', cls: 'cell-empty' };
-            const diff = batas - selesai;
-            const abs = Math.abs(diff);
-            const hari = Math.floor(abs / 86400000);
-            const jam = Math.floor((abs % 86400000) / 3600000);
-            const menit = Math.floor((abs % 3600000) / 60000);
-            const detik = Math.floor((abs % 60000) / 1000);
-            let bag = '';
-            if (hari > 0) bag = `${hari} hari ${jam} jam ${menit} mnt`;
-            else if (jam > 0) bag = `${jam} jam ${menit} mnt ${detik} dtk`;
-            else bag = `${menit} mnt ${detik} dtk`;
-            const sudahDikerjakan = !!row.tglDikerjakan;
-            if (diff >= 0) {
-                const tepat = sudahDikerjakan && diff >= 0;
-                return { teks: `Sisa ${bag}`, cls: sudahDikerjakan ? 'badge-sisa' : 'badge-menunggu', tepat: tepat };
-            } else {
-                return { teks: `Lebih ${bag}`, cls: 'badge-lebih', tepat: false };
+        document.addEventListener('click', e => {
+            const portal = document.getElementById('actionDropdownPortal'); if (!portal) return;
+            if (e.target.closest('#actionDropdownPortal')) return;
+            if (e.target.closest('.action-btn')) return;
+            portal.classList.remove('show'); activeActionBtn = null;
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                const portal = document.getElementById('actionDropdownPortal'); if (portal) portal.classList.remove('show'); activeActionBtn = null;
             }
-        }
-
-        function rowKey(row) { return `${row.rowIndex}|${row.sheetName}|${row.tanggalPulang}`; }
-
-        function getStatusPR(row) {
-            const verif = row.verifikasiPR || 'Belum Diverifikasi';
-            if (verif === 'Tidak Ada PR') return 'Tidak Ada PR';
-            if (verif === 'Sudah Diverifikasi') return 'Sudah Diverifikasi';
-            const adaPR = !!(row.tglPembuatanPR || row.ruanganPR);
-            const sb = (row.statusBerkasSaatIni || row.statusBerkas || '').trim();
-            const sudahDikerjakan = !!(row.tglDikerjakan || row.petugasMengerjakan);
-            if (!adaPR && !sudahDikerjakan && sb !== 'Lengkap' && sb !== 'Tidak Lengkap') return 'Belum Dikerjakan';
-            if (sudahDikerjakan || sb === 'Lengkap' || sb === 'Tidak Lengkap' || sb === 'Menunggu Verifikasi') return 'Menunggu Verifikasi';
-            return 'Belum Dikerjakan';
-        }
-
-        function isVerifBerkas(row) {
-            const v = String(row.verifikasiBerkas || '').trim();
-            return v === 'Verifikasi Lengkap' || /^PR Ruangan/.test(v) || !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas);
-        }
-
-        function findRow(rowIndex, sheetName, tanggalPulang) {
-            return allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName &&
-                (tanggalPulang ? r.tanggalPulang === tanggalPulang : true))
-                || allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName);
-        }
-
-        function toggleBelumSetor() {
-            const cb = document.getElementById('belumSetorCb');
-            const inp = document.getElementById('tanggalSetor');
-            const lbl = document.getElementById('belumSetorLabel');
-            if (cb.checked) { inp.value = ''; inp.disabled = true; inp.required = false; lbl.classList.add('checked'); }
-            else { inp.disabled = false; inp.required = true; lbl.classList.remove('checked'); }
-        }
-        function toggleBelumSetorEdd() {
-            const cb = document.getElementById('eddBelumSetorCb');
-            const inp = document.getElementById('eddTanggalSetor');
-            const lbl = document.getElementById('eddBelumSetorLabel');
-            if (cb.checked) { inp.value = ''; inp.disabled = true; inp.required = false; lbl.classList.add('checked'); }
-            else { inp.disabled = false; inp.required = true; lbl.classList.remove('checked'); }
-        }
-        function toggleBelumSetorVerify() {
-            const cb = document.getElementById('verifyBerkasBelumSetorCb');
-            const inp = document.getElementById('verifyBerkasTanggalSetor');
-            const lbl = document.getElementById('verifyBerkasBelumSetorLabel');
-            if (cb.checked) { inp.value = ''; inp.disabled = true; lbl.classList.add('checked'); }
-            else { inp.disabled = false; lbl.classList.remove('checked'); }
-        }
-        function getTanggalSetorValue(inputId, cbId) {
-            const cb = document.getElementById(cbId);
-            const inp = document.getElementById(inputId);
-            if (cb && cb.checked) return 'BELUM SETOR';
-            return inp.value || '';
-        }
-
-        // ==================== COMBOBOX SEARCHABLE ====================
-        function initCombo(inputId, listId, hiddenId, options, onSelect) {
-            const input = document.getElementById(inputId);
-            const list = document.getElementById(listId);
-            const hidden = document.getElementById(hiddenId);
-            if (!input || !list || !hidden) return { setValue(){} };
-            function renderList(filterText) {
-                const q = String(filterText || '').trim().toLowerCase();
-                const filtered = options.filter(o => o.toLowerCase().includes(q));
-                if (filtered.length === 0) list.innerHTML = `<div class="combo-empty">Tidak ada hasil</div>`;
-                else list.innerHTML = filtered.map(o => `<div class="combo-item" data-val="${escapeHtml(o)}">${escapeHtml(o)}</div>`).join('');
-                list.classList.add('show');
-                list.querySelectorAll('.combo-item').forEach(el => {
-                    el.onclick = () => { input.value = el.dataset.val; hidden.value = el.dataset.val; list.classList.remove('show'); if (onSelect) onSelect(el.dataset.val); };
-                });
-            }
-            input.onfocus = null; input.oninput = null; input.onblur = null; input.onkeydown = null;
-            input.addEventListener('focus', () => { input.select(); renderList(''); });
-            input.addEventListener('input', () => { const val = input.value.trim(); const exact = options.find(o => o.toLowerCase() === val.toLowerCase()); hidden.value = exact || ''; renderList(val); });
-            input.addEventListener('blur', () => { setTimeout(() => { list.classList.remove('show'); const val = input.value.trim(); const exact = options.find(o => o.toLowerCase() === val.toLowerCase()); if (exact) { input.value = exact; hidden.value = exact; } else if (val === '') hidden.value = ''; else hidden.value = ''; }, 180); });
-            input.addEventListener('keydown', (e) => { if (e.key === 'Escape') list.classList.remove('show'); });
-            return { setValue(val) { input.value = val || ''; hidden.value = val || ''; } };
-        }
-        let ruanganCombo, dpjpCombo, eddRuanganCombo, eddDpjpCombo;
-        function initAllCombos() {
-            ruanganCombo = initCombo('ruanganInput', 'ruanganComboList', 'ruangan', RUANGAN_LIST);
-            dpjpCombo = initCombo('dpjpInput', 'dpjpComboList', 'dpjp', DPJP_LIST);
-            eddRuanganCombo = initCombo('eddRuanganInput', 'eddRuanganComboList', 'eddRuangan', RUANGAN_LIST);
-            eddDpjpCombo = initCombo('eddDpjpInput', 'eddDpjpComboList', 'eddDpjp', DPJP_LIST);
-        }
-
-        // ==================== FORM ITEMS ====================
-        function renderItemForm(containerId, itemsData = {}) {
-            const container = document.getElementById(containerId);
-            container.innerHTML = '';
-            ITEM_DEFS.forEach(def => {
-                const val = itemsData[def.key] || {};
-                const tipe = (val.tipe || '').toUpperCase();
-                const ket = val.keterangan || '';
-                const div = document.createElement('div');
-                div.className = 'item-card';
-                div.innerHTML = `
-                    <div class="item-title">${def.label}</div>
-                    <div class="radio-row">
-                        <label><input type="radio" name="${containerId}_${def.key}" value="TL" ${tipe === 'TL' ? 'checked' : ''}> TL</label>
-                        <label><input type="radio" name="${containerId}_${def.key}" value="L" ${tipe === 'L' ? 'checked' : ''}> L</label>
-                        <label style="margin-left:auto;font-weight:500;color:#888;"><input type="radio" name="${containerId}_${def.key}" value="K"> Kosong</label>
-                    </div>
-                    <select data-item="${def.key}">
-                        <option value="">-- Keterangan --</option>
-                        ${def.options.map(o => `<option value="${escapeHtml(o)}" ${ket === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
-                    </select>`;
-                container.appendChild(div);
-                const radios = div.querySelectorAll(`input[name="${containerId}_${def.key}"]`);
-                const sel = div.querySelector('select');
-                radios.forEach(r => {
-                    r.addEventListener('change', () => {
-                        if (r.checked && r.value === 'L') sel.value = 'SUDAH LENGKAP';
-                        else if (r.checked && r.value === 'K') sel.value = def.defaultKosong;
-                        else if (r.checked && r.value === 'TL') { if (sel.value === 'SUDAH LENGKAP' || sel.value === def.defaultKosong) sel.value = ''; }
-                    });
-                });
-            });
-        }
-        function collectItemsFromForm(containerId) {
-            const items = {};
-            ITEM_DEFS.forEach(def => {
-                const radios = document.getElementsByName(`${containerId}_${def.key}`);
-                let tipe = '';
-                radios.forEach(r => { if (r.checked) tipe = r.value; });
-                const sel = document.querySelector(`#${containerId} select[data-item="${def.key}"]`);
-                const ket = sel ? sel.value : '';
-                items[def.key] = { tipe: tipe === 'K' ? '' : tipe, keterangan: ket };
-            });
-            return items;
-        }
-        function validateItems(containerId) {
-            const items = collectItemsFromForm(containerId);
-            for (const def of ITEM_DEFS) {
-                const val = items[def.key];
-                const tipe = (val.tipe || '').toUpperCase();
-                const ket = (val.keterangan || '').trim();
-                if (def.tipeWajib) {
-                    if (!tipe) { showAlert(`❌ ${def.label}: pilih TL, L, atau Kosong.`, 'error'); return false; }
-                    if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
-                } else {
-                    if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
-                    if (!tipe && !ket) { showAlert(`❌ ${def.label}: keterangan wajib (minimal "${def.defaultKosong}").`, 'error'); return false; }
-                }
-            }
-            return true;
-        }
+        });
+        document.addEventListener('scroll', () => {
+            const portal = document.getElementById('actionDropdownPortal'); if (portal && portal.classList.contains('show')) { portal.classList.remove('show'); activeActionBtn = null; }
+        }, true);
+        window.addEventListener('resize', () => {
+            const portal = document.getElementById('actionDropdownPortal'); if (portal && portal.classList.contains('show')) { portal.classList.remove('show'); activeActionBtn = null; }
+        });
 
         // ==================== RENDER TABLE ====================
         function renderTable(data, startIndex) {
-            const tbody = document.getElementById('tbody-data');
-            tbody.innerHTML = '';
+            const tbody = document.getElementById('tbody-data'); tbody.innerHTML = '';
             const totalCols = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4 + 2;
-            if (!data || data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`;
-                return;
-            }
+            if (!data || data.length === 0) { tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`; return; }
             data.forEach((row, index) => {
                 const tr = document.createElement('tr');
                 const gi = startIndex + index;
@@ -1915,9 +1717,7 @@
                 if (lamaKerja.teks) {
                     const tepatBadge = lamaKerja.tepat ? '<span class="badge-tepat">Tepat Waktu</span>' : '';
                     lamaKerjaCell = `<span class="${lamaKerja.cls}" data-countdown="1" data-basis="${escapeHtml(row.tglPembuatanPR || '')}" data-selesai="${escapeHtml(row.tglDikerjakan || '')}">${escapeHtml(lamaKerja.teks)}</span>${tepatBadge}`;
-                } else {
-                    lamaKerjaCell = '<span class="cell-empty">-</span>';
-                }
+                } else lamaKerjaCell = '<span class="cell-empty">-</span>';
                 const setorCell = lamaSetor.teks ? `<span class="${lamaSetor.cls}">${escapeHtml(lamaSetor.teks)}</span>` : '<span class="cell-empty">-</span>';
                 const rm = String(row.noRm || '').trim();
                 const cachedRiwayat = riwayatCache.get(rm);
@@ -1926,8 +1726,7 @@
                 tr.innerHTML = `
                     <td style="text-align:center;" class="stk-1"><input type="checkbox" class="row-check" data-row="${rowJson}" ${isSelected ? 'checked' : ''} onchange="toggleRowCheck(this)"></td>
                     <td style="text-align:center;" class="stk-2"><div class="action-dropdown">
-                        <button class="action-btn" onclick="toggleDropdown('drop-${gi}')">Aksi <i class="fas fa-caret-down"></i></button>
-                        <div class="dropdown-content" id="drop-${gi}">${actionMenu}</div>
+                        <button class="action-btn" data-action-menu='${escapeHtml(actionMenu)}' onclick="toggleActionDropdown(this)">Aksi <i class="fas fa-caret-down"></i></button>
                     </div></td>
                     <td class="stk-3">${gi + 1}</td>
                     <td class="stk-4"><span class="rm-wrap">${escapeHtml(row.noRm || '')}${riwayatBadge}</span></td>
@@ -1950,53 +1749,161 @@
             data.forEach(row => { const rm = String(row.noRm || '').trim(); if (rm && !riwayatCache.has(rm)) cekRiwayatNoRm(rm, true); });
         }
 
-        // ==================== DROPDOWN & COUNTDOWN ====================
-        function toggleDropdown(id) {
-            const drop = document.getElementById(id);
-            const isOpen = drop && drop.classList.contains('show');
-            document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show'));
-            if (drop && !isOpen) drop.classList.add('show');
+        // ==================== COUNTDOWN / STATUS HELPERS ====================
+        function hitungLamaPenyetoran(row) {
+            const ts = String(row.tanggalSetor || '').trim();
+            if (!row.tanggalPulang || !ts) return { teks: '', cls: 'cell-empty' };
+            if (ts.toUpperCase() === 'BELUM SETOR') return { teks: 'Belum Setor', cls: 'badge-menunggu' };
+            const tp = String(row.tanggalPulang).slice(0, 10);
+            const m = tp.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return { teks: '', cls: 'cell-empty' };
+            const deadline = new Date(parseInt(m[1]), parseInt(m[2]) - 1, parseInt(m[3]));
+            deadline.setDate(deadline.getDate() + 1); deadline.setHours(9, 0, 0, 0);
+            const setor = new Date(ts.replace(' ', 'T'));
+            if (isNaN(setor)) return { teks: '', cls: 'cell-empty' };
+            const diff = setor - deadline;
+            if (diff <= 0) return { teks: 'Tepat Waktu', cls: 'badge-tepat' };
+            const abs = diff;
+            const hari = Math.floor(abs/86400000), jam = Math.floor((abs%86400000)/3600000), menit = Math.floor((abs%3600000)/60000);
+            let bag = hari>0?`${hari} hari ${jam} jam`:jam>0?`${jam} jam ${menit} menit`:`${menit} menit`;
+            return { teks: `Telat ${bag}`, cls: 'badge-lebih', diffMs: diff };
         }
-        document.addEventListener('click', e => {
-            if (!e.target.closest('.action-dropdown')) document.querySelectorAll('.dropdown-content').forEach(el => el.classList.remove('show'));
-        });
-        function updateCountdowns() {
-            document.querySelectorAll('[data-countdown="1"]').forEach(el => {
-                const basis = el.dataset.basis;
-                const selesaiStr = el.dataset.selesai;
-                if (!basis) return;
-                const start = new Date(String(basis).replace(' ', 'T'));
-                if (isNaN(start)) return;
-                const batas = new Date(start.getTime() + 48 * 3600 * 1000);
-                const selesai = selesaiStr ? new Date(String(selesaiStr).replace(' ', 'T')) : new Date();
-                if (isNaN(selesai)) return;
-                const diff = batas - selesai;
-                const abs = Math.abs(diff);
-                const hari = Math.floor(abs / 86400000);
-                const jam = Math.floor((abs % 86400000) / 3600000);
-                const menit = Math.floor((abs % 3600000) / 60000);
-                const detik = Math.floor((abs % 60000) / 1000);
-                let bag = '';
-                if (hari > 0) bag = `${hari} hari ${jam} jam ${menit} mnt`;
-                else if (jam > 0) bag = `${jam} jam ${menit} mnt ${detik} dtk`;
-                else bag = `${menit} mnt ${detik} dtk`;
-                if (diff >= 0) {
-                    el.textContent = `Sisa ${bag}`;
-                    el.className = selesaiStr ? 'badge-sisa' : 'badge-menunggu';
-                } else {
-                    el.textContent = `Lebih ${bag}`;
-                    el.className = 'badge-lebih';
-                }
+        function hitungLamaMengerjakanPR(row) {
+            if (!row.tglPembuatanPR) return { teks: '', cls: 'cell-empty' };
+            const start = new Date(String(row.tglPembuatanPR).replace(' ', 'T')); if (isNaN(start)) return { teks: '', cls: 'cell-empty' };
+            const batas = new Date(start.getTime() + 48 * 3600 * 1000);
+            const selesai = row.tglDikerjakan ? new Date(String(row.tglDikerjakan).replace(' ', 'T')) : new Date();
+            if (isNaN(selesai)) return { teks: '', cls: 'cell-empty' };
+            const diff = batas - selesai; const abs = Math.abs(diff);
+            const hari=Math.floor(abs/86400000), jam=Math.floor((abs%86400000)/3600000), menit=Math.floor((abs%3600000)/60000), detik=Math.floor((abs%60000)/1000);
+            let bag = hari>0?`${hari} hari ${jam} jam ${menit} mnt`:jam>0?`${jam} jam ${menit} mnt ${detik} dtk`:`${menit} mnt ${detik} dtk`;
+            const sudahDikerjakan = !!row.tglDikerjakan;
+            if (diff >= 0) return { teks: `Sisa ${bag}`, cls: sudahDikerjakan ? 'badge-sisa' : 'badge-menunggu', tepat: sudahDikerjakan && diff >= 0 };
+            return { teks: `Lebih ${bag}`, cls: 'badge-lebih', tepat: false };
+        }
+        function rowKey(row) { return `${row.rowIndex}|${row.sheetName}|${row.tanggalPulang}`; }
+        function getStatusPR(row) {
+            const verif = row.verifikasiPR || 'Belum Diverifikasi';
+            if (verif === 'Tidak Ada PR') return 'Tidak Ada PR';
+            if (verif === 'Sudah Diverifikasi') return 'Sudah Diverifikasi';
+            const adaPR = !!(row.tglPembuatanPR || row.ruanganPR);
+            const sb = (row.statusBerkasSaatIni || row.statusBerkas || '').trim();
+            const sudahDikerjakan = !!(row.tglDikerjakan || row.petugasMengerjakan);
+            if (!adaPR && !sudahDikerjakan && sb !== 'Lengkap' && sb !== 'Tidak Lengkap') return 'Belum Dikerjakan';
+            if (sudahDikerjakan || sb === 'Lengkap' || sb === 'Tidak Lengkap' || sb === 'Menunggu Verifikasi') return 'Menunggu Verifikasi';
+            return 'Belum Dikerjakan';
+        }
+        function isVerifBerkas(row) {
+            const v = String(row.verifikasiBerkas || '').trim();
+            return v === 'Verifikasi Lengkap' || /^PR Ruangan/.test(v) || !!(row.tglVerifikasiBerkas || row.petugasVerifikasiBerkas);
+        }
+        function findRow(rowIndex, sheetName, tanggalPulang) {
+            return allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName && (tanggalPulang ? r.tanggalPulang === tanggalPulang : true))
+                || allData.find(r => r.rowIndex === rowIndex && r.sheetName === sheetName);
+        }
+        function toggleBelumSetor() {
+            const cb = document.getElementById('belumSetorCb'), inp = document.getElementById('tanggalSetor'), lbl = document.getElementById('belumSetorLabel');
+            if (cb.checked) { inp.value = ''; inp.disabled = true; inp.required = false; lbl.classList.add('checked'); }
+            else { inp.disabled = false; inp.required = true; lbl.classList.remove('checked'); }
+        }
+        function toggleBelumSetorEdd() {
+            const cb = document.getElementById('eddBelumSetorCb'), inp = document.getElementById('eddTanggalSetor'), lbl = document.getElementById('eddBelumSetorLabel');
+            if (cb.checked) { inp.value = ''; inp.disabled = true; inp.required = false; lbl.classList.add('checked'); }
+            else { inp.disabled = false; inp.required = true; lbl.classList.remove('checked'); }
+        }
+        function toggleBelumSetorVerify() {
+            const cb = document.getElementById('verifyBerkasBelumSetorCb'), inp = document.getElementById('verifyBerkasTanggalSetor'), lbl = document.getElementById('verifyBerkasBelumSetorLabel');
+            if (cb.checked) { inp.value = ''; inp.disabled = true; lbl.classList.add('checked'); }
+            else { inp.disabled = false; lbl.classList.remove('checked'); }
+        }
+        function getTanggalSetorValue(inputId, cbId) {
+            const cb = document.getElementById(cbId), inp = document.getElementById(inputId);
+            if (cb && cb.checked) return 'BELUM SETOR';
+            return inp.value || '';
+        }
+
+        // ==================== COMBOBOX SEARCHABLE ====================
+        function initCombo(inputId, listId, hiddenId, options, onSelect) {
+            const input = document.getElementById(inputId), list = document.getElementById(listId), hidden = document.getElementById(hiddenId);
+            if (!input || !list || !hidden) return { setValue(){} };
+            function renderList(filterText) {
+                const q = String(filterText || '').trim().toLowerCase();
+                const filtered = options.filter(o => o.toLowerCase().includes(q));
+                if (filtered.length === 0) list.innerHTML = `<div class="combo-empty">Tidak ada hasil</div>`;
+                else list.innerHTML = filtered.map(o => `<div class="combo-item" data-val="${escapeHtml(o)}">${escapeHtml(o)}</div>`).join('');
+                list.classList.add('show');
+                list.querySelectorAll('.combo-item').forEach(el => {
+                    el.onclick = () => { input.value = el.dataset.val; hidden.value = el.dataset.val; list.classList.remove('show'); if (onSelect) onSelect(el.dataset.val); };
+                });
+            }
+            input.onfocus = null; input.oninput = null; input.onblur = null; input.onkeydown = null;
+            input.addEventListener('focus', () => { input.select(); renderList(''); });
+            input.addEventListener('input', () => { const val = input.value.trim(); const exact = options.find(o => o.toLowerCase() === val.toLowerCase()); hidden.value = exact || ''; renderList(val); });
+            input.addEventListener('blur', () => { setTimeout(() => { list.classList.remove('show'); const val = input.value.trim(); const exact = options.find(o => o.toLowerCase() === val.toLowerCase()); if (exact) { input.value = exact; hidden.value = exact; } else if (val === '') hidden.value = ''; else hidden.value = ''; }, 180); });
+            input.addEventListener('keydown', (e) => { if (e.key === 'Escape') list.classList.remove('show'); });
+            return { setValue(val) { input.value = val || ''; hidden.value = val || ''; } };
+        }
+        let ruanganCombo, dpjpCombo, eddRuanganCombo, eddDpjpCombo;
+        function initAllCombos() {
+            ruanganCombo = initCombo('ruanganInput', 'ruanganComboList', 'ruangan', RUANGAN_LIST);
+            dpjpCombo = initCombo('dpjpInput', 'dpjpComboList', 'dpjp', DPJP_LIST);
+            eddRuanganCombo = initCombo('eddRuanganInput', 'eddRuanganComboList', 'eddRuangan', RUANGAN_LIST);
+            eddDpjpCombo = initCombo('eddDpjpInput', 'eddDpjpComboList', 'eddDpjp', DPJP_LIST);
+        }
+
+        // ==================== FORM ITEMS ====================
+        function renderItemForm(containerId, itemsData = {}) {
+            const container = document.getElementById(containerId); container.innerHTML = '';
+            ITEM_DEFS.forEach(def => {
+                const val = itemsData[def.key] || {}; const tipe = (val.tipe || '').toUpperCase(); const ket = val.keterangan || '';
+                const div = document.createElement('div'); div.className = 'item-card';
+                div.innerHTML = `
+                    <div class="item-title">${def.label}</div>
+                    <div class="radio-row">
+                        <label><input type="radio" name="${containerId}_${def.key}" value="TL" ${tipe === 'TL' ? 'checked' : ''}> TL</label>
+                        <label><input type="radio" name="${containerId}_${def.key}" value="L" ${tipe === 'L' ? 'checked' : ''}> L</label>
+                        <label style="margin-left:auto;font-weight:500;color:#888;"><input type="radio" name="${containerId}_${def.key}" value="K"> Kosong</label>
+                    </div>
+                    <select data-item="${def.key}"><option value="">-- Keterangan --</option>${def.options.map(o => `<option value="${escapeHtml(o)}" ${ket === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}</select>`;
+                container.appendChild(div);
+                const radios = div.querySelectorAll(`input[name="${containerId}_${def.key}"]`), sel = div.querySelector('select');
+                radios.forEach(r => { r.addEventListener('change', () => {
+                    if (r.checked && r.value === 'L') sel.value = 'SUDAH LENGKAP';
+                    else if (r.checked && r.value === 'K') sel.value = def.defaultKosong;
+                    else if (r.checked && r.value === 'TL') { if (sel.value === 'SUDAH LENGKAP' || sel.value === def.defaultKosong) sel.value = ''; }
+                }); });
             });
         }
-        function startRealtimeCountdown() { if (timerRealtime) clearInterval(timerRealtime); timerRealtime = setInterval(updateCountdowns, 10000); }
+        function collectItemsFromForm(containerId) {
+            const items = {};
+            ITEM_DEFS.forEach(def => {
+                const radios = document.getElementsByName(`${containerId}_${def.key}`); let tipe = '';
+                radios.forEach(r => { if (r.checked) tipe = r.value; });
+                const sel = document.querySelector(`#${containerId} select[data-item="${def.key}"]`);
+                const ket = sel ? sel.value : '';
+                items[def.key] = { tipe: tipe === 'K' ? '' : tipe, keterangan: ket };
+            });
+            return items;
+        }
+        function validateItems(containerId) {
+            const items = collectItemsFromForm(containerId);
+            for (const def of ITEM_DEFS) {
+                const val = items[def.key]; const tipe = (val.tipe || '').toUpperCase(); const ket = (val.keterangan || '').trim();
+                if (def.tipeWajib) {
+                    if (!tipe) { showAlert(`❌ ${def.label}: pilih TL, L, atau Kosong.`, 'error'); return false; }
+                    if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
+                } else {
+                    if (tipe === 'TL' && !ket) { showAlert(`❌ ${def.label}: keterangan wajib saat TL.`, 'error'); return false; }
+                    if (!tipe && !ket) { showAlert(`❌ ${def.label}: keterangan wajib (minimal "${def.defaultKosong}").`, 'error'); return false; }
+                }
+            }
+            return true;
+        }
 
-        // ==================== EDIT MODAL ====================
+        // ==================== EDIT / HAPUS / VERIF MODALS (Resume) ====================
         function openEditModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang);
-            if (!row) return;
-            document.getElementById('editRowIndex').value = rowIndex;
-            document.getElementById('editSheetName').value = sheetName || '';
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            document.getElementById('editRowIndex').value = rowIndex; document.getElementById('editSheetName').value = sheetName || '';
             document.getElementById('editTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
             document.getElementById('editTglDikerjakan').value = row.tglDikerjakan || nowLocalISO();
             document.getElementById('editPetugas').value = row.petugasMengerjakan || '';
@@ -2008,10 +1915,8 @@
         function closeEditModal() { document.getElementById('editModal').classList.remove('show'); }
         document.getElementById('editForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const btn = document.getElementById('btnEditSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+            const btn = document.getElementById('btnEditSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             const payload = {
                 rowIndex: parseInt(document.getElementById('editRowIndex').value),
                 sheetName: document.getElementById('editSheetName').value,
@@ -2030,25 +1935,18 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== EDIT DATA DASAR ====================
         function openEditDataDasarModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang);
-            if (!row) return;
-            document.getElementById('eddRowIndex').value = rowIndex;
-            document.getElementById('eddSheetName').value = sheetName || '';
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            document.getElementById('eddRowIndex').value = rowIndex; document.getElementById('eddSheetName').value = sheetName || '';
             document.getElementById('eddTanggalPulangLama').value = row.tanggalPulang || tanggalPulang || '';
-            document.getElementById('eddNoRm').value = row.noRm || '';
-            document.getElementById('eddNama').value = row.nama || '';
+            document.getElementById('eddNoRm').value = row.noRm || ''; document.getElementById('eddNama').value = row.nama || '';
             document.getElementById('eddPenjamin').value = row.penjamin || '';
-            eddRuanganCombo.setValue(row.ruangan || '');
-            eddDpjpCombo.setValue(row.dpjp || '');
+            eddRuanganCombo.setValue(row.ruangan || ''); eddDpjpCombo.setValue(row.dpjp || '');
             document.getElementById('eddTanggalPulang').value = row.tanggalPulang || '';
-            const ts = String(row.tanggalSetor || '').trim();
-            const isBelum = ts.toUpperCase() === 'BELUM SETOR';
+            const ts = String(row.tanggalSetor || '').trim(); const isBelum = ts.toUpperCase() === 'BELUM SETOR';
             document.getElementById('eddBelumSetorCb').checked = isBelum;
             document.getElementById('eddTanggalSetor').value = isBelum ? '' : ts;
-            document.getElementById('eddTanggalSetor').disabled = isBelum;
-            document.getElementById('eddTanggalSetor').required = !isBelum;
+            document.getElementById('eddTanggalSetor').disabled = isBelum; document.getElementById('eddTanggalSetor').required = !isBelum;
             document.getElementById('eddBelumSetorLabel').classList.toggle('checked', isBelum);
             document.getElementById('eddKeteranganUmum').value = row.keteranganUmum || '';
             document.getElementById('editDataDasarModal').classList.add('show');
@@ -2056,10 +1954,8 @@
         function closeEditDataDasarModal() { document.getElementById('editDataDasarModal').classList.remove('show'); }
         document.getElementById('editDataDasarForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const btn = document.getElementById('btnEditDataDasarSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+            const btn = document.getElementById('btnEditDataDasarSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             const ruanganVal = document.getElementById('eddRuangan').value || document.getElementById('eddRuanganInput').value.trim();
             const dpjpVal = document.getElementById('eddDpjp').value || document.getElementById('eddDpjpInput').value.trim();
             if (!ruanganVal) { showAlert('❌ Ruangan wajib dipilih dari daftar.', 'error'); btn.disabled = false; btn.innerHTML = orig; return; }
@@ -2072,8 +1968,7 @@
                 noRm: document.getElementById('eddNoRm').value.trim(),
                 nama: document.getElementById('eddNama').value.trim(),
                 penjamin: document.getElementById('eddPenjamin').value,
-                ruangan: ruanganVal,
-                dpjp: dpjpVal,
+                ruangan: ruanganVal, dpjp: dpjpVal,
                 tanggalSetor: getTanggalSetorValue('eddTanggalSetor', 'eddBelumSetorCb'),
                 keteranganUmum: document.getElementById('eddKeteranganUmum').value.trim()
             };
@@ -2086,12 +1981,9 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== HAPUS ====================
         function openHapusDataModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang);
-            if (!row) return;
-            document.getElementById('hapusRowIndex').value = rowIndex;
-            document.getElementById('hapusSheetName').value = sheetName || '';
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            document.getElementById('hapusRowIndex').value = rowIndex; document.getElementById('hapusSheetName').value = sheetName || '';
             document.getElementById('hapusTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
             document.getElementById('hapusInfoNama').textContent = row.nama || '-';
             document.getElementById('hapusInfoNoRm').textContent = row.noRm || '-';
@@ -2099,10 +1991,8 @@
         }
         function closeHapusDataModal() { document.getElementById('hapusDataModal').classList.remove('show'); }
         async function prosesHapusData() {
-            const btn = document.getElementById('btnHapusDataSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
+            const btn = document.getElementById('btnHapusDataSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
             const payload = { rowIndex: parseInt(document.getElementById('hapusRowIndex').value), sheetName: document.getElementById('hapusSheetName').value, tanggalPulang: document.getElementById('hapusTanggalPulang').value };
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "hapusData", record: payload }) });
@@ -2119,12 +2009,9 @@
         }
         function closeHapusMassal() { document.getElementById('hapusMassalModal').classList.remove('show'); }
         async function prosesHapusMassal() {
-            const btn = document.getElementById('btnHapusMassalSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
-            const records = [];
-            selectedRows.forEach(r => { records.push({ rowIndex: r.rowIndex, sheetName: r.sheetName, tanggalPulang: r.tanggalPulang }); });
+            const btn = document.getElementById('btnHapusMassalSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghapus...';
+            const records = []; selectedRows.forEach(r => { records.push({ rowIndex: r.rowIndex, sheetName: r.sheetName, tanggalPulang: r.tanggalPulang }); });
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "hapusDataMassal", records }) });
                 const json = await res.json();
@@ -2134,12 +2021,9 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         }
 
-        // ==================== BATAL VERIF BERKAS ====================
         function batalVerifikasiBerkas(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang);
-            if (!row) return;
-            document.getElementById('batalVerifRowIndex').value = rowIndex;
-            document.getElementById('batalVerifSheetName').value = sheetName || '';
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            document.getElementById('batalVerifRowIndex').value = rowIndex; document.getElementById('batalVerifSheetName').value = sheetName || '';
             document.getElementById('batalVerifTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
             document.getElementById('batalVerifNama').textContent = row.nama || '-';
             document.getElementById('batalVerifNoRm').textContent = row.noRm || '-';
@@ -2147,10 +2031,8 @@
         }
         function closeBatalVerifModal() { document.getElementById('batalVerifModal').classList.remove('show'); }
         async function prosesBatalVerifBerkas() {
-            const btn = document.getElementById('btnBatalVerifSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            const btn = document.getElementById('btnBatalVerifSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             const payload = { rowIndex: parseInt(document.getElementById('batalVerifRowIndex').value), sheetName: document.getElementById('batalVerifSheetName').value, tanggalPulang: document.getElementById('batalVerifTanggalPulang').value };
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "batalVerifikasiBerkas", record: payload }) });
@@ -2161,33 +2043,24 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         }
 
-        // ==================== VERIF PR / VERIF BERKAS ====================
         function openReviewModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang);
-            if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
             const tp = row.tanggalPulang || tanggalPulang || '';
-            document.getElementById('reviewRowIndex').value = rowIndex;
-            document.getElementById('reviewSheetName').value = sheetName || '';
-            document.getElementById('reviewTanggalPulang').value = tp;
-            document.getElementById('reviewInfoBox').innerHTML =
-                `Verifikasi PR untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>` +
-                `Status Berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong><br>` +
-                `Keterangan PR: <strong>${escapeHtml(row.keteranganPR || '-')}</strong>`;
+            document.getElementById('reviewRowIndex').value = rowIndex; document.getElementById('reviewSheetName').value = sheetName || ''; document.getElementById('reviewTanggalPulang').value = tp;
+            document.getElementById('reviewInfoBox').innerHTML = `Verifikasi PR untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>Status Berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong><br>Keterangan PR: <strong>${escapeHtml(row.keteranganPR || '-')}</strong>`;
             document.getElementById('reviewStatusBerkas').value = row.statusBerkasSaatIni || row.statusBerkas || '';
             document.getElementById('reviewTglVerifikasi').value = nowLocalISO();
             document.getElementById('reviewPetugas').value = '';
             document.getElementById('reviewCatatanVerifikasi').value = row.catatanVerifikasi || '';
             renderItemForm('reviewItems', row.items || {});
-            document.getElementById('reviewRuanganPR').value = '';
-            document.getElementById('reviewCatatanPR').value = '';
+            document.getElementById('reviewRuanganPR').value = ''; document.getElementById('reviewCatatanPR').value = '';
             document.getElementById('reviewKeteranganPR').value = row.keteranganPR || '';
             toggleReviewTidakLengkap();
             document.getElementById('reviewModal').classList.add('show');
         }
         function closeReviewModal() { document.getElementById('reviewModal').classList.remove('show'); }
         function toggleReviewTidakLengkap() {
-            const status = document.getElementById('reviewStatusBerkas').value;
-            const isTidak = status === 'Tidak Lengkap';
+            const status = document.getElementById('reviewStatusBerkas').value; const isTidak = status === 'Tidak Lengkap';
             document.getElementById('reviewTidakLengkapSection').style.display = isTidak ? 'block' : 'none';
             document.getElementById('reviewRuanganPR').required = isTidak;
         }
@@ -2196,12 +2069,9 @@
             e.preventDefault();
             const status = document.getElementById('reviewStatusBerkas').value;
             const payload = {
-                rowIndex: parseInt(document.getElementById('reviewRowIndex').value),
-                sheetName: document.getElementById('reviewSheetName').value,
-                tanggalPulang: document.getElementById('reviewTanggalPulang').value,
-                statusBerkas: status,
-                tglVerifikasi: document.getElementById('reviewTglVerifikasi').value,
-                petugasVerifikasi: document.getElementById('reviewPetugas').value,
+                rowIndex: parseInt(document.getElementById('reviewRowIndex').value), sheetName: document.getElementById('reviewSheetName').value,
+                tanggalPulang: document.getElementById('reviewTanggalPulang').value, statusBerkas: status,
+                tglVerifikasi: document.getElementById('reviewTglVerifikasi').value, petugasVerifikasi: document.getElementById('reviewPetugas').value,
                 catatanVerifikasi: document.getElementById('reviewCatatanVerifikasi').value.trim()
             };
             if (status === 'Tidak Lengkap') {
@@ -2211,10 +2081,8 @@
                 payload.catatanPR = document.getElementById('reviewCatatanPR').value.trim();
                 payload.keteranganPR = document.getElementById('reviewKeteranganPR').value.trim();
             }
-            const btn = document.getElementById('btnReviewSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memverifikasi...';
+            const btn = document.getElementById('btnReviewSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memverifikasi...';
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "reviewPR", record: payload }) });
                 const json = await res.json();
@@ -2225,15 +2093,10 @@
         });
 
         function openVerifyBerkasModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang);
-            if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
             const tp = row.tanggalPulang || tanggalPulang || '';
-            document.getElementById('verifyBerkasRowIndex').value = rowIndex;
-            document.getElementById('verifyBerkasSheetName').value = sheetName || '';
-            document.getElementById('verifyBerkasTanggalPulang').value = tp;
-            document.getElementById('verifyBerkasInfoBox').innerHTML =
-                `Verifikasi Berkas untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>` +
-                `Status Berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong>`;
+            document.getElementById('verifyBerkasRowIndex').value = rowIndex; document.getElementById('verifyBerkasSheetName').value = sheetName || ''; document.getElementById('verifyBerkasTanggalPulang').value = tp;
+            document.getElementById('verifyBerkasInfoBox').innerHTML = `Verifikasi Berkas untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>Status Berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong>`;
             document.getElementById('verifyBerkasStatus').value = '';
             document.getElementById('verifyBerkasTgl').value = nowLocalISO();
             document.getElementById('verifyBerkasPetugas').value = '';
@@ -2241,8 +2104,7 @@
             renderItemForm('verifyBerkasItems', row.items || {});
             document.getElementById('verifyBerkasKeteranganPR').value = '';
             document.getElementById('verifyBerkasKeteranganUmum').value = row.keteranganUmum || '';
-            const tsV = String(row.tanggalSetor || '').trim();
-            const isBelumV = tsV.toUpperCase() === 'BELUM SETOR';
+            const tsV = String(row.tanggalSetor || '').trim(); const isBelumV = tsV.toUpperCase() === 'BELUM SETOR';
             document.getElementById('verifyBerkasBelumSetorCb').checked = isBelumV;
             document.getElementById('verifyBerkasTanggalSetor').value = isBelumV ? '' : tsV;
             document.getElementById('verifyBerkasTanggalSetor').disabled = isBelumV;
@@ -2253,12 +2115,10 @@
         function closeVerifyBerkasModal() { document.getElementById('verifyBerkasModal').classList.remove('show'); }
         function toggleVerifyBerkasFields() {
             const status = document.getElementById('verifyBerkasStatus').value;
-            const isLengkap = status === 'Lengkap';
-            const isTidak = status === 'Tidak Lengkap';
+            const isLengkap = status === 'Lengkap'; const isTidak = status === 'Tidak Lengkap';
             document.getElementById('verifyBerkasTglGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('verifyBerkasPetugasGroup').style.display = isLengkap ? 'flex' : 'none';
-            document.getElementById('verifyBerkasTgl').required = isLengkap;
-            document.getElementById('verifyBerkasPetugas').required = isLengkap;
+            document.getElementById('verifyBerkasTgl').required = isLengkap; document.getElementById('verifyBerkasPetugas').required = isLengkap;
             document.getElementById('verifyBerkasRuanganGroup').style.display = isTidak ? 'flex' : 'none';
             document.getElementById('verifyBerkasRuangan').required = isTidak;
             document.getElementById('verifyBerkasItemsSection').style.display = (isLengkap || isTidak) ? 'block' : 'none';
@@ -2296,60 +2156,47 @@
                 payload.keteranganUmum = document.getElementById('verifyBerkasKeteranganUmum').value.trim();
                 payload.tanggalSetor = getTanggalSetorValue('verifyBerkasTanggalSetor', 'verifyBerkasBelumSetorCb');
             }
-            const btn = document.getElementById('btnVerifyBerkasSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            const btn = document.getElementById('btnVerifyBerkasSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkas", record: payload }) });
                 const json = await res.json();
                 if (json.success) {
-                    await loadDataWithFilter(true);
-                    closeVerifyBerkasModal();
+                    await loadDataWithFilter(true); closeVerifyBerkasModal();
                     showAlert(status === 'Lengkap' ? '✅ Verifikasi Berkas (Lengkap) berhasil!' : '✅ Verifikasi Berkas (Tidak Lengkap) — PR Ruangan dibuat.', 'success');
                 } else showAlert('❌ ' + (json.error || 'Gagal verifikasi berkas'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== MASSAL ====================
         function openVerifBerkasMassal() {
             if (selectedRows.size === 0) { showAlert('❌ Pilih minimal 1 baris dulu (checkbox di kolom paling kiri).', 'error'); return; }
             document.getElementById('verifyBerkasMassalInfo').innerHTML = `<strong>${selectedRows.size}</strong> baris terpilih akan diverifikasi berkas.`;
-            document.getElementById('massalStatus').value = '';
-            document.getElementById('massalTgl').value = nowLocalISO();
-            document.getElementById('massalPetugas').value = '';
-            document.getElementById('massalRuangan').value = '';
-            toggleMassalFields();
-            document.getElementById('verifyBerkasMassalModal').classList.add('show');
+            document.getElementById('massalStatus').value = ''; document.getElementById('massalTgl').value = nowLocalISO();
+            document.getElementById('massalPetugas').value = ''; document.getElementById('massalRuangan').value = '';
+            toggleMassalFields(); document.getElementById('verifyBerkasMassalModal').classList.add('show');
         }
         function closeVerifBerkasMassal() { document.getElementById('verifyBerkasMassalModal').classList.remove('show'); }
         function toggleMassalFields() {
-            const status = document.getElementById('massalStatus').value;
-            const isLengkap = status === 'Lengkap';
-            const isTidak = status === 'Tidak Lengkap';
+            const status = document.getElementById('massalStatus').value; const isLengkap = status === 'Lengkap'; const isTidak = status === 'Tidak Lengkap';
             document.getElementById('massalTglGroup').style.display = isLengkap ? 'flex' : 'none';
             document.getElementById('massalPetugasGroup').style.display = isLengkap ? 'flex' : 'none';
-            document.getElementById('massalTgl').required = isLengkap;
-            document.getElementById('massalPetugas').required = isLengkap;
+            document.getElementById('massalTgl').required = isLengkap; document.getElementById('massalPetugas').required = isLengkap;
             document.getElementById('massalRuanganGroup').style.display = isTidak ? 'flex' : 'none';
             document.getElementById('massalRuangan').required = isTidak;
         }
         document.getElementById('massalStatus').addEventListener('change', toggleMassalFields);
         document.getElementById('verifyBerkasMassalForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const status = document.getElementById('massalStatus').value;
-            const records = [];
+            const status = document.getElementById('massalStatus').value; const records = [];
             selectedRows.forEach(r => {
                 const rec = { rowIndex: r.rowIndex, sheetName: r.sheetName, tanggalPulang: r.tanggalPulang, statusBerkas: status };
                 if (status === 'Lengkap') { rec.tglVerifikasiBerkas = document.getElementById('massalTgl').value; rec.petugasVerifikasiBerkas = document.getElementById('massalPetugas').value; }
                 else if (status === 'Tidak Lengkap') { rec.tglPembuatanPR = nowLocalISO(); rec.ruanganPR = document.getElementById('massalRuangan').value; }
                 records.push(rec);
             });
-            const btn = document.getElementById('btnMassalSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            const btn = document.getElementById('btnMassalSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "verifikasiBerkasMassal", records }) });
                 const json = await res.json();
@@ -2359,18 +2206,12 @@
             finally { btn.disabled = false; btn.innerHTML = orig; }
         });
 
-        // ==================== BUAT PR / KIRIM PR MASSAL ====================
         function openBuatPrModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang);
-            if (!row) return;
-            document.getElementById('buatPrRowIndex').value = rowIndex;
-            document.getElementById('buatPrSheetName').value = sheetName || '';
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
+            document.getElementById('buatPrRowIndex').value = rowIndex; document.getElementById('buatPrSheetName').value = sheetName || '';
             document.getElementById('buatPrTanggalPulang').value = row.tanggalPulang || tanggalPulang || '';
-            document.getElementById('buatPrInfoBox').innerHTML =
-                `Buat PR untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>` +
-                `Status berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong>`;
-            document.getElementById('buatPrStatusBerkas').value = '';
-            document.getElementById('buatPrRuangan').value = row.ruanganPR || row.ruangan || '';
+            document.getElementById('buatPrInfoBox').innerHTML = `Buat PR untuk <strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')})<br>Status berkas saat ini: <strong>${escapeHtml(row.statusBerkasSaatIni || row.statusBerkas || '-')}</strong>`;
+            document.getElementById('buatPrStatusBerkas').value = ''; document.getElementById('buatPrRuangan').value = row.ruanganPR || row.ruangan || '';
             document.getElementById('buatPrCatatanPR').value = row.catatanPR || '';
             renderItemForm('buatPrItems', row.items || {});
             document.getElementById('buatPrItemsSection').style.display = 'none';
@@ -2381,18 +2222,13 @@
             e.preventDefault();
             const status = document.getElementById('buatPrStatusBerkas').value;
             const payload = {
-                rowIndex: parseInt(document.getElementById('buatPrRowIndex').value),
-                sheetName: document.getElementById('buatPrSheetName').value,
-                tanggalPulang: document.getElementById('buatPrTanggalPulang').value,
-                statusBerkas: status,
-                ruanganPR: document.getElementById('buatPrRuangan').value,
-                catatanPR: document.getElementById('buatPrCatatanPR').value.trim()
+                rowIndex: parseInt(document.getElementById('buatPrRowIndex').value), sheetName: document.getElementById('buatPrSheetName').value,
+                tanggalPulang: document.getElementById('buatPrTanggalPulang').value, statusBerkas: status,
+                ruanganPR: document.getElementById('buatPrRuangan').value, catatanPR: document.getElementById('buatPrCatatanPR').value.trim()
             };
             if (status === 'Tidak Lengkap') { if (!validateItems('buatPrItems')) return; payload.items = collectItemsFromForm('buatPrItems'); }
-            const btn = document.getElementById('btnBuatPrSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+            const btn = document.getElementById('btnBuatPrSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "buatPR", record: payload }) });
                 const json = await res.json();
@@ -2407,21 +2243,16 @@
         function openBuatPrMassal() {
             if (selectedRows.size === 0) { showAlert('❌ Pilih minimal 1 baris dulu (checkbox di kolom paling kiri).', 'error'); return; }
             document.getElementById('buatPrMassalInfo').innerHTML = `<strong>${selectedRows.size}</strong> baris terpilih akan dibuatkan PR.`;
-            document.getElementById('massalPrStatus').value = '';
-            document.getElementById('massalPrRuangan').value = '';
+            document.getElementById('massalPrStatus').value = ''; document.getElementById('massalPrRuangan').value = '';
             document.getElementById('buatPrMassalModal').classList.add('show');
         }
         function closeBuatPrMassal() { document.getElementById('buatPrMassalModal').classList.remove('show'); }
         document.getElementById('buatPrMassalForm').addEventListener('submit', async function(e) {
             e.preventDefault();
-            const status = document.getElementById('massalPrStatus').value;
-            const ruangan = document.getElementById('massalPrRuangan').value;
-            const records = [];
-            selectedRows.forEach(r => { records.push({ rowIndex: r.rowIndex, sheetName: r.sheetName, tanggalPulang: r.tanggalPulang, statusBerkas: status, ruanganPR: ruangan }); });
-            const btn = document.getElementById('btnMassalPrSubmit');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            const status = document.getElementById('massalPrStatus').value; const ruangan = document.getElementById('massalPrRuangan').value;
+            const records = []; selectedRows.forEach(r => { records.push({ rowIndex: r.rowIndex, sheetName: r.sheetName, tanggalPulang: r.tanggalPulang, statusBerkas: status, ruanganPR: ruangan }); });
+            const btn = document.getElementById('btnMassalPrSubmit'), orig = btn.innerHTML;
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "buatPRMassal", records }) });
                 const json = await res.json();
@@ -2434,8 +2265,7 @@
         // ==================== RIWAYAT ====================
         let currentRiwayatCtx = null;
         function openRiwayatModal(rowIndex, sheetName, tanggalPulang) {
-            const row = findRow(rowIndex, sheetName, tanggalPulang);
-            if (!row) return;
+            const row = findRow(rowIndex, sheetName, tanggalPulang); if (!row) return;
             currentRiwayatCtx = { rowIndex, sheetName, tanggalPulang: row.tanggalPulang || tanggalPulang || '' };
             const riwayat = row.riwayatPR || [];
             let html = `<div class="modal-info"><strong>${escapeHtml(row.nama || '')}</strong> (RM: ${escapeHtml(row.noRm || '')}) — ${riwayat.length} riwayat PR</div>`;
@@ -2475,24 +2305,15 @@
                 else showAlert('❌ ' + (json.error || 'Gagal hapus riwayat'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
-
         async function cekRiwayatNoRm(noRm, silent) {
-            const rm = String(noRm || '').trim();
-            if (!rm) return;
-            if (riwayatCache.has(rm)) return riwayatCache.get(rm);
+            const rm = String(noRm || '').trim(); if (!rm) return; if (riwayatCache.has(rm)) return riwayatCache.get(rm);
             try {
                 const res = await fetchJSONP({ noRm: rm }, 'getRiwayatByNoRm');
                 if (res.success) {
-                    const data = res.data || [];
-                    riwayatCache.set(rm, data);
+                    const data = res.data || []; riwayatCache.set(rm, data);
                     if (!silent && data.length > 0) {
                         const hint = document.getElementById('rmRiwayatHint');
-                        if (hint) {
-                            hint.textContent = `🔔 No RM ini punya ${data.length} riwayat kunjungan (klik untuk lihat)`;
-                            hint.classList.add('show');
-                            hint.style.cursor = 'pointer';
-                            hint.onclick = () => openRiwayatKunjunganModal(rm);
-                        }
+                        if (hint) { hint.textContent = `🔔 No RM ini punya ${data.length} riwayat kunjungan (klik untuk lihat)`; hint.classList.add('show'); hint.style.cursor = 'pointer'; hint.onclick = () => openRiwayatKunjunganModal(rm); }
                     }
                     return data;
                 }
@@ -2500,24 +2321,13 @@
             return [];
         }
         function openRiwayatKunjunganModal(noRm) {
-            const rm = String(noRm || '').trim();
-            const data = riwayatCache.get(rm) || [];
+            const rm = String(noRm || '').trim(); const data = riwayatCache.get(rm) || [];
             let html = `<div class="modal-info"><strong>No RM: ${escapeHtml(rm)}</strong> — ${data.length} kunjungan</div>`;
             if (data.length === 0) html += `<div class="empty-state"><i class="fa-solid fa-inbox"></i>Belum ada riwayat kunjungan</div>`;
             else {
                 html += `<div style="overflow-x:auto;"><table class="riwayat-table"><thead><tr><th>No</th><th>Tgl Pulang</th><th>Nama</th><th>Ruangan</th><th>DPJP</th><th>Tgl Setor</th><th>Status Berkas</th><th>Verif PR</th><th>Verif Berkas</th></tr></thead><tbody>`;
                 data.forEach((r, idx) => {
-                    html += `<tr>
-                        <td class="cell-center">${idx + 1}</td>
-                        <td>${r.tanggalPulang ? formatDate(r.tanggalPulang) : '-'}</td>
-                        <td>${escapeHtml(r.nama || '-')}</td>
-                        <td>${escapeHtml(r.ruangan || '-')}</td>
-                        <td>${escapeHtml(r.dpjp || '-')}</td>
-                        <td>${r.tanggalSetor ? (String(r.tanggalSetor).toUpperCase() === 'BELUM SETOR' ? 'Belum Setor' : formatDateTime(r.tanggalSetor)) : '-'}</td>
-                        <td>${escapeHtml(r.statusBerkasSaatIni || r.statusBerkas || '-')}</td>
-                        <td>${escapeHtml(r.verifikasiPR || '-')}</td>
-                        <td>${escapeHtml(r.verifikasiBerkas || '-')}</td>
-                    </tr>`;
+                    html += `<tr><td class="cell-center">${idx+1}</td><td>${r.tanggalPulang ? formatDate(r.tanggalPulang) : '-'}</td><td>${escapeHtml(r.nama || '-')}</td><td>${escapeHtml(r.ruangan || '-')}</td><td>${escapeHtml(r.dpjp || '-')}</td><td>${r.tanggalSetor ? (String(r.tanggalSetor).toUpperCase() === 'BELUM SETOR' ? 'Belum Setor' : formatDateTime(r.tanggalSetor)) : '-'}</td><td>${escapeHtml(r.statusBerkasSaatIni || r.statusBerkas || '-')}</td><td>${escapeHtml(r.verifikasiPR || '-')}</td><td>${escapeHtml(r.verifikasiBerkas || '-')}</td></tr>`;
                 });
                 html += `</tbody></table></div>`;
             }
@@ -2526,25 +2336,15 @@
         }
         function closeRiwayatKunjunganModal() { document.getElementById('riwayatKunjunganModal').classList.remove('show'); }
 
-        // ==================== RM SUGGEST (Input Data Pasien) ====================
+        // ==================== RM SUGGEST ====================
         function buildRmSuggestList(query) {
-            const q = String(query || '').trim().toLowerCase();
-            if (!q) return [];
+            const q = String(query || '').trim().toLowerCase(); if (!q) return [];
             const map = new Map();
             allData.forEach(row => {
-                const rm = String(row.noRm || '').trim();
-                if (!rm) return;
-                const nama = String(row.nama || '').trim();
-                const ruang = String(row.ruangan || '').trim();
-                const dpjp = String(row.dpjp || '').trim();
-                const penjamin = String(row.penjamin || '').trim();
-                const tp = row.tanggalPulang || '';
+                const rm = String(row.noRm || '').trim(); if (!rm) return;
+                const nama = String(row.nama || '').trim(), ruang = String(row.ruangan || '').trim(), dpjp = String(row.dpjp || '').trim(), penjamin = String(row.penjamin || '').trim(), tp = row.tanggalPulang || '';
                 if (!map.has(rm)) map.set(rm, { rm, nama, ruangan: ruang, dpjp, penjamin, lastTanggal: tp, count: 1 });
-                else {
-                    const ex = map.get(rm);
-                    ex.count++;
-                    if (tp > (ex.lastTanggal || '')) { ex.lastTanggal = tp; ex.ruangan = ruang || ex.ruangan; ex.dpjp = dpjp || ex.dpjp; ex.penjamin = penjamin || ex.penjamin; ex.nama = nama || ex.nama; }
-                }
+                else { const ex = map.get(rm); ex.count++; if (tp > (ex.lastTanggal || '')) { ex.lastTanggal = tp; ex.ruangan = ruang || ex.ruangan; ex.dpjp = dpjp || ex.dpjp; ex.penjamin = penjamin || ex.penjamin; ex.nama = nama || ex.nama; } }
             });
             return Array.from(map.values()).filter(x => x.rm.toLowerCase().includes(q) || x.nama.toLowerCase().includes(q)).slice(0, 8);
         }
@@ -2552,51 +2352,32 @@
             const box = document.getElementById('rmSuggest');
             if (!list || list.length === 0) { box.classList.remove('show'); box.innerHTML = ''; return; }
             box.innerHTML = list.map((x, i) => `<div class="rm-suggest-item" onclick="pilihRmSuggest(${i})" data-idx="${i}"><strong>${escapeHtml(x.rm)}</strong> — ${escapeHtml(x.nama)}<div class="rm-sub">${escapeHtml(x.ruangan || '-')} • ${escapeHtml(x.dpjp || '-')} • ${x.count}x kunjungan</div></div>`).join('');
-            box.dataset.list = JSON.stringify(list);
-            box.classList.add('show');
+            box.dataset.list = JSON.stringify(list); box.classList.add('show');
         }
         function pilihRmSuggest(idx) {
-            const box = document.getElementById('rmSuggest');
-            let list = [];
+            const box = document.getElementById('rmSuggest'); let list = [];
             try { list = JSON.parse(box.dataset.list || '[]'); } catch (e) {}
-            const item = list[idx];
-            if (!item) return;
-            document.getElementById('noRm').value = item.rm;
-            document.getElementById('nama').value = item.nama || '';
+            const item = list[idx]; if (!item) return;
+            document.getElementById('noRm').value = item.rm; document.getElementById('nama').value = item.nama || '';
             if (item.penjamin) document.getElementById('penjamin').value = item.penjamin;
             if (item.ruangan) ruanganCombo.setValue(item.ruangan);
             if (item.dpjp) dpjpCombo.setValue(item.dpjp);
-            box.classList.remove('show');
-            cekRiwayatNoRm(item.rm, false);
+            box.classList.remove('show'); cekRiwayatNoRm(item.rm, false);
         }
         let rmDebounceTimer = null;
         document.getElementById('noRm').addEventListener('input', function() {
-            const rm = this.value.trim();
-            const hint = document.getElementById('rmRiwayatHint');
-            hint.classList.remove('show');
-            hint.onclick = null;
+            const rm = this.value.trim(); const hint = document.getElementById('rmRiwayatHint'); hint.classList.remove('show'); hint.onclick = null;
             if (rmDebounceTimer) clearTimeout(rmDebounceTimer);
             if (rm.length < 2) { showRmSuggest([]); return; }
-            const list = buildRmSuggestList(rm);
-            showRmSuggest(list);
+            showRmSuggest(buildRmSuggestList(rm));
             if (rm.length < 3) return;
             rmDebounceTimer = setTimeout(async () => {
                 const data = await cekRiwayatNoRm(rm, false);
-                if (data.length > 0) {
-                    hint.textContent = `🔔 No RM ini punya ${data.length} riwayat kunjungan (klik untuk lihat)`;
-                    hint.classList.add('show');
-                    hint.style.cursor = 'pointer';
-                    hint.onclick = () => openRiwayatKunjunganModal(rm);
-                }
+                if (data.length > 0) { hint.textContent = `🔔 No RM ini punya ${data.length} riwayat kunjungan (klik untuk lihat)`; hint.classList.add('show'); hint.style.cursor = 'pointer'; hint.onclick = () => openRiwayatKunjunganModal(rm); }
             }, 600);
         });
-        document.getElementById('noRm').addEventListener('focus', function() {
-            const rm = this.value.trim();
-            if (rm.length >= 2) showRmSuggest(buildRmSuggestList(rm));
-        });
-        document.addEventListener('click', e => {
-            if (!e.target.closest('#noRm') && !e.target.closest('#rmSuggest')) document.getElementById('rmSuggest').classList.remove('show');
-        });
+        document.getElementById('noRm').addEventListener('focus', function() { const rm = this.value.trim(); if (rm.length >= 2) showRmSuggest(buildRmSuggestList(rm)); });
+        document.addEventListener('click', e => { if (!e.target.closest('#noRm') && !e.target.closest('#rmSuggest')) document.getElementById('rmSuggest').classList.remove('show'); });
 
         // ==================== SUBMIT INPUT DATA PASIEN ====================
         document.getElementById('pasienForm').addEventListener('submit', async function(e) {
@@ -2608,42 +2389,30 @@
             if (!dpjpVal) { showAlert('❌ DPJP wajib dipilih dari daftar.', 'error'); return; }
             const items = collectItemsFromForm('formItems');
             const data = {
-                noRm: document.getElementById('noRm').value.trim(),
-                nama: document.getElementById('nama').value.trim(),
-                penjamin: document.getElementById('penjamin').value,
-                ruangan: ruanganVal,
-                dpjp: dpjpVal,
+                noRm: document.getElementById('noRm').value.trim(), nama: document.getElementById('nama').value.trim(),
+                penjamin: document.getElementById('penjamin').value, ruangan: ruanganVal, dpjp: dpjpVal,
                 tanggalPulang: document.getElementById('tanggalPulang').value,
                 tanggalSetor: getTanggalSetorValue('tanggalSetor', 'belumSetorCb'),
-                items,
-                keteranganUmum: document.getElementById('keteranganUmum').value.trim()
+                items, keteranganUmum: document.getElementById('keteranganUmum').value.trim()
             };
-            const btn = document.getElementById('btnSubmit');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+            const btn = document.getElementById('btnSubmit'); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
             try {
                 const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: "simpanDataPasien", record: data }) });
                 const json = await res.json();
                 if (json.success) {
                     await loadDataWithFilter(true);
-                    document.getElementById('pasienForm').reset();
-                    renderItemForm('formItems');
-                    ruanganCombo.setValue('');
-                    dpjpCombo.setValue('');
-                    document.getElementById('belumSetorCb').checked = false;
-                    document.getElementById('belumSetorLabel').classList.remove('checked');
-                    document.getElementById('tanggalSetor').disabled = false;
-                    document.getElementById('tanggalSetor').required = true;
-                    document.getElementById('rmRiwayatHint').classList.remove('show');
-                    riwayatCache.delete(data.noRm);
-                    showAlert('✅ Data berhasil disimpan!', 'success');
-                    closeInputDataOverlay();
+                    document.getElementById('pasienForm').reset(); renderItemForm('formItems');
+                    ruanganCombo.setValue(''); dpjpCombo.setValue('');
+                    document.getElementById('belumSetorCb').checked = false; document.getElementById('belumSetorLabel').classList.remove('checked');
+                    document.getElementById('tanggalSetor').disabled = false; document.getElementById('tanggalSetor').required = true;
+                    document.getElementById('rmRiwayatHint').classList.remove('show'); riwayatCache.delete(data.noRm);
+                    showAlert('✅ Data berhasil disimpan!', 'success'); closeInputDataOverlay();
                 } else showAlert('❌ ' + (json.error || 'Gagal menyimpan'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
             finally { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Simpan Data'; }
         });
 
-        // ==================== EXPORT EXCEL ====================
+        // ==================== EXPORT ====================
         function exportExcel() {
             if (!sortedData.length) { showAlert('❌ Tidak ada data.', 'error'); return; }
             const headers = ['No','No RM','Nama Pasien','Penjamin','Ruangan','DPJP','Tanggal Pasien Pulang','Tanggal Setor DRM'];
@@ -2651,36 +2420,22 @@
             headers.push('Keterangan','Status Berkas','Status Berkas Saat Ini','Lama Waktu Penyetoran','Tgl Pembuatan PR','Ruangan PR','Catatan PR','Tgl Dikerjakan','Lama Waktu Mengerjakan PR','Petugas Mengerjakan','Keterangan PR','Verifikasi PR','Verifikasi Berkas','Tgl Verifikasi','Petugas Verifikasi');
             const rows = [headers];
             sortedData.forEach((row, idx) => {
-                const r = [idx + 1, row.noRm || '', row.nama || '', row.penjamin || '', row.ruangan || '', row.dpjp || '', row.tanggalPulang ? formatDate(row.tanggalPulang) : '', row.tanggalSetor ? (String(row.tanggalSetor).toUpperCase() === 'BELUM SETOR' ? 'BELUM SETOR' : formatDateTime(row.tanggalSetor)) : ''];
-                ITEM_DEFS.forEach(def => {
-                    const val = row.items && row.items[def.key] ? row.items[def.key] : {};
-                    const tipe = (val.tipe || '').toUpperCase();
-                    r.push(tipe === 'TL' ? 'TL' : '', tipe === 'L' ? 'L' : '', val.keterangan || '');
-                });
-                const lamaSetor = hitungLamaPenyetoran(row);
-                const lamaKerja = hitungLamaMengerjakanPR(row);
-                r.push(row.keteranganUmum || '', row.statusBerkas || '', row.statusBerkasSaatIni || '', lamaSetor.teks || '', row.tglPembuatanPR ? formatDateTime(row.tglPembuatanPR) : '', row.ruanganPR || '', row.catatanPR || '', row.tglDikerjakan ? formatDateTime(row.tglDikerjakan) : '', lamaKerja.teks || '', row.petugasMengerjakan || '', row.keteranganPR || '', row.verifikasiPR || '', row.verifikasiBerkas || '', row.tglVerifikasi ? formatDateTime(row.tglVerifikasi) : '', row.petugasVerifikasi || '');
+                const r = [idx+1, row.noRm||'', row.nama||'', row.penjamin||'', row.ruangan||'', row.dpjp||'', row.tanggalPulang?formatDate(row.tanggalPulang):'', row.tanggalSetor?(String(row.tanggalSetor).toUpperCase()==='BELUM SETOR'?'BELUM SETOR':formatDateTime(row.tanggalSetor)):''];
+                ITEM_DEFS.forEach(def => { const val = row.items && row.items[def.key]?row.items[def.key]:{}; const tipe=(val.tipe||'').toUpperCase(); r.push(tipe==='TL'?'TL':'', tipe==='L'?'L':'', val.keterangan||''); });
+                const lamaSetor = hitungLamaPenyetoran(row), lamaKerja = hitungLamaMengerjakanPR(row);
+                r.push(row.keteranganUmum||'', row.statusBerkas||'', row.statusBerkasSaatIni||'', lamaSetor.teks||'', row.tglPembuatanPR?formatDateTime(row.tglPembuatanPR):'', row.ruanganPR||'', row.catatanPR||'', row.tglDikerjakan?formatDateTime(row.tglDikerjakan):'', lamaKerja.teks||'', row.petugasMengerjakan||'', row.keteranganPR||'', row.verifikasiPR||'', row.verifikasiBerkas||'', row.tglVerifikasi?formatDateTime(row.tglVerifikasi):'', row.petugasVerifikasi||'');
                 rows.push(r);
             });
-            const ws = XLSX.utils.aoa_to_sheet(rows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, 'Data Resume');
-            const now = new Date();
-            XLSX.writeFile(wb, `data-resume-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.xlsx`);
+            const ws = XLSX.utils.aoa_to_sheet(rows), wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Data Resume');
+            const now = new Date(); XLSX.writeFile(wb, `data-resume-${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}.xlsx`);
             showAlert('✅ Export Excel berhasil.', 'success');
         }
 
-        // ==================== INPUT DATA PASIEN OVERLAY ====================
-        function openInputDataOverlay() {
-            document.getElementById('inputDataOverlay').classList.add('show');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeInputDataOverlay() {
-            document.getElementById('inputDataOverlay').classList.remove('show');
-            document.body.style.overflow = '';
-        }
+        // ==================== OVERLAY INPUT DATA ====================
+        function openInputDataOverlay() { document.getElementById('inputDataOverlay').classList.add('show'); document.body.style.overflow = 'hidden'; }
+        function closeInputDataOverlay() { document.getElementById('inputDataOverlay').classList.remove('show'); document.body.style.overflow = ''; }
 
-        // ==================== BATCH EMBED (collapsible card) ====================
+        // ==================== BATCH EMBED ====================
         let batchInitialized = false;
         let batchRows = [], batchNextRowId = 1, batchLastDraftCount = 0;
         let batchAutosaveTimer = null, batchAutosaveBusy = false, batchCurrentPage = 1, batchPageSize = 25;
@@ -2690,18 +2445,13 @@
         let batchAdaKirim = false;
 
         const BATCH_ITEM_DEFS = ITEM_DEFS;
-        const BATCH_PENJAMIN_LIST = DEFAULT_PENJAMIN.slice();
-        const BATCH_RUANGAN_LIST = DEFAULT_RUANGAN.slice();
-        const BATCH_DPJP_LIST = DEFAULT_DPJP.slice();
         const BATCH_COL_WIDTHS = { chk:42, num:38, act:84, noRm:110, nama:180, ruangan:125, penjamin:130, dpjp:190, tgl:130, setor:175, ket:140, itemKel:140, itemKet:150, status:120 };
-        const BATCH_STK_OFFSET = { chk: 0, num: 42, act: 80, noRm: 164, nama: 274, ruangan: 42 + 38 + 84 + 110 + 180 };
+        const BATCH_STK_OFFSET = { chk: 0, num: 42, act: 80, noRm: 164, nama: 274, ruangan: 454 };
 
         function showBatchAlert(msg, type = 'success') {
             const el = document.getElementById('batchAlertBox');
             if (!el) { showAlert(msg, type); return; }
-            el.textContent = msg;
-            el.className = `alert alert-${type}`;
-            el.style.display = 'block';
+            el.textContent = msg; el.className = `alert alert-${type}`; el.style.display = 'block';
             if (batchAlertTimer) clearTimeout(batchAlertTimer);
             batchAlertTimer = setTimeout(() => el.style.display = 'none', 6000);
         }
@@ -2719,6 +2469,7 @@
                     <div class="spacer"></div>
                     <button class="btn btn-outline btn-sm" id="bBtnBatalPilih" onclick="bClearSelection()" style="display:none;"><i class="fa-solid fa-xmark"></i> Batal Pilih (<span id="bSelectedCount">0</span>)</button>
                     <button class="btn btn-outline btn-sm" onclick="bSelectAllVisible()"><i class="fa-solid fa-check-double"></i> Pilih Semua Tampil</button>
+                    <button class="btn btn-danger btn-sm" id="bBtnHapusSemua" onclick="bHapusSemuaTerpilih()" style="display:none;"><i class="fa-solid fa-trash-can"></i> Hapus Semua Terpilih (<span id="bSelectedCountHapus">0</span>)</button>
                 </div>
                 <div class="action-bar">
                     <div class="action-info"><i class="fa-solid fa-circle-info"></i> Aksi utama: simpan draft atau kirim baris ke Data Resume.</div>
@@ -2737,8 +2488,7 @@
                     <div class="left">
                         <span>Tampilkan</span>
                         <select id="bPageSize" onchange="bChangePageSize()"><option value="10">10</option><option value="25" selected>25</option><option value="50">50</option><option value="all">Semua</option></select>
-                        <span>entri</span>
-                        <span id="bPaginationInfo" style="margin-left:10px; color:#64748b;"></span>
+                        <span>entri</span><span id="bPaginationInfo" style="margin-left:10px; color:#64748b;"></span>
                     </div>
                     <div class="right" id="bPaginationControls"></div>
                 </div>
@@ -2754,8 +2504,7 @@
         function bHideSpinner() { const sp = document.getElementById('tableSpinner'); if(sp) sp.classList.remove('show'); }
 
         function bCreateEmptyRow() {
-            const items = {};
-            BATCH_ITEM_DEFS.forEach(def => { items[def.key] = { tipe: '', keterangan: '' }; });
+            const items = {}; BATCH_ITEM_DEFS.forEach(def => { items[def.key] = { tipe: '', keterangan: '' }; });
             return { id: batchNextRowId++, serverId: '', rowIndexServer: undefined, noRm:'', nama:'', ruangan:'', penjamin:'', dpjp:'', tanggalPulang:'', tanggalSetor:'', belumSetor:false, keteranganUmum:'', items, status:'idle', errorMsg:'', checked:false, dirty:true };
         }
         function bAddRow() { batchRows.push(bCreateEmptyRow()); bRenderBody(); bApplyRowFilter(); bScheduleAutosave(); }
@@ -2772,22 +2521,38 @@
             const idx = batchRows.findIndex(r=>r.id===id); if (idx<0) return;
             const copy = JSON.parse(JSON.stringify(batchRows[idx]));
             copy.id = batchNextRowId++; copy.serverId=''; copy.rowIndexServer=undefined; copy.status='idle'; copy.errorMsg=''; copy.checked=false; copy.dirty=true;
-            batchRows.splice(idx+1, 0, copy);
-            bRenderBody(); bApplyRowFilter(); bScheduleAutosave();
+            batchRows.splice(idx+1, 0, copy); bRenderBody(); bApplyRowFilter(); bScheduleAutosave();
         }
         function bClearAllRows() {
             if (batchRows.length===0) return;
             if (!confirm(`Kosongkan semua ${batchRows.length} baris dari tampilan? (Draft di server tidak ikut terhapus.)`)) return;
             batchRows = []; bRenderBody(); bApplyRowFilter();
         }
+        async function bHapusSemuaTerpilih() {
+            const targets = batchRows.filter(r=>r.checked);
+            if (targets.length === 0) { showBatchAlert('❌ Pilih minimal 1 baris dulu.', 'error'); return; }
+            if (!confirm(`Hapus ${targets.length} baris terpilih dari tampilan${targets.some(t=>t.serverId)?' dan dari draft server':''}?`)) return;
+            const idsToDelete = targets.map(t=>t.serverId).filter(Boolean);
+            const idSet = new Set(targets.map(t=>t.id));
+            batchRows = batchRows.filter(r=>!idSet.has(r.id));
+            bRenderBody(); bApplyRowFilter(); bUpdateSelectionUI();
+            if (idsToDelete.length > 0) {
+                try {
+                    await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:"hapusBatchDraftMassal", record:{ ids: idsToDelete } }) });
+                } catch (e) {}
+                bRefreshDraftCount();
+            }
+            showBatchAlert(`✅ ${targets.length} baris terpilih dihapus.`, 'success');
+        }
         function bUpdateSelectionUI() {
             const c = batchRows.filter(r=>r.checked).length;
             const btn = document.getElementById('bBtnBatalPilih');
+            const btnHapus = document.getElementById('bBtnHapusSemua');
             if (btn) { if (c>0) { btn.style.display='inline-flex'; document.getElementById('bSelectedCount').textContent=c; } else btn.style.display='none'; }
+            if (btnHapus) { if (c>0) { btnHapus.style.display='inline-flex'; document.getElementById('bSelectedCountHapus').textContent=c; } else btnHapus.style.display='none'; }
         }
         function bGetVisibleRows() {
-            const rf = document.getElementById('bFilterRuangan').value;
-            const hari = document.getElementById('bFilterHari').value;
+            const rf = document.getElementById('bFilterRuangan').value; const hari = document.getElementById('bFilterHari').value;
             return batchRows.filter(row => {
                 if (rf !== 'all' && (row.ruangan||'').trim().toLowerCase() !== rf.toLowerCase()) return false;
                 if (hari && (row.tanggalPulang||'') !== hari) return false;
@@ -2795,23 +2560,17 @@
             });
         }
         function bGetCurrentPageRows() {
-            const visible = bGetVisibleRows();
-            const isAll = batchPageSize === 'all';
-            const size = isAll ? visible.length : parseInt(batchPageSize) || 25;
+            const visible = bGetVisibleRows(); const isAll = batchPageSize === 'all'; const size = isAll ? visible.length : parseInt(batchPageSize) || 25;
             const totalPages = isAll ? 1 : Math.max(1, Math.ceil(visible.length / size));
             if (batchCurrentPage > totalPages) batchCurrentPage = totalPages;
             const startIdx = isAll ? 0 : (batchCurrentPage - 1) * size;
             return { visible, pageRows: visible.slice(startIdx, startIdx+size), startIdx, isAll, size, totalPages };
         }
         function bRenderPagination() {
-            const total = bGetVisibleRows().length;
-            const isAll = batchPageSize === 'all';
-            const size = isAll ? total : parseInt(batchPageSize) || 25;
+            const total = bGetVisibleRows().length; const isAll = batchPageSize === 'all'; const size = isAll ? total : parseInt(batchPageSize) || 25;
             const totalPages = isAll ? 1 : Math.max(1, Math.ceil(total / size));
-            if (batchCurrentPage > totalPages) batchCurrentPage = totalPages;
-            if (batchCurrentPage < 1) batchCurrentPage = 1;
-            const start = isAll ? 0 : (batchCurrentPage - 1) * size;
-            const end = isAll ? total : Math.min(total, start + size);
+            if (batchCurrentPage > totalPages) batchCurrentPage = totalPages; if (batchCurrentPage < 1) batchCurrentPage = 1;
+            const start = isAll ? 0 : (batchCurrentPage - 1) * size; const end = isAll ? total : Math.min(total, start + size);
             document.getElementById('bPaginationInfo').textContent = total>0 ? `(${start+1}–${end} dari ${total} baris)` : '(tidak ada baris)';
             const ctrl = document.getElementById('bPaginationControls'); ctrl.innerHTML = '';
             if (isAll || totalPages <= 1) { const info=document.createElement('span'); info.className='page-info'; info.textContent=isAll?'Semua':'Hal 1 / 1'; ctrl.appendChild(info); return; }
@@ -2842,22 +2601,17 @@
                 <th rowspan="2" class="bstk-4" style="left:${off.noRm}px;">NO RM</th>
                 <th rowspan="2" class="bstk-5" style="left:${off.nama}px;">NAMA PASIEN</th>
                 <th rowspan="2" class="bstk-6" style="left:${off.ruangan}px;">RUANGAN</th>
-                <th rowspan="2">PENJAMIN</th>
-                <th rowspan="2">DPJP</th>
-                <th rowspan="2">TGL PULANG</th>
-                <th rowspan="2">TGL &amp; JAM SETOR DRM</th>
-                <th rowspan="2">KETERANGAN UMUM</th>`;
+                <th rowspan="2">PENJAMIN</th><th rowspan="2">DPJP</th>
+                <th rowspan="2">TGL PULANG</th><th rowspan="2">TGL &amp; JAM SETOR DRM</th><th rowspan="2">KETERANGAN UMUM</th>`;
             BATCH_ITEM_DEFS.forEach(def => { r1 += `<th colspan="2" class="item-parent">${def.label.toUpperCase()}</th>`; });
             r1 += `<th rowspan="2">STATUS</th></tr>`;
-            let r2 = `<tr>`;
-            BATCH_ITEM_DEFS.forEach(() => { r2 += `<th class="item-child">KELENGKAPAN</th><th class="item-child">KETERANGAN</th>`; });
-            r2 += `</tr>`;
+            let r2 = `<tr>`; BATCH_ITEM_DEFS.forEach(() => { r2 += `<th class="item-child">KELENGKAPAN</th><th class="item-child">KETERANGAN</th>`; }); r2 += `</tr>`;
             document.getElementById('batchHead').innerHTML = r1 + r2;
         }
+
         function bRenderBody() {
             bCloseActivePortals();
-            const tbody = document.getElementById('batchBody');
-            if (!tbody) return;
+            const tbody = document.getElementById('batchBody'); if (!tbody) return;
             const totalCols = 11 + BATCH_ITEM_DEFS.length * 2 + 1;
             const { pageRows, startIdx } = bGetCurrentPageRows();
             if (pageRows.length === 0) {
@@ -2866,18 +2620,14 @@
             }
             tbody.innerHTML = '';
             pageRows.forEach((row, idx) => {
-                const tr = document.createElement('tr');
-                tr.dataset.rowId = row.id;
+                const tr = document.createElement('tr'); tr.dataset.rowId = row.id;
                 const cls = [];
-                if (row.status==='invalid') cls.push('row-invalid');
-                if (row.status==='saved') cls.push('row-saved');
-                if (row.status==='saving') cls.push('row-saving');
-                if (row.checked) cls.push('row-checked');
+                if (row.status==='invalid') cls.push('row-invalid'); if (row.status==='saved') cls.push('row-saved');
+                if (row.status==='saving') cls.push('row-saving'); if (row.checked) cls.push('row-checked');
                 if (row.serverId && row.status!=='saved') cls.push('row-draft');
                 tr.className = cls.join(' ');
                 tr.innerHTML = bBuildRowHtml(row, startIdx+idx);
-                tbody.appendChild(tr);
-                bBindRowEvents(tr, row);
+                tbody.appendChild(tr); bBindRowEvents(tr, row);
             });
             bUpdateHeadCheckAll();
         }
@@ -2886,8 +2636,7 @@
             const { pageRows } = bGetCurrentPageRows();
             if (pageRows.length===0) { cb.checked=false; cb.indeterminate=false; return; }
             const checkedCount = pageRows.filter(r=>r.checked).length;
-            cb.checked = checkedCount===pageRows.length;
-            cb.indeterminate = checkedCount>0 && checkedCount<pageRows.length;
+            cb.checked = checkedCount===pageRows.length; cb.indeterminate = checkedCount>0 && checkedCount<pageRows.length;
         }
         function bToggleCheckAll(checked) { bGetCurrentPageRows().pageRows.forEach(r=>{r.checked=checked;}); bRenderBody(); bUpdateSelectionUI(); }
         function bToggleRowCheck(id, checked) {
@@ -2900,20 +2649,20 @@
 
         function bBuildRowHtml(row, globalIdx) {
             const no = globalIdx + 1; const off = BATCH_STK_OFFSET; const disabled = row.status === 'saved' ? 'disabled' : '';
+            let actionMenu = `
+                <button class="btn btn-ghost btn-sm" title="Duplikat" onclick="bDuplicateRow(${row.id})" ${disabled}><i class="fa-solid fa-copy"></i> Duplikat</button>
+                <button class="btn btn-purple btn-sm" title="Simpan Draft" onclick="bSaveDraftSingle(${row.id})" ${disabled}><i class="fa-solid fa-floppy-disk"></i> Simpan Draft</button>
+                <button class="btn btn-success btn-sm" title="Kirim ke Resume" onclick="bKirimSingle(${row.id})" ${disabled}><i class="fa-solid fa-cloud-arrow-up"></i> Kirim ke Resume</button>
+                <button class="btn btn-danger btn-sm" title="Hapus" onclick="bRemoveRow(${row.id})" ${disabled}><i class="fa-solid fa-trash"></i> Hapus</button>`;
             let html = `<td class="row-chk-cell bstk-1" style="left:${off.chk}px;"><input type="checkbox" class="row-chk" ${row.checked?'checked':''} onchange="bToggleRowCheck(${row.id}, this.checked)"></td>
                 <td class="row-num bstk-2" style="left:${off.num}px;">${no}</td>
-                <td class="row-act bstk-3" style="left:${off.act}px;">
-                    <button class="btn btn-ghost btn-sm" title="Duplikat" onclick="bDuplicateRow(${row.id})" ${disabled}><i class="fa-solid fa-copy"></i></button>
-                    <button class="btn btn-danger btn-sm" title="Hapus" onclick="bRemoveRow(${row.id})" ${disabled}><i class="fa-solid fa-trash"></i></button>
-                    <div style="margin-top:2px;">
-                        <button class="btn btn-purple btn-sm" title="Simpan Draft" onclick="bSaveDraftSingle(${row.id})" ${disabled}><i class="fa-solid fa-floppy-disk"></i></button>
-                        <button class="btn btn-success btn-sm" title="Kirim ke Resume" onclick="bKirimSingle(${row.id})" ${disabled}><i class="fa-solid fa-cloud-arrow-up"></i></button>
-                    </div>
-                </td>
+                <td class="row-act bstk-3" style="left:${off.act}px;"><div class="action-dropdown">
+                    <button class="action-btn" data-action-menu='${escapeHtml(actionMenu)}' onclick="toggleActionDropdown(this)">Aksi <i class="fas fa-caret-down"></i></button>
+                </div></td>
                 <td class="bstk-4" style="left:${off.noRm}px;"><input class="cell-input cell-noRm" data-field="noRm" value="${escapeHtml(row.noRm)}" placeholder="No RM" autocomplete="off" ${disabled}></td>
                 <td class="bstk-5" style="left:${off.nama}px;"><input class="cell-input" data-field="nama" value="${escapeHtml(row.nama)}" placeholder="Nama pasien" ${disabled}></td>
                 <td class="bstk-6" style="left:${off.ruangan}px;"><div class="combo-inline"><input class="cell-input" data-field="ruangan" value="${escapeHtml(row.ruangan)}" placeholder="Ruangan" autocomplete="off" ${disabled}><i class="fa-solid fa-caret-down combo-arrow"></i></div></td>
-                <td><select class="cell-input" data-field="penjamin" ${disabled}><option value="">--</option>${BATCH_PENJAMIN_LIST.map(p=>`<option value="${escapeHtml(p)}" ${row.penjamin===p?'selected':''}>${escapeHtml(p)}</option>`).join('')}</select></td>
+                <td><select class="cell-input" data-field="penjamin" ${disabled}><option value="">--</option>${PENJAMIN_LIST.map(p=>`<option value="${escapeHtml(p)}" ${row.penjamin===p?'selected':''}>${escapeHtml(p)}</option>`).join('')}</select></td>
                 <td><div class="combo-inline"><input class="cell-input" data-field="dpjp" value="${escapeHtml(row.dpjp)}" placeholder="DPJP" autocomplete="off" ${disabled}><i class="fa-solid fa-caret-down combo-arrow"></i></div></td>
                 <td><input class="cell-input" type="date" data-field="tanggalPulang" value="${escapeHtml(row.tanggalPulang)}" ${disabled}></td>
                 <td><div class="setor-cell"><input class="cell-input" type="datetime-local" data-field="tanggalSetor" value="${escapeHtml(row.tanggalSetor)}" ${row.belumSetor?'disabled':''} ${disabled}><input type="checkbox" class="belum-cb" data-field="belumSetor" ${row.belumSetor?'checked':''} ${disabled}><label class="belum-lbl ${row.belumSetor?'on':''}">BELUM</label></div></td>
@@ -2961,43 +2710,35 @@
                     if (r.checked) {
                         row.items[key].tipe = tipe === 'K' ? '' : tipe;
                         const sel = tr.querySelector(`select[data-item="${key}"][data-ket="1"]`);
-                        if (tipe==='L') sel.value='SUDAH LENGKAP';
-                        else if (tipe==='K') sel.value=def.defaultKosong;
+                        if (tipe==='L') sel.value='SUDAH LENGKAP'; else if (tipe==='K') sel.value=def.defaultKosong;
                         else if (tipe==='TL') { if (sel.value==='SUDAH LENGKAP' || sel.value===def.defaultKosong) sel.value=''; }
-                        row.items[key].keterangan = sel.value;
-                        row.status='idle'; row.dirty=true; bUpdateRowStatus(tr, row); bScheduleAutosave();
+                        row.items[key].keterangan = sel.value; row.status='idle'; row.dirty=true;
+                        bUpdateRowStatus(tr, row); bScheduleAutosave();
                     }
                 });
             });
             tr.querySelectorAll('select[data-item][data-ket="1"]').forEach(sel => {
-                sel.addEventListener('change', () => {
-                    const key = sel.dataset.item; row.items[key].keterangan = sel.value;
-                    row.status='idle'; row.dirty=true; bUpdateRowStatus(tr, row); bScheduleAutosave();
-                });
+                sel.addEventListener('change', () => { const key = sel.dataset.item; row.items[key].keterangan = sel.value; row.status='idle'; row.dirty=true; bUpdateRowStatus(tr, row); bScheduleAutosave(); });
             });
             const rmInput = tr.querySelector('.cell-noRm');
             if (rmInput && !rmInput.disabled) {
                 let debounce;
                 rmInput.addEventListener('input', () => {
                     row.noRm = rmInput.value; row.status='idle'; row.dirty=true;
-                    clearTimeout(debounce);
-                    const q = rmInput.value.trim();
+                    clearTimeout(debounce); const q = rmInput.value.trim();
                     if (q.length < 2) { bCloseRmPortal(); return; }
-                    debounce = setTimeout(() => bShowRmSuggest(row, rmInput, q), 220);
-                    bScheduleAutosave();
+                    debounce = setTimeout(() => bShowRmSuggest(row, rmInput, q), 220); bScheduleAutosave();
                 });
                 rmInput.addEventListener('blur', () => { setTimeout(() => { if (batchActiveRmPortal && batchActiveRmPortal.rowId===row.id) bCloseRmPortal(); }, 180); });
             }
-            bBindInlineCombo(tr, row, 'ruangan', BATCH_RUANGAN_LIST);
-            bBindInlineCombo(tr, row, 'dpjp', BATCH_DPJP_LIST);
+            bBindInlineCombo(tr, row, 'ruangan', RUANGAN_LIST);
+            bBindInlineCombo(tr, row, 'dpjp', DPJP_LIST);
         }
 
-        // ==================== PORTAL DROPDOWN BATCH ====================
+        // ==================== PORTAL BATCH ====================
         function bPositionPortal(el, anchor) {
             const rect = anchor.getBoundingClientRect();
-            el.style.left = rect.left + 'px';
-            el.style.top = (rect.bottom + 2) + 'px';
-            el.style.width = Math.max(rect.width, 200) + 'px';
+            el.style.left = rect.left + 'px'; el.style.top = (rect.bottom + 2) + 'px'; el.style.width = Math.max(rect.width, 200) + 'px';
         }
         function bCloseActivePortals() {
             const cp = document.getElementById('comboPortal'); const rp = document.getElementById('rmSuggestPortal');
@@ -3017,8 +2758,7 @@
                 batchActiveComboPortal = { field, rowId: row.id, inputEl: inp };
                 portal.querySelectorAll('.combo-item').forEach(el => {
                     el.onmousedown = ev => {
-                        ev.preventDefault();
-                        inp.value = el.dataset.val; row[field] = el.dataset.val;
+                        ev.preventDefault(); inp.value = el.dataset.val; row[field] = el.dataset.val;
                         portal.classList.remove('show'); batchActiveComboPortal = null;
                         row.status='idle'; row.dirty=true; bUpdateRowStatus(tr, row); bScheduleAutosave();
                     };
@@ -3029,29 +2769,20 @@
             inp.addEventListener('blur', () => { setTimeout(() => { if (batchActiveComboPortal && batchActiveComboPortal.inputEl===inp) bCloseActivePortals(); }, 180); });
         }
         function bShowRmSuggest(row, input, query) {
-            const portal = document.getElementById('rmSuggestPortal');
-            const q = query.toLowerCase();
-            const map = new Map();
+            const portal = document.getElementById('rmSuggestPortal'); const q = query.toLowerCase(); const map = new Map();
             allData.forEach(r => {
                 const rm = String(r.noRm||'').trim(); if (!rm) return;
                 if (!map.has(rm)) map.set(rm, { rm, nama: r.nama||'', penjamin: r.penjamin||'', ruangan: r.ruangan||'', dpjp: r.dpjp||'', count: 1, lastTgl: r.tanggalPulang||'' });
-                else {
-                    const ex = map.get(rm); ex.count++;
-                    if ((r.tanggalPulang||'') > (ex.lastTgl||'')) { ex.lastTgl = r.tanggalPulang||''; ex.nama=r.nama||ex.nama; ex.penjamin=r.penjamin||ex.penjamin; ex.ruangan=r.ruangan||ex.ruangan; ex.dpjp=r.dpjp||ex.dpjp; }
-                }
+                else { const ex = map.get(rm); ex.count++; if ((r.tanggalPulang||'') > (ex.lastTgl||'')) { ex.lastTgl = r.tanggalPulang||''; ex.nama=r.nama||ex.nama; ex.penjamin=r.penjamin||ex.penjamin; ex.ruangan=r.ruangan||ex.ruangan; ex.dpjp=r.dpjp||ex.dpjp; } }
             });
             const list = Array.from(map.values()).filter(x => x.rm.toLowerCase().includes(q) || x.nama.toLowerCase().includes(q)).slice(0,8);
             if (list.length===0) { bCloseRmPortal(); return; }
             portal.innerHTML = list.map((x,i) => `<div class="rm-suggest-item" data-idx="${i}"><strong>${escapeHtml(x.rm)}</strong> — ${escapeHtml(x.nama)}<div class="sub">${escapeHtml(x.ruangan||'-')} • ${escapeHtml(x.dpjp||'-')} • ${x.count}x kunjungan</div></div>`).join('');
-            bPositionPortal(portal, input); portal.classList.add('show');
-            batchActiveRmPortal = { rowId: row.id, inputEl: input };
+            bPositionPortal(portal, input); portal.classList.add('show'); batchActiveRmPortal = { rowId: row.id, inputEl: input };
             portal.querySelectorAll('.rm-suggest-item').forEach(el => {
                 el.onmousedown = ev => {
-                    ev.preventDefault();
-                    const item = list[parseInt(el.dataset.idx)]; if (!item) return;
-                    input.value = item.rm;
-                    row.noRm = item.rm; row.nama = item.nama; row.penjamin = item.penjamin; row.ruangan = item.ruangan; row.dpjp = item.dpjp;
-                    bCloseRmPortal();
+                    ev.preventDefault(); const item = list[parseInt(el.dataset.idx)]; if (!item) return;
+                    input.value = item.rm; row.noRm = item.rm; row.nama = item.nama; row.penjamin = item.penjamin; row.ruangan = item.ruangan; row.dpjp = item.dpjp; bCloseRmPortal();
                     const tr = input.closest('tr');
                     const namaInp = tr.querySelector('input[data-field="nama"]'); if (namaInp) namaInp.value = item.nama;
                     const penSel = tr.querySelector('select[data-field="penjamin"]'); if (penSel) penSel.value = item.penjamin;
@@ -3062,16 +2793,16 @@
             });
         }
 
-        // ==================== BATCH VALIDATION ====================
+        // ==================== VALIDASI BATCH ====================
         function bValidateRow(row) {
             const errs = [];
             if (!row.noRm.trim()) errs.push('No RM kosong');
             if (!row.nama.trim()) errs.push('Nama kosong');
             if (!row.penjamin) errs.push('Penjamin belum dipilih');
             if (!row.ruangan.trim()) errs.push('Ruangan kosong');
-            if (!BATCH_RUANGAN_LIST.some(r=>r.toLowerCase()===row.ruangan.trim().toLowerCase())) errs.push('Ruangan tidak ada di daftar');
+            if (!RUANGAN_LIST.some(r=>r.toLowerCase()===row.ruangan.trim().toLowerCase())) errs.push('Ruangan tidak ada di daftar');
             if (!row.dpjp.trim()) errs.push('DPJP kosong');
-            if (!BATCH_DPJP_LIST.some(d=>d.toLowerCase()===row.dpjp.trim().toLowerCase())) errs.push('DPJP tidak ada di daftar');
+            if (!DPJP_LIST.some(d=>d.toLowerCase()===row.dpjp.trim().toLowerCase())) errs.push('DPJP tidak ada di daftar');
             if (!row.tanggalPulang) errs.push('Tgl pulang kosong');
             if (!row.belumSetor && !row.tanggalSetor) errs.push('Tgl setor kosong / centang BELUM SETOR');
             for (const def of BATCH_ITEM_DEFS) {
@@ -3105,19 +2836,17 @@
         }
 
         function bBuildPayload(row) {
-            const items = {};
-            BATCH_ITEM_DEFS.forEach(def => { const it = row.items[def.key] || {}; items[def.key] = { tipe: (it.tipe||'').toUpperCase(), keterangan: (it.keterangan||'').trim() }; });
-            const rMatch = BATCH_RUANGAN_LIST.find(r=>r.toLowerCase()===row.ruangan.trim().toLowerCase());
-            const dMatch = BATCH_DPJP_LIST.find(d=>d.toLowerCase()===row.dpjp.trim().toLowerCase());
+            const items = {}; BATCH_ITEM_DEFS.forEach(def => { const it = row.items[def.key] || {}; items[def.key] = { tipe: (it.tipe||'').toUpperCase(), keterangan: (it.keterangan||'').trim() }; });
+            const rMatch = RUANGAN_LIST.find(r=>r.toLowerCase()===row.ruangan.trim().toLowerCase());
+            const dMatch = DPJP_LIST.find(d=>d.toLowerCase()===row.dpjp.trim().toLowerCase());
             const ts = row.belumSetor ? 'BELUM SETOR' : row.tanggalSetor;
             return { id: row.serverId || '', noRm: row.noRm.trim(), nama: row.nama.trim(), penjamin: row.penjamin, ruangan: rMatch || row.ruangan.trim(), dpjp: dMatch || row.dpjp.trim(), tanggalPulang: row.tanggalPulang, tanggalSetor: ts, items, keteranganUmum: row.keteranganUmum.trim() };
         }
 
-        // ==================== BATCH AUTOSAVE & SYNC ====================
+        // ==================== AUTOSAVE & SYNC ====================
         function bShowAutosaveInd(state, text) {
             const el = document.getElementById('autosaveInd'); if (!el) return;
-            el.className = 'autosave-ind show ' + (state||'');
-            document.getElementById('autosaveText').textContent = text || '';
+            el.className = 'autosave-ind show ' + (state||''); document.getElementById('autosaveText').textContent = text || '';
             if (state==='saved' || state==='error') { clearTimeout(el._hideTimer); el._hideTimer = setTimeout(()=>el.classList.remove('show'), 3500); }
         }
         function bScheduleAutosave() { if (batchAutosaveTimer) clearTimeout(batchAutosaveTimer); batchAutosaveTimer = setTimeout(() => bAutoSaveDraft(), 2500); }
@@ -3139,20 +2868,12 @@
             try {
                 const res = await fetchJSONP({}, 'getBatchDraft');
                 if (res.success) {
-                    const drafts = res.data || [];
-                    batchLastDraftCount = drafts.length;
+                    const drafts = res.data || []; batchLastDraftCount = drafts.length;
                     const draftById = new Map(); drafts.forEach(d => draftById.set(String(d.id || '').trim(), d));
-                    batchRows.forEach(r => {
-                        if (r.serverId) { const d = draftById.get(String(r.serverId).trim()); if (d) { r.rowIndexServer = d.rowIndex; return; } }
-                    });
+                    batchRows.forEach(r => { if (r.serverId) { const d = draftById.get(String(r.serverId).trim()); if (d) { r.rowIndexServer = d.rowIndex; return; } } });
                     const keyOf = d => `${(d.noRm||'').trim().toLowerCase()}|${(d.nama||'').trim().toLowerCase()}`;
                     const usedIds = new Set(batchRows.map(r => String(r.serverId||'').trim()).filter(Boolean));
-                    batchRows.forEach(r => {
-                        if (r.serverId) return;
-                        const k = keyOf(r);
-                        const found = drafts.find(d => !usedIds.has(String(d.id||'').trim()) && keyOf(d) === k);
-                        if (found) { r.serverId = found.id; r.rowIndexServer = found.rowIndex; usedIds.add(String(found.id).trim()); }
-                    });
+                    batchRows.forEach(r => { if (r.serverId) return; const k = keyOf(r); const found = drafts.find(d => !usedIds.has(String(d.id||'').trim()) && keyOf(d) === k); if (found) { r.serverId = found.id; r.rowIndexServer = found.rowIndex; usedIds.add(String(found.id).trim()); } });
                 }
             } catch (e) {}
         }
@@ -3169,7 +2890,7 @@
             await bDoSaveDraft([row]);
         }
         async function bDoSaveDraft(targets) {
-            const btn = document.getElementById('bBtnSaveDraft'); const orig = btn.innerHTML;
+            const btn = document.getElementById('bBtnSaveDraft'), orig = btn.innerHTML;
             btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
             bShowSpinner('Simpan draft...'); targets.forEach(r=>r.status='saving'); bRenderBody();
             const records = targets.map(r=>bBuildPayload(r));
@@ -3182,6 +2903,7 @@
             finally { bHideSpinner(); btn.disabled=false; btn.innerHTML=orig; bRefreshDraftCount(); bUpdateSelectionUI(); }
         }
         async function bRefreshDraftCount() { try { const res = await fetchJSONP({}, 'getBatchDraft'); if (res.success) batchLastDraftCount = (res.data||[]).length; } catch (e) {} }
+
         async function bKirimKeResume() {
             if (batchRows.length===0) { showBatchAlert('❌ Belum ada baris.', 'error'); return; }
             const checked = batchRows.filter(r=>r.checked && r.status!=='saved');
@@ -3190,7 +2912,7 @@
             let anyInvalid = false;
             targets.forEach(row => { const errs = bValidateRow(row); if (errs.length>0) { anyInvalid=true; row.errorMsg=errs.join(', '); } });
             if (anyInvalid) { bRenderBody(); showBatchAlert('❌ Ada baris belum lengkap. Perbaiki dulu.', 'error'); return; }
-            if (!confirm(`Kirim ${targets.length} baris ke Data Resume?\n\nBaris yang sukses dikirim akan dihapus dari draft server.`)) return;
+            if (!confirm(`Kirim ${targets.length} baris ke Data Resume?\n\nBaris yang sukses dikirim akan dihapus dari tampilan & draft server.`)) return;
             await bDoKirim(targets);
         }
         async function bKirimSingle(rowId) {
@@ -3202,7 +2924,7 @@
             await bDoKirim([row]);
         }
         async function bDoKirim(targets) {
-            const btn = document.getElementById('bBtnKirim'); const orig = btn.innerHTML;
+            const btn = document.getElementById('bBtnKirim'), orig = btn.innerHTML;
             btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
             bShowSpinner('Kirim ke Resume...'); targets.forEach(r=>r.status='saving'); bRenderBody();
             const records = targets.map(r=>bBuildPayload(r));
@@ -3211,40 +2933,43 @@
                 const json = await res.json();
                 if (json.success) {
                     batchAdaKirim = true;
-                    targets.forEach(r=>{r.status='saved'; r.checked=false; r.dirty=false;});
-                    bRenderBody(); showBatchAlert(`✅ ${json.message||'Berhasil kirim.'}`, 'success');
-                    setTimeout(()=>bSyncDraftIdsOnly(), 1200);
+                    const idsKirim = targets.map(t => t.serverId).filter(Boolean);
+                    const idSet = new Set(targets.map(t => t.id));
+                    // Hapus baris yang sukses dari tampilan & draft server
+                    batchRows = batchRows.filter(r => !idSet.has(r.id));
+                    if (idsKirim.length > 0) {
+                        try { await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:"hapusBatchDraftMassal", record:{ ids: idsKirim } }) }); } catch (e) {}
+                    }
+                    bRenderBody(); bApplyRowFilter(); bUpdateSelectionUI();
+                    showBatchAlert(`✅ ${json.message||'Berhasil kirim.'}`, 'success');
                     loadDataWithFilter(true);
+                    bRefreshDraftCount();
                 } else { targets.forEach(r=>{r.status='error'; r.errorMsg=json.error||'Gagal';}); bRenderBody(); showBatchAlert('❌ ' + (json.error||'Gagal kirim'), 'error'); }
             } catch (err) { targets.forEach(r=>{r.status='error'; r.errorMsg=err.message;}); bRenderBody(); showBatchAlert('❌ Error: '+err.message, 'error'); }
-            finally { bHideSpinner(); btn.disabled=false; btn.innerHTML=orig; bRefreshDraftCount(); bUpdateSelectionUI(); }
+            finally { bHideSpinner(); btn.disabled=false; btn.innerHTML=orig; bUpdateSelectionUI(); }
         }
+
         async function bLoadDraftFromServer(silent) {
             bShowSpinner('Memuat draft...');
             try {
                 const res = await fetchJSONP({}, 'getBatchDraft');
                 if (res.success) {
-                    const drafts = res.data || [];
-                    batchLastDraftCount = drafts.length;
+                    const drafts = res.data || []; batchLastDraftCount = drafts.length;
                     const draftById = new Map(); drafts.forEach(d=>draftById.set(String(d.id||'').trim(), d));
                     batchRows.forEach(r => { if (r.serverId && draftById.has(String(r.serverId).trim())) { const d=draftById.get(String(r.serverId).trim()); r.rowIndexServer=d.rowIndex; r.serverId=d.id; } });
                     const keyOf = (noRm,nama) => `${String(noRm||'').trim().toLowerCase()}|${String(nama||'').trim().toLowerCase()}`;
-                    const localKeys = new Set();
-                    batchRows.forEach(r => { if (r.noRm.trim()||r.nama.trim()) localKeys.add(keyOf(r.noRm,r.nama)); });
+                    const localKeys = new Set(); batchRows.forEach(r => { if (r.noRm.trim()||r.nama.trim()) localKeys.add(keyOf(r.noRm,r.nama)); });
                     let added = 0;
                     drafts.forEach(d => {
                         if (batchRows.some(r=>String(r.serverId||'').trim() === String(d.id||'').trim())) return;
                         const k = keyOf(d.noRm, d.nama); if (localKeys.has(k)) return;
                         const row = bCreateEmptyRow();
                         row.serverId = d.id; row.rowIndexServer = d.rowIndex;
-                        row.noRm = d.noRm||''; row.nama = d.nama||''; row.penjamin = d.penjamin||''; row.ruangan = d.ruangan||''; row.dpjp = d.dpjp||'';
-                        row.tanggalPulang = d.tanggalPulang||'';
+                        row.noRm = d.noRm||''; row.nama = d.nama||''; row.penjamin = d.penjamin||''; row.ruangan = d.ruangan||''; row.dpjp = d.dpjp||''; row.tanggalPulang = d.tanggalPulang||'';
                         const ts = String(d.tanggalSetor||'').trim(); const isBelum = ts.toUpperCase()==='BELUM SETOR';
-                        row.belumSetor = isBelum; row.tanggalSetor = isBelum ? '' : ts;
-                        row.keteranganUmum = d.keteranganUmum||'';
+                        row.belumSetor = isBelum; row.tanggalSetor = isBelum ? '' : ts; row.keteranganUmum = d.keteranganUmum||'';
                         BATCH_ITEM_DEFS.forEach(def => { const it = (d.items && d.items[def.key])||{}; row.items[def.key] = { tipe:(it.tipe||'').toUpperCase(), keterangan: it.keterangan||'' }; });
-                        row.status = 'idle'; row.dirty = false;
-                        batchRows.push(row); localKeys.add(k); added++;
+                        row.status = 'idle'; row.dirty = false; batchRows.push(row); localKeys.add(k); added++;
                     });
                     bRenderBody(); bApplyRowFilter(); bUpdateSelectionUI();
                     if (!silent) showBatchAlert(`✅ Draft dimuat: ${drafts.length} baris (${added} baru).`, 'success');
@@ -3252,36 +2977,23 @@
             } catch (err) { if (!silent) showBatchAlert('❌ Gagal muat draft: ' + err.message, 'error'); }
             finally { bHideSpinner(); }
         }
-        async function bHapusDraftServer(id, rowIndex) {
-            try { await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:"hapusBatchDraft", record: { id, rowIndex } }) }); } catch (e) {}
-        }
+        async function bHapusDraftServer(id, rowIndex) { try { await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:"hapusBatchDraft", record: { id, rowIndex } }) }); } catch (e) {} }
 
-        // ==================== BATCH BULK DATE ====================
+        // ==================== BULK DATE ====================
         function bOpenBulkDateModal() { document.getElementById('bulkTanggalPulang').value=''; document.getElementById('bulkTanggalSetor').value=''; document.getElementById('bulkBelumSetor').checked=false; document.getElementById('bulkDateModal').classList.add('show'); }
         function closeBulkDateModal() { document.getElementById('bulkDateModal').classList.remove('show'); }
         function bApplyBulkDate() {
-            const tp = document.getElementById('bulkTanggalPulang').value;
-            const ts = document.getElementById('bulkTanggalSetor').value;
-            const belum = document.getElementById('bulkBelumSetor').checked;
+            const tp = document.getElementById('bulkTanggalPulang').value; const ts = document.getElementById('bulkTanggalSetor').value; const belum = document.getElementById('bulkBelumSetor').checked;
             if (!tp && !ts && !belum) { showBatchAlert('❌ Isi minimal satu.', 'error'); return; }
-            const checked = batchRows.filter(r=>r.checked);
-            const targets = checked.length>0 ? checked : bGetVisibleRows();
+            const checked = batchRows.filter(r=>r.checked); const targets = checked.length>0 ? checked : bGetVisibleRows();
             if (targets.length===0) { showBatchAlert('❌ Tidak ada baris.', 'error'); return; }
-            targets.forEach(row => {
-                if (row.status==='saved') return;
-                if (tp) row.tanggalPulang = tp;
-                if (belum) { row.belumSetor=true; row.tanggalSetor=''; }
-                else if (ts) { row.belumSetor=false; row.tanggalSetor=ts; }
-                row.status='idle'; row.dirty=true;
-            });
-            closeBulkDateModal(); bRenderBody(); bApplyRowFilter();
-            showBatchAlert(`✅ ${targets.length} baris diisi tanggal massal.`, 'success');
-            bScheduleAutosave();
+            targets.forEach(row => { if (row.status==='saved') return; if (tp) row.tanggalPulang = tp; if (belum) { row.belumSetor=true; row.tanggalSetor=''; } else if (ts) { row.belumSetor=false; row.tanggalSetor=ts; } row.status='idle'; row.dirty=true; });
+            closeBulkDateModal(); bRenderBody(); bApplyRowFilter(); showBatchAlert(`✅ ${targets.length} baris diisi tanggal massal.`, 'success'); bScheduleAutosave();
         }
         window.applyBulkDate = bApplyBulkDate;
 
-        // ==================== BATCH PASTE ====================
-        function bOpenPasteModal() { document.getElementById('pasteArea').value=''; document.getElementById('pasteModal').classList.add('show'); }
+        // ==================== PASTE ====================
+        function bOpenPasteModal() { const el = document.getElementById('pasteArea'); if (el) el.value=''; document.getElementById('pasteModal').classList.add('show'); }
         function closePasteModal() { document.getElementById('pasteModal').classList.remove('show'); }
         function bBuildDupKey(noRm,nama) { return `${String(noRm||'').trim().toLowerCase()}|${String(nama||'').trim().toLowerCase()}`; }
         function bApplyPaste() {
@@ -3290,98 +3002,50 @@
             const lines = raw.split(/\r?\n/).filter(l=>l.trim()!=='');
             const newRows = []; let skipped = 0;
             lines.forEach(line => {
-                let sep = '\t';
-                const cTab=(line.match(/\t/g)||[]).length, cSemi=(line.match(/;/g)||[]).length, cComma=(line.match(/,/g)||[]).length;
+                let sep = '\t'; const cTab=(line.match(/\t/g)||[]).length, cSemi=(line.match(/;/g)||[]).length, cComma=(line.match(/,/g)||[]).length;
                 if (cTab>=cSemi && cTab>=cComma && cTab>0) sep='\t'; else if (cSemi>=cComma && cSemi>0) sep=';'; else if (cComma>0) sep=',';
-                const cols = line.split(sep).map(c=>c.trim());
-                if (cols.length<3) { skipped++; return; }
+                const cols = line.split(sep).map(c=>c.trim()); if (cols.length<3) { skipped++; return; }
                 const row = bCreateEmptyRow();
                 row.noRm = cols[0]||''; row.nama = cols[1]||'';
-                row.penjamin = bNormPenjamin(cols[2]||'');
-                row.ruangan = bNormRuangan(cols[3]||'');
-                row.dpjp = bNormDpjp(cols[4]||'');
+                row.penjamin = bNormPenjamin(cols[2]||''); row.ruangan = bNormRuangan(cols[3]||''); row.dpjp = bNormDpjp(cols[4]||'');
                 row.tanggalPulang = bNormDate(cols[5]||'');
                 const setorRaw = cols[6]||'';
-                if (!setorRaw || setorRaw==='-' || setorRaw.toUpperCase()==='BELUM SETOR') { row.belumSetor=true; row.tanggalSetor=''; }
-                else { row.tanggalSetor = bNormDateTime(setorRaw); row.belumSetor=false; }
+                if (!setorRaw || setorRaw==='-' || setorRaw.toUpperCase()==='BELUM SETOR') { row.belumSetor=true; row.tanggalSetor=''; } else { row.tanggalSetor = bNormDateTime(setorRaw); row.belumSetor=false; }
                 row.keteranganUmum = cols[7]||'';
                 const rest = cols.slice(8);
-                if (rest.length >= BATCH_ITEM_DEFS.length*3) {
-                    BATCH_ITEM_DEFS.forEach((def,i) => {
-                        const base = i*3;
-                        const isTL = /^(TL|TRUE|1)$/i.test(rest[base]||'');
-                        const isL = /^(L|TRUE|1)$/i.test(rest[base+1]||'');
-                        const ket = rest[base+2]||'';
-                        row.items[def.key] = { tipe: isTL?'TL':isL?'L':'', keterangan: ket || (isTL?'':isL?'SUDAH LENGKAP':def.defaultKosong) };
-                    });
-                } else if (rest.length >= BATCH_ITEM_DEFS.length) {
-                    BATCH_ITEM_DEFS.forEach((def,i) => {
-                        const ket = rest[i]||''; let tipe='';
-                        if (/^SUDAH LENGKAP$/i.test(ket)||/^SUDAH UPLOAD$/i.test(ket)) tipe='L'; else if (ket) tipe='TL';
-                        row.items[def.key] = { tipe, keterangan: ket };
-                    });
-                } else {
-                    BATCH_ITEM_DEFS.forEach(def => { row.items[def.key] = { tipe:'', keterangan: def.defaultKosong }; });
-                }
+                if (rest.length >= BATCH_ITEM_DEFS.length*3) { BATCH_ITEM_DEFS.forEach((def,i) => { const base = i*3; const isTL = /^(TL|TRUE|1)$/i.test(rest[base]||''); const isL = /^(L|TRUE|1)$/i.test(rest[base+1]||''); const ket = rest[base+2]||''; row.items[def.key] = { tipe: isTL?'TL':isL?'L':'', keterangan: ket || (isTL?'':isL?'SUDAH LENGKAP':def.defaultKosong) }; }); }
+                else if (rest.length >= BATCH_ITEM_DEFS.length) { BATCH_ITEM_DEFS.forEach((def,i) => { const ket = rest[i]||''; let tipe=''; if (/^SUDAH LENGKAP$/i.test(ket)||/^SUDAH UPLOAD$/i.test(ket)) tipe='L'; else if (ket) tipe='TL'; row.items[def.key] = { tipe, keterangan: ket }; }); }
+                else { BATCH_ITEM_DEFS.forEach(def => { row.items[def.key] = { tipe:'', keterangan: def.defaultKosong }; }); }
                 newRows.push(row);
             });
             if (newRows.length===0) { showBatchAlert('❌ Tidak ada baris valid.', 'error'); return; }
-            const existingKeys = new Set();
-            batchRows.forEach(r => { if (r.noRm.trim()&&r.nama.trim()) existingKeys.add(bBuildDupKey(r.noRm,r.nama)); });
+            const existingKeys = new Set(); batchRows.forEach(r => { if (r.noRm.trim()&&r.nama.trim()) existingKeys.add(bBuildDupKey(r.noRm,r.nama)); });
             allData.forEach(r => { if ((r.noRm||'').trim()&&(r.nama||'').trim()) existingKeys.add(bBuildDupKey(r.noRm,r.nama)); });
             const uniqueRows = [], dupRows = [], seenInPaste = new Set();
-            newRows.forEach(r => {
-                if (!r.noRm.trim()||!r.nama.trim()) { uniqueRows.push(r); return; }
-                const k = bBuildDupKey(r.noRm,r.nama);
-                if (existingKeys.has(k)||seenInPaste.has(k)) dupRows.push(r); else { uniqueRows.push(r); seenInPaste.add(k); }
-            });
+            newRows.forEach(r => { if (!r.noRm.trim()||!r.nama.trim()) { uniqueRows.push(r); return; } const k = bBuildDupKey(r.noRm,r.nama); if (existingKeys.has(k)||seenInPaste.has(k)) dupRows.push(r); else { uniqueRows.push(r); seenInPaste.add(k); } });
             closePasteModal();
-            if (dupRows.length===0) {
-                batchRows.push(...uniqueRows); bRenderBody(); bApplyRowFilter();
-                showBatchAlert(`✅ ${uniqueRows.length} baris ditambahkan.` + (skipped>0?` (${skipped} dilewati)`:'') , 'success');
-                bScheduleAutosave(); return;
-            }
-            batchPendingDupList = { uniqueRows, dupRows, skipped };
-            bShowDupModal(dupRows);
+            if (dupRows.length===0) { batchRows.push(...uniqueRows); bRenderBody(); bApplyRowFilter(); showBatchAlert(`✅ ${uniqueRows.length} baris ditambahkan.` + (skipped>0?` (${skipped} dilewati)`:'') , 'success'); bScheduleAutosave(); return; }
+            batchPendingDupList = { uniqueRows, dupRows, skipped }; bShowDupModal(dupRows);
         }
         window.applyPaste = bApplyPaste;
-        function bShowDupModal(dupRows) {
-            document.getElementById('dupCount').textContent = dupRows.length;
-            document.getElementById('dupList').innerHTML = dupRows.map(r => `<div class="dup-item"><strong>${escapeHtml(r.noRm)}</strong> — ${escapeHtml(r.nama)}<span style="color:#64748b;"> • ${escapeHtml(r.ruangan||'-')} • ${escapeHtml(r.tanggalPulang||'-')}</span></div>`).join('');
-            document.getElementById('dupModal').classList.add('show');
-        }
+        function bShowDupModal(dupRows) { document.getElementById('dupCount').textContent = dupRows.length; document.getElementById('dupList').innerHTML = dupRows.map(r => `<div class="dup-item"><strong>${escapeHtml(r.noRm)}</strong> — ${escapeHtml(r.nama)}<span style="color:#64748b;"> • ${escapeHtml(r.ruangan||'-')} • ${escapeHtml(r.tanggalPulang||'-')}</span></div>`).join(''); document.getElementById('dupModal').classList.add('show'); }
         function closeDupModal() { document.getElementById('dupModal').classList.remove('show'); batchPendingDupList = []; showBatchAlert('Paste dibatalkan.', 'info'); }
-        function confirmDupSkip() {
-            const { uniqueRows, skipped } = batchPendingDupList;
-            batchRows.push(...uniqueRows); closeDupModal(); bRenderBody(); bApplyRowFilter();
-            showBatchAlert(`✅ ${uniqueRows.length} baris ditambahkan. Duplikat dilewati.` + (skipped>0?` (${skipped} invalid)`:'') , 'success');
-            bScheduleAutosave();
-        }
-        function confirmDupForce() {
-            const { uniqueRows, dupRows, skipped } = batchPendingDupList;
-            batchRows.push(...uniqueRows, ...dupRows); closeDupModal(); bRenderBody(); bApplyRowFilter();
-            showBatchAlert(`✅ ${uniqueRows.length+dupRows.length} baris ditambahkan (${dupRows.length} duplikat).` + (skipped>0?` (${skipped} invalid)`:'') , 'success');
-            bScheduleAutosave();
-        }
-        window.closeDupModal = closeDupModal;
-        window.confirmDupSkip = confirmDupSkip;
-        window.confirmDupForce = confirmDupForce;
+        function confirmDupSkip() { const { uniqueRows, skipped } = batchPendingDupList; batchRows.push(...uniqueRows); closeDupModal(); bRenderBody(); bApplyRowFilter(); showBatchAlert(`✅ ${uniqueRows.length} baris ditambahkan. Duplikat dilewati.` + (skipped>0?` (${skipped} invalid)`:'') , 'success'); bScheduleAutosave(); }
+        function confirmDupForce() { const { uniqueRows, dupRows, skipped } = batchPendingDupList; batchRows.push(...uniqueRows, ...dupRows); closeDupModal(); bRenderBody(); bApplyRowFilter(); showBatchAlert(`✅ ${uniqueRows.length+dupRows.length} baris ditambahkan (${dupRows.length} duplikat).` + (skipped>0?` (${skipped} invalid)`:'') , 'success'); bScheduleAutosave(); }
+        window.closeDupModal = closeDupModal; window.confirmDupSkip = confirmDupSkip; window.confirmDupForce = confirmDupForce;
 
-        // ==================== BATCH NORMALIZERS ====================
-        function bNormPenjamin(v) { const s=String(v||'').trim(); if(!s) return ''; const f=BATCH_PENJAMIN_LIST.find(p=>p.toLowerCase()===s.toLowerCase()); return f||s; }
+        function bNormPenjamin(v) { const s=String(v||'').trim(); if(!s) return ''; const f=PENJAMIN_LIST.find(p=>p.toLowerCase()===s.toLowerCase()); return f||s; }
         function bNormRuangan(v) {
             const raw=String(v||'').trim(); if(!raw) return '';
-            let s = raw.replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s*:\s*.*$/g,'').replace(/\s+bed\b.*$/i,'').replace(/\s*-\s*bed\b.*$/i,'').replace(/\s+/g,' ').trim();
-            if (!s) return '';
+            let s = raw.replace(/\s*\([^)]*\)\s*/g,' ').replace(/\s*:\s*.*$/g,'').replace(/\s+bed\b.*$/i,'').replace(/\s*-\s*bed\b.*$/i,'').replace(/\s+/g,' ').trim(); if (!s) return '';
             s = s.replace(/^(ruang(an)?|r\.?)\s+/i,'').trim();
-            let found = BATCH_RUANGAN_LIST.find(r=>r.toLowerCase()===s.toLowerCase()); if (found) return found;
-            const sNorm = s.toLowerCase().replace(/[^a-z0-9]/g,'');
-            found = BATCH_RUANGAN_LIST.find(r=>r.toLowerCase().replace(/[^a-z0-9]/g,'')===sNorm); if (found) return found;
-            const sorted = BATCH_RUANGAN_LIST.slice().sort((a,b)=>b.length-a.length);
+            let found = RUANGAN_LIST.find(r=>r.toLowerCase()===s.toLowerCase()); if (found) return found;
+            const sNorm = s.toLowerCase().replace(/[^a-z0-9]/g,''); found = RUANGAN_LIST.find(r=>r.toLowerCase().replace(/[^a-z0-9]/g,'')===sNorm); if (found) return found;
+            const sorted = RUANGAN_LIST.slice().sort((a,b)=>b.length-a.length);
             for (const r of sorted) { const rl=r.toLowerCase(); if (s.toLowerCase().startsWith(rl)) { const nc=s.charAt(rl.length); if (!nc||/[\s\-\/_,.:;]/.test(nc)) return r; } if (rl.startsWith(s.toLowerCase())) return r; }
             return s.split(' ').map(w=>w.length>0?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():w).join(' ');
         }
-        function bNormDpjp(v) { const s=String(v||'').trim(); if(!s) return ''; const f=BATCH_DPJP_LIST.find(d=>d.toLowerCase()===s.toLowerCase()); return f||s; }
+        function bNormDpjp(v) { const s=String(v||'').trim(); if(!s) return ''; const f=DPJP_LIST.find(d=>d.toLowerCase()===s.toLowerCase()); return f||s; }
         function bNormDate(v) {
             const s=String(v||'').trim(); if(!s) return '';
             let m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/); if(m) return `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
@@ -3402,28 +3066,21 @@
             BATCH_ITEM_DEFS.forEach((def,i) => { if (i===0) contoh.push('','TRUE','SUDAH LENGKAP'); else contoh.push('TRUE','',def.defaultKosong); });
             rowsCsv.push(contoh);
             const csv = rowsCsv.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-            const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
-            const url = URL.createObjectURL(blob);
+            const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob);
             const a = document.createElement('a'); a.href=url; a.download=`template-input-batch-${Date.now()}.csv`; a.click(); URL.revokeObjectURL(url);
             showBatchAlert('✅ Template CSV di-download.', 'success');
         }
 
         function initBatchEmbedOnce() {
-            if (batchInitialized) return;
-            batchInitialized = true;
+            if (batchInitialized) return; batchInitialized = true;
             renderBatchEmbedStructure();
             const sel = document.getElementById('bFilterRuangan');
             sel.innerHTML = `<option value="all">Semua Ruangan</option>` + RUANGAN_LIST.map(r=>`<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
             bRenderColgroup(); bRenderHead(); bRenderBody(); bRenderPagination(); bUpdateSelectionUI();
             bShowSpinner('Memuat data awal...');
-            setTimeout(() => {
-                bHideSpinner();
-                bLoadDraftFromServer(true).catch(()=>{});
-                bRefreshDraftCount().catch(()=>{});
-            }, 150);
+            setTimeout(() => { bHideSpinner(); bLoadDraftFromServer(true).catch(()=>{}); bRefreshDraftCount().catch(()=>{}); }, 150);
         }
 
-        // ==================== INIT ====================
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
                 if (document.getElementById('masterOverlay').classList.contains('show')) { closeMasterOverlay(); return; }
@@ -3442,20 +3099,12 @@
         });
 
         document.addEventListener('DOMContentLoaded', async () => {
-            renderResumeColgroup();
-            renderTableHeader();
-            renderItemForm('formItems');
-            toggleFilterMode();
-            toggleFilterRuangan();
-            initAllCombos();
-
-            // Load Master Data dulu (fallback default), lalu baru load semua data Resume
+            renderResumeColgroup(); renderTableHeader(); renderItemForm('formItems');
+            toggleFilterMode(); toggleFilterRuangan(); initAllCombos();
             await loadMasterData();
             loadDataWithFilter(true);
             startRealtimeCountdown();
             document.querySelectorAll('.card.collapsed .card-body').forEach(b => { b.style.maxHeight = '0px'; });
-
-            // Inisialisasi batch embed saat pertama kali card dibuka
             document.querySelector('#cardBatch .card-title').addEventListener('click', () => {
                 setTimeout(() => { if (!document.getElementById('cardBatch').classList.contains('collapsed')) initBatchEmbedOnce(); }, 60);
             });
@@ -3463,4 +3112,3 @@
     </script>
 </body>
 </html>
-    
