@@ -664,17 +664,17 @@
         </div>
     </div>
     <div class="batch-inner-modal" id="dupModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3><i class="fa-solid fa-triangle-exclamation" style="color:#fd7e14"></i> Data Duplikat Terdeteksi</h3>
-                <button class="modal-close" onclick="closeDupModal()">✕</button>
-            </div>
-            <div class="modal-info"><strong id="dupCount">0</strong> baris duplikat (No RM + Nama sudah ada).</div>
+    <div class="modal">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-triangle-exclamation" style="color:#fd7e14"></i> <span id="dupModalTitle">Data Duplikat Terdeteksi</span></h3>
+            <button class="modal-close" onclick="closeDupModal()">✕</button>
+        </div>
+            <div class="modal-info" id="dupModalInfo"><strong id="dupCount">0</strong> baris duplikat (No RM + Nama sudah ada).</div>
             <div class="dup-list" id="dupList"></div>
             <div class="btn-group">
                 <button class="btn btn-outline" onclick="closeDupModal()">Batal</button>
-                <button class="btn btn-outline" style="color:#334155;" onclick="confirmDupSkip()"><i class="fa-solid fa-forward"></i> Lewati Semua Duplikat</button>
-                <button class="btn btn-primary" onclick="confirmDupForce()"><i class="fa-solid fa-check"></i> Tetap Masukkan Semua</button>
+                <button class="btn btn-outline" style="color:#334155;" onclick="confirmDupSkip()"><i class="fa-solid fa-forward"></i> Lewati Duplikat</button>
+                <button class="btn btn-primary" onclick="confirmDupForce()"><i class="fa-solid fa-check"></i> Tetap Kirim Semua</button>
             </div>
         </div>
     </div>
@@ -1107,7 +1107,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbxbF7Nt4cX5BoZZUWBFt5zKjF0UDMsoGqOAGG9gLgMFVz8_iKTthajqM6HyX_4pdrY/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycby8-ZqNap8S1yOg0mKWMWrUzppyz3y9dbgxLPHllVhcIxxAicsL8SvQO9Tpx-7fxGc/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -2911,6 +2911,62 @@
         }
         async function bRefreshDraftCount() { try { const res = await fetchJSONP({}, 'getBatchDraft'); if (res.success) batchLastDraftCount = (res.data||[]).length; } catch (e) {} }
 
+                // ===== DETEKSI DOBEL SEBELUM KIRIM =====
+        let pendingKirimCtx = null;
+
+        function buildDobelKey(noRm, tanggalPulang) {
+        let tgl = String(tanggalPulang || '').trim();
+        let m = tgl.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (m) {
+            tgl = `${m[1]}-${m[2]}-${m[3]}`;
+        } else {
+            m = tgl.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+            if (m) tgl = `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+        }
+        return (String(noRm || '').trim().toLowerCase()) + '|' + tgl;
+    }
+
+        function cekDobelSebelumKirim(targets) {
+        const resumeKeys = new Set();
+        allData.forEach(r => {
+            const k = buildDobelKey(r.noRm, r.tanggalPulang);
+            if (r.noRm && r.tanggalPulang) resumeKeys.add(k);
+        });
+        const targetIds = new Set(targets.map(t => t.id));
+        const batchOtherKeys = new Map();
+        batchRows.forEach(r => {
+            if (targetIds.has(r.id)) return;
+            // TIDAK skip status === 'saved' — baris yang sudah dikirim tetap dihitung
+            const k = buildDobelKey(r.noRm, r.tanggalPulang);
+            if (r.noRm && r.tanggalPulang) {
+                if (!batchOtherKeys.has(k)) batchOtherKeys.set(k, []);
+                batchOtherKeys.get(k).push(r);
+            }
+        });
+        const dobelResume = [], dobelBatch = [];
+        const seenInTarget = new Set();
+        targets.forEach(t => {
+            const k = buildDobelKey(t.noRm, t.tanggalPulang);
+            if (!t.noRm || !t.tanggalPulang) return;
+            if (resumeKeys.has(k)) dobelResume.push(t);
+            else if (seenInTarget.has(k)) dobelBatch.push(t);
+            else if (batchOtherKeys.has(k)) dobelBatch.push(t);
+            seenInTarget.add(k);
+        });
+        return { dobelResume, dobelBatch };
+    }
+
+        function bShowDupKirimModal(dobelResume, dobelBatch) {
+            document.getElementById('dupModalTitle').textContent = 'Data Duplikat Terdeteksi (Kirim)';
+            document.getElementById('dupModalInfo').innerHTML = `Ditemukan <strong>${dobelResume.length + dobelBatch.length}</strong> baris duplikat (No RM + Tanggal Pulang sudah ada):` +
+                (dobelResume.length ? `<br>• <strong>${dobelResume.length}</strong> sudah ada di Data Resume` : '') +
+                (dobelBatch.length ? `<br>• <strong>${dobelBatch.length}</strong> dobel antar baris batch` : '');
+            const list = [...dobelResume.map(r => ({ ...r, _src: 'Resume' })), ...dobelBatch.map(r => ({ ...r, _src: 'Batch' }))];
+            document.getElementById('dupList').innerHTML = list.map(r => `<div class="dup-item"><strong>${escapeHtml(r.noRm)}</strong> — ${escapeHtml(r.nama)} <span style="color:#64748b;">• ${escapeHtml(r.ruangan||'-')} • ${escapeHtml(r.tanggalPulang||'-')} • (${r._src})</span></div>`).join('');
+            document.getElementById('dupModal').classList.add('show');
+        }
+
+
         async function bKirimKeResume() {
             if (batchRows.length===0) { showBatchAlert('❌ Belum ada baris.', 'error'); return; }
             const checked = batchRows.filter(r=>r.checked && r.status!=='saved');
@@ -2919,7 +2975,14 @@
             let anyInvalid = false;
             targets.forEach(row => { const errs = bValidateRow(row); if (errs.length>0) { anyInvalid=true; row.errorMsg=errs.join(', '); } });
             if (anyInvalid) { bRenderBody(); showBatchAlert('❌ Ada baris belum lengkap. Perbaiki dulu.', 'error'); return; }
-            if (!confirm(`Kirim ${targets.length} baris ke Data Resume?\n\nBaris yang sukses dikirim akan dihapus dari tampilan & draft server.`)) return;
+            // Cek dobel
+            const { dobelResume, dobelBatch } = cekDobelSebelumKirim(targets);
+            if (dobelResume.length > 0 || dobelBatch.length > 0) {
+                pendingKirimCtx = { targets, dobelResume, dobelBatch };
+                bShowDupKirimModal(dobelResume, dobelBatch);
+                return;
+            }
+            if (!confirm(`Kirim ${targets.length} baris ke Data Resume?`)) return;
             await bDoKirim(targets);
         }
         async function bKirimSingle(rowId) {
@@ -2927,13 +2990,22 @@
             if (row.status==='saved') { showBatchAlert('Baris ini sudah terkirim.', 'info'); return; }
             const errs = bValidateRow(row);
             if (errs.length>0) { showBatchAlert('❌ ' + errs.join(', '), 'error'); return; }
+            const { dobelResume, dobelBatch } = cekDobelSebelumKirim([row]);
+            if (dobelResume.length > 0 || dobelBatch.length > 0) {
+                pendingKirimCtx = { targets: [row], dobelResume, dobelBatch };
+                bShowDupKirimModal(dobelResume, dobelBatch);
+                return;
+            }
             if (!confirm(`Kirim baris ini ke Data Resume?\n\n${row.noRm} — ${row.nama}`)) return;
             await bDoKirim([row]);
         }
         async function bDoKirim(targets) {
             const btn = document.getElementById('bBtnKirim'), orig = btn.innerHTML;
             btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
-            bShowSpinner('Kirim ke Resume...'); targets.forEach(r=>r.status='saving'); bRenderBody();
+            bShowSpinner('Kirim ke Resume...');
+            // Pastikan serverId fresh sebelum kirim
+            try { await bSyncDraftIdsOnly(); } catch (e) {}
+            targets.forEach(r=>r.status='saving'); bRenderBody();
             const records = targets.map(r=>bBuildPayload(r));
             try {
                 const res = await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:"kirimBatchKeDataResume", records }) });
@@ -2942,8 +3014,9 @@
                     batchAdaKirim = true;
                     const idsKirim = targets.map(t => t.serverId).filter(Boolean);
                     const idSet = new Set(targets.map(t => t.id));
-                    // Hapus baris yang sukses dari tampilan & draft server
+                    // Hapus baris yang sukses dari tampilan
                     batchRows = batchRows.filter(r => !idSet.has(r.id));
+                    // Fallback: kalau GS belum hapus semua draft (misal id kosong), paksa hapus by ids yang ada
                     if (idsKirim.length > 0) {
                         try { await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:"hapusBatchDraftMassal", record:{ ids: idsKirim } }) }); } catch (e) {}
                     }
@@ -3035,10 +3108,55 @@
             batchPendingDupList = { uniqueRows, dupRows, skipped }; bShowDupModal(dupRows);
         }
         window.applyPaste = bApplyPaste;
-        function bShowDupModal(dupRows) { document.getElementById('dupCount').textContent = dupRows.length; document.getElementById('dupList').innerHTML = dupRows.map(r => `<div class="dup-item"><strong>${escapeHtml(r.noRm)}</strong> — ${escapeHtml(r.nama)}<span style="color:#64748b;"> • ${escapeHtml(r.ruangan||'-')} • ${escapeHtml(r.tanggalPulang||'-')}</span></div>`).join(''); document.getElementById('dupModal').classList.add('show'); }
-        function closeDupModal() { document.getElementById('dupModal').classList.remove('show'); batchPendingDupList = []; showBatchAlert('Paste dibatalkan.', 'info'); }
-        function confirmDupSkip() { const { uniqueRows, skipped } = batchPendingDupList; batchRows.push(...uniqueRows); closeDupModal(); bRenderBody(); bApplyRowFilter(); showBatchAlert(`✅ ${uniqueRows.length} baris ditambahkan. Duplikat dilewati.` + (skipped>0?` (${skipped} invalid)`:'') , 'success'); bScheduleAutosave(); }
-        function confirmDupForce() { const { uniqueRows, dupRows, skipped } = batchPendingDupList; batchRows.push(...uniqueRows, ...dupRows); closeDupModal(); bRenderBody(); bApplyRowFilter(); showBatchAlert(`✅ ${uniqueRows.length+dupRows.length} baris ditambahkan (${dupRows.length} duplikat).` + (skipped>0?` (${skipped} invalid)`:'') , 'success'); bScheduleAutosave(); }
+            function bShowDupModal(dupRows) {
+            document.getElementById('dupModalTitle').textContent = 'Data Duplikat Terdeteksi';
+            document.getElementById('dupModalInfo').innerHTML = `<strong id="dupCount">${dupRows.length}</strong> baris duplikat (No RM + Nama sudah ada).`;
+            document.getElementById('dupList').innerHTML = dupRows.map(r => `<div class="dup-item"><strong>${escapeHtml(r.noRm)}</strong> — ${escapeHtml(r.nama)}<span style="color:#64748b;"> • ${escapeHtml(r.ruangan||'-')} • ${escapeHtml(r.tanggalPulang||'-')}</span></div>`).join('');
+            document.getElementById('dupModal').classList.add('show');
+        }
+        function closeDupModal() {
+            document.getElementById('dupModal').classList.remove('show');
+            batchPendingDupList = {};
+            pendingKirimCtx = null;
+            showBatchAlert('Dibatalkan.', 'info');
+        }
+        function confirmDupSkip() {
+            // Mode paste
+            if (batchPendingDupList && batchPendingDupList.uniqueRows) {
+                const { uniqueRows, skipped } = batchPendingDupList;
+                batchRows.push(...uniqueRows); closeDupModal(); bRenderBody(); bApplyRowFilter();
+                showBatchAlert(`✅ ${uniqueRows.length} baris ditambahkan. Duplikat dilewati.` + (skipped>0?` (${skipped} invalid)`:'') , 'success');
+                bScheduleAutosave();
+                return;
+            }
+            // Mode kirim
+            if (pendingKirimCtx) {
+                const { targets, dobelResume, dobelBatch } = pendingKirimCtx;
+                const dobelSet = new Set([...dobelResume, ...dobelBatch].map(r => r.id));
+                const unikTargets = targets.filter(t => !dobelSet.has(t.id));
+                closeDupModal();
+                if (unikTargets.length === 0) { showBatchAlert('Semua baris dobel. Tidak ada yang dikirim.', 'info'); return; }
+                bDoKirim(unikTargets);
+                pendingKirimCtx = null;
+            }
+        }
+        function confirmDupForce() {
+            // Mode paste
+            if (batchPendingDupList && batchPendingDupList.uniqueRows) {
+                const { uniqueRows, dupRows, skipped } = batchPendingDupList;
+                batchRows.push(...uniqueRows, ...dupRows); closeDupModal(); bRenderBody(); bApplyRowFilter();
+                showBatchAlert(`✅ ${uniqueRows.length+dupRows.length} baris ditambahkan (${dupRows.length} duplikat).` + (skipped>0?` (${skipped} invalid)`:'') , 'success');
+                bScheduleAutosave();
+                return;
+            }
+            // Mode kirim
+            if (pendingKirimCtx) {
+                const { targets } = pendingKirimCtx;
+                closeDupModal();
+                bDoKirim(targets);
+                pendingKirimCtx = null;
+            }
+        }
         window.closeDupModal = closeDupModal; window.confirmDupSkip = confirmDupSkip; window.confirmDupForce = confirmDupForce;
 
         function bNormPenjamin(v) { const s=String(v||'').trim(); if(!s) return ''; const f=PENJAMIN_LIST.find(p=>p.toLowerCase()===s.toLowerCase()); return f||s; }
