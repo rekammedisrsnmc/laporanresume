@@ -1584,9 +1584,9 @@
                 <th rowspan="2" class="stk-6 sortable" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN</th>
                 <th rowspan="2" class="stk-7 sortable" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
                 <th rowspan="2" class="sortable" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP</th>
-                <th rowspan="2" class="sortable" data-sort="statusBerkas" onclick="sortBy('statusBerkas')">STATUS BERKAS</th>
                 <th rowspan="2" class="sortable" data-sort="tanggalPulang" onclick="sortBy('tanggalPulang')">TANGGAL PASIEN PULANG</th>
                 <th rowspan="2" class="sortable" data-sort="tanggalSetor" onclick="sortBy('tanggalSetor')">TANGGAL SETOR DRM</th>
+                <th rowspan="2" class="sortable" data-sort="statusBerkas" onclick="sortBy('statusBerkas')">STATUS BERKAS</th>
                 <th rowspan="2">LAMA WAKTU PENYETORAN</th>
                 <th rowspan="2">KETERANGAN</th>`;
             ITEM_DEFS.forEach(def => { r1 += `<th colspan="3" class="item-parent">${def.label.toUpperCase()}</th>`; });
@@ -1749,7 +1749,6 @@
                     <td>${tglPembuatanPR}</td><td>${ruangPR}</td><td class="catatan-pr-td">${catatanPR}</td>
                     <td>${tglDik}</td><td>${lamaKerjaCell}</td>
                     <td>${petMeng}</td><td class="pr-ket-td">${ketPR}</td><td>${verifPRBadge}</td>
-                    <td>${statusBadge}</td>
                     <td>${statusSaatIniBadge}</td><td>${verifBerkasBadge}</td>
                     <td>${tglVer}</td><td>${petVer}</td>`;
                 tbody.appendChild(tr);
