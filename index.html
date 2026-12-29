@@ -1399,7 +1399,7 @@
             const orig = btn.innerHTML;
             btn.disabled = true;
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat...';
-            const TOTAL_COLS_TABLE = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4 + 2;
+            const TOTAL_COLS_TABLE = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 1 + 8 + 4 + 2;
             const tbody = document.getElementById('tbody-data');
             tbody.innerHTML = `<tr><td colspan="${TOTAL_COLS_TABLE}"><div class="table-loading"><div class="spinner-ring"></div><div class="loading-msg">Memuat data...</div></div></td></tr>`;
             try {
@@ -1563,7 +1563,7 @@
         function renderResumeColgroup() {
             const cg = document.getElementById('resumeColgroup');
             const fixed = [RESUME_COL_W.chk, RESUME_COL_W.act, RESUME_COL_W.num, RESUME_COL_W.noRm, RESUME_COL_W.nama, RESUME_COL_W.penjamin, RESUME_COL_W.ruangan];
-            const rest = [190, 130, 150];
+            const rest = [190, 130, 150, 130];
             let html = fixed.map(w=>`<col style="width:${w}px;">`).join('');
             html += rest.map(w=>`<col style="width:${w}px;">`).join('');
             html += `<col style="width:120px;">`;
@@ -1584,6 +1584,7 @@
                 <th rowspan="2" class="stk-6 sortable" data-sort="penjamin" onclick="sortBy('penjamin')">PENJAMIN</th>
                 <th rowspan="2" class="stk-7 sortable" data-sort="ruangan" onclick="sortBy('ruangan')">RUANGAN</th>
                 <th rowspan="2" class="sortable" data-sort="dpjp" onclick="sortBy('dpjp')">DPJP</th>
+                <th rowspan="2" class="sortable" data-sort="statusBerkas" onclick="sortBy('statusBerkas')">STATUS BERKAS</th>
                 <th rowspan="2" class="sortable" data-sort="tanggalPulang" onclick="sortBy('tanggalPulang')">TANGGAL PASIEN PULANG</th>
                 <th rowspan="2" class="sortable" data-sort="tanggalSetor" onclick="sortBy('tanggalSetor')">TANGGAL SETOR DRM</th>
                 <th rowspan="2">LAMA WAKTU PENYETORAN</th>
@@ -1658,7 +1659,7 @@
         // ==================== RENDER TABLE ====================
         function renderTable(data, startIndex) {
             const tbody = document.getElementById('tbody-data'); tbody.innerHTML = '';
-            const totalCols = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 8 + 4 + 2;
+            const totalCols = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 1 + 8 + 4 + 2;
             if (!data || data.length === 0) { tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`; return; }
             data.forEach((row, index) => {
                 const tr = document.createElement('tr');
@@ -1741,6 +1742,7 @@
                     <td class="text-left col-ruangan stk-7">${escapeHtml(row.ruangan || '')}</td>
                     <td class="text-left col-dpjp">${escapeHtml(row.dpjp || '')}</td>
                     <td>${tglPul}</td><td>${tglSetor}</td>
+                    <td>${statusBadge}</td>
                     <td>${setorCell}</td>
                     <td class="ket-td">${ketUmum}</td>
                     ${itemCells}
