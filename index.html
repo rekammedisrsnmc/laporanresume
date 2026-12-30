@@ -1107,7 +1107,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycby8-ZqNap8S1yOg0mKWMWrUzppyz3y9dbgxLPHllVhcIxxAicsL8SvQO9Tpx-7fxGc/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbyulssqt-Pkz69SznS9MxJZudec1ojcJzJ_8fZpT01TQ5OhZvxTbJ-EA6Q_Wt8LP-s/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -2915,15 +2915,17 @@
         let pendingKirimCtx = null;
 
         function buildDobelKey(noRm, tanggalPulang) {
-        let tgl = String(tanggalPulang || '').trim();
-        let m = tgl.match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (m) {
-            tgl = `${m[1]}-${m[2]}-${m[3]}`;
-        } else {
-            m = tgl.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-            if (m) tgl = `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
-        }
-        return (String(noRm || '').trim().toLowerCase()) + '|' + tgl;
+            let rm = String(noRm || '').trim().toLowerCase();
+            rm = rm.replace(/^0+/, '') || '0'; // 🔑 hilangkan leading zero
+            let tgl = String(tanggalPulang || '').trim();
+            let m = tgl.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m) {
+                tgl = `${m[1]}-${m[2]}-${m[3]}`;
+            } else {
+                m = tgl.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+                if (m) tgl = `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
+            }
+            return rm + '|' + tgl;
         }
 
         function cekDobelSebelumKirim(targets) {
