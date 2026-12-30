@@ -1107,7 +1107,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzAaU1naR06OgbWfHbBLUM08jUDgmU5JEHA2bfkRx7UHoK_usQ8I-mwTDvgQyu5WCs/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbw5XLmk9llikT09xcpE5wfQO1mKpHW7dQ-ZLHl8S6hW9S3OIm8ihJLls1dk5cvLTbQ/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -3021,8 +3021,10 @@
             const btn = document.getElementById('bBtnKirim'), orig = btn.innerHTML;
             btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
             bShowSpinner('Kirim ke Resume...');
-            // Pastikan serverId fresh sebelum kirim
-            try { await bSyncDraftIdsOnly(); } catch (e) {}
+            // Sync serverId hanya kalau ada yang kosong (hemat 1 request kalau sudah terisi)
+            if (targets.some(t => !t.serverId)) {
+                try { await bSyncDraftIdsOnly(); } catch (e) {}
+            }
             targets.forEach(r=>r.status='saving'); bRenderBody();
             const records = targets.map(r=>bBuildPayload(r));
             try {
@@ -3030,14 +3032,9 @@
                 const json = await res.json();
                 if (json.success) {
                     batchAdaKirim = true;
-                    const idsKirim = targets.map(t => t.serverId).filter(Boolean);
                     const idSet = new Set(targets.map(t => t.id));
-                    // Hapus baris yang sukses dari tampilan
+                    // Hapus baris yang sukses dari tampilan (GS sudah hapus draft by id/key)
                     batchRows = batchRows.filter(r => !idSet.has(r.id));
-                    // Fallback: kalau GS belum hapus semua draft (misal id kosong), paksa hapus by ids yang ada
-                    if (idsKirim.length > 0) {
-                        try { await fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action:"hapusBatchDraftMassal", record:{ ids: idsKirim } }) }); } catch (e) {}
-                    }
                     bRenderBody(); bApplyRowFilter(); bUpdateSelectionUI();
                     showBatchAlert(`✅ ${json.message||'Berhasil kirim.'}`, 'success');
                     loadDataWithFilter(true);
