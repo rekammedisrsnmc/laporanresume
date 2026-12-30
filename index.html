@@ -663,13 +663,13 @@
             </div>
         </div>
     </div>
-    <div class="batch-inner-modal" id="dupModal">
-    <div class="modal">
-        <div class="modal-header">
-            <h3><i class="fa-solid fa-triangle-exclamation" style="color:#fd7e14"></i> <span id="dupModalTitle">Data Duplikat Terdeteksi</span></h3>
-            <button class="modal-close" onclick="closeDupModal()">✕</button>
-        </div>
-            <div class="modal-info" id="dupModalInfo"><strong id="dupCount">0</strong> baris duplikat (No RM + Nama sudah ada).</div>
+        <div class="batch-inner-modal" id="dupModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-triangle-exclamation" style="color:#fd7e14"></i> <span id="dupModalTitle">Data Duplikat Terdeteksi</span></h3>
+                <button class="modal-close" onclick="closeDupModal()">✕</button>
+            </div>
+            <div class="modal-info" id="dupModalInfo"><strong>0</strong> baris duplikat.</div>
             <div class="dup-list" id="dupList"></div>
             <div class="btn-group">
                 <button class="btn btn-outline" onclick="closeDupModal()">Batal</button>
@@ -2924,7 +2924,7 @@
             if (m) tgl = `${m[3]}-${String(m[2]).padStart(2,'0')}-${String(m[1]).padStart(2,'0')}`;
         }
         return (String(noRm || '').trim().toLowerCase()) + '|' + tgl;
-    }
+        }
 
         function cekDobelSebelumKirim(targets) {
         const resumeKeys = new Set();
@@ -2936,7 +2936,6 @@
         const batchOtherKeys = new Map();
         batchRows.forEach(r => {
             if (targetIds.has(r.id)) return;
-            // TIDAK skip status === 'saved' — baris yang sudah dikirim tetap dihitung
             const k = buildDobelKey(r.noRm, r.tanggalPulang);
             if (r.noRm && r.tanggalPulang) {
                 if (!batchOtherKeys.has(k)) batchOtherKeys.set(k, []);
@@ -2975,7 +2974,15 @@
             let anyInvalid = false;
             targets.forEach(row => { const errs = bValidateRow(row); if (errs.length>0) { anyInvalid=true; row.errorMsg=errs.join(', '); } });
             if (anyInvalid) { bRenderBody(); showBatchAlert('❌ Ada baris belum lengkap. Perbaiki dulu.', 'error'); return; }
-            // Cek dobel
+            
+            // 🔄 Refresh allData dulu — biar cek dobel ke tabel Resume akurat
+            bShowSpinner('Memeriksa duplikat...');
+            try {
+                const res = await fetchJSONP({}, 'getDataPasien');
+                if (res.success) allData = res.data || [];
+            } catch (e) {}
+            bHideSpinner();
+            
             const { dobelResume, dobelBatch } = cekDobelSebelumKirim(targets);
             if (dobelResume.length > 0 || dobelBatch.length > 0) {
                 pendingKirimCtx = { targets, dobelResume, dobelBatch };
@@ -2990,6 +2997,15 @@
             if (row.status==='saved') { showBatchAlert('Baris ini sudah terkirim.', 'info'); return; }
             const errs = bValidateRow(row);
             if (errs.length>0) { showBatchAlert('❌ ' + errs.join(', '), 'error'); return; }
+            
+            // 🔄 Refresh allData dulu
+            bShowSpinner('Memeriksa duplikat...');
+            try {
+                const res = await fetchJSONP({}, 'getDataPasien');
+                if (res.success) allData = res.data || [];
+            } catch (e) {}
+            bHideSpinner();
+            
             const { dobelResume, dobelBatch } = cekDobelSebelumKirim([row]);
             if (dobelResume.length > 0 || dobelBatch.length > 0) {
                 pendingKirimCtx = { targets: [row], dobelResume, dobelBatch };
