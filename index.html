@@ -1107,7 +1107,7 @@
     </div>
 
 <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbxzPMrTpuhReyoup1k1N06L_hWQ24HckQIcGYR20YJ5LSoBsJv9fwKl1dWwnl3tyhc/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbzt0-CoaVl6wkBtr9Qr4S_euDK7A4eIxYqLWajnQhA1kJJJrsTnMV46X_uEmGm14rM/exec";
 
         const ITEM_DEFS = [
             { key: "resume", label: "Resume Medis", tipeWajib: true, defaultKosong: "TIDAK ADA RESUM", options: ["SUDAH LENGKAP","TTD DPJP KOSONG","TTD PASIEN KOSONG","NAMA TERANG DPJP KOSONG","NAMA TERANG PASIEN KOSONG","DIAGNOSA UTAMA/PRIMER KOSONG","DIAGNOSA SEKUNDER KOSONG","TIDAK ADA RESUM"] },
@@ -1661,6 +1661,15 @@
             const tbody = document.getElementById('tbody-data'); tbody.innerHTML = '';
             const totalCols = 10 + (ITEM_DEFS.length * 3) + 1 + 1 + 1 + 1 + 8 + 4 + 2;
             if (!data || data.length === 0) { tbody.innerHTML = `<tr><td colspan="${totalCols}"><div class="empty-state"><i class="fa-solid fa-inbox"></i>Tidak ada data</div></td></tr>`; return; }
+            const rmUnik = new Set();
+            rmUnik.forEach(rm => {
+            if (!riwayatCache.has(rm)) {
+                cekRiwayatNoRm(rm, true).then(() => {
+                    // Setelah cache terisi, re-render tabel supaya lonceng muncul
+                    renderTablePaginated();
+                });
+            }
+        });
             data.forEach((row, index) => {
                 const tr = document.createElement('tr');
                 const gi = startIndex + index;
@@ -1686,6 +1695,7 @@
                 else if (vb.indexOf('PR Ruangan') === 0) verifBerkasBadge = `<span class="badge-pr-ruangan">${escapeHtml(vb)}</span>`;
                 else verifBerkasBadge = '<span class="badge-belum">Belum Diverifikasi</span>';
                 const rowIndex = row.rowIndex, sheetName = row.sheetName || '', tp = row.tanggalPulang || '';
+                const rm = String(row.noRm || '').trim();  // ✅ rm didefinisikan di sini — sebelum actionMenu
                 if (!rowIndex) return;
                 const verifBerkasDone = isVerifBerkas(row);
                 let actionMenu = '';
@@ -1695,6 +1705,7 @@
                 if (!verifBerkasDone) actionMenu += `<button class="verifyberkas-btn" onclick="openVerifyBerkasModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-file-signature"></i> Verifikasi Berkas</button>`;
                 else actionMenu += `<button class="batalverif-btn" onclick="batalVerifikasiBerkas(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-times-circle"></i> Batal Verifikasi Berkas</button>`;
                 actionMenu += `<button class="riwayat-btn" onclick="openRiwayatModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-history"></i> Riwayat PR</button>`;
+                actionMenu += `<button class="riwayat-btn" onclick="openRiwayatKunjunganModal('${escapeHtml(rm)}')"><i class="fas fa-user-clock"></i> Riwayat Kunjungan</button>`;  // ✅ tombol baru
                 actionMenu += `<button class="editdata-btn" onclick="openEditDataDasarModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-user-edit"></i> Edit Data</button>`;
                 actionMenu += `<button class="hapus-btn" onclick="openHapusDataModal(${rowIndex}, '${escapeHtml(sheetName)}', '${escapeHtml(tp)}')"><i class="fas fa-trash-alt"></i> Hapus Data</button>`;
                 let itemCells = '';
@@ -1726,10 +1737,20 @@
                     lamaKerjaCell = `<span class="${lamaKerja.cls}" data-countdown="1" data-basis="${escapeHtml(row.tglPembuatanPR || '')}" data-selesai="${escapeHtml(row.tglDikerjakan || '')}">${escapeHtml(lamaKerja.teks)}</span>${tepatBadge}`;
                 } else lamaKerjaCell = '<span class="cell-empty">-</span>';
                 const setorCell = lamaSetor.teks ? `<span class="${lamaSetor.cls}">${escapeHtml(lamaSetor.teks)}</span>` : '<span class="cell-empty">-</span>';
-                const rm = String(row.noRm || '').trim();
-                const cachedRiwayat = riwayatCache.get(rm);
-                const adaRiwayat = cachedRiwayat && cachedRiwayat.length > 1;
-                const riwayatBadge = adaRiwayat ? `<span class="riwayat-badge" onclick="openRiwayatKunjunganModal('${escapeHtml(rm)}')" title="Klik untuk lihat riwayat kunjungan"><i class="fa-solid fa-bell"></i> ${cachedRiwayat.length}x</span>` : '';
+                // 🔔 Lonceng: hanya muncul kalau ada >1 kunjungan di TANGGAL YANG SAMA
+                const cachedRiwayatRaw = riwayatCache.get(rm);
+                const cachedRiwayat = Array.isArray(cachedRiwayatRaw) ? cachedRiwayatRaw : [];
+                const tpNorm = String(tp || '').slice(0, 10);
+                const rmNorm = rm.toLowerCase();
+                const jmlDiTanggalSama = cachedRiwayat.filter(r => {
+                    const rRm = String(r.noRm || '').trim().toLowerCase();
+                    const rTp = String(r.tanggalPulang || '').trim().slice(0, 10);
+                    return rRm === rmNorm && rTp === tpNorm && tpNorm !== '';
+                }).length;
+                const adaRiwayat = jmlDiTanggalSama > 1;
+                const riwayatBadge = adaRiwayat
+                    ? `<span class="riwayat-badge" onclick="openRiwayatKunjunganModal('${escapeHtml(rm)}')" title="Klik untuk lihat riwayat kunjungan"><i class="fa-solid fa-bell"></i> ${jmlDiTanggalSama}x</span>`
+                    : '';
                 tr.innerHTML = `
                     <td style="text-align:center;" class="stk-1"><input type="checkbox" class="row-check" data-row="${rowJson}" ${isSelected ? 'checked' : ''} onchange="toggleRowCheck(this)"></td>
                     <td style="text-align:center;" class="stk-2"><div class="action-dropdown">
@@ -2312,35 +2333,51 @@
                 else showAlert('❌ ' + (json.error || 'Gagal hapus riwayat'), 'error');
             } catch (err) { showAlert('❌ Error: ' + err.message, 'error'); }
         }
-        async function cekRiwayatNoRm(noRm, silent) {
-            const rm = String(noRm || '').trim(); if (!rm) return; if (riwayatCache.has(rm)) return riwayatCache.get(rm);
+        async function cekRiwayatNoRm(noRm, silent, force) {
+            const rm = String(noRm || '').trim(); if (!rm) return [];
+            if (!force && riwayatCache.has(rm)) return riwayatCache.get(rm);
             try {
                 const res = await fetchJSONP({ noRm: rm }, 'getRiwayatByNoRm');
                 if (res.success) {
-                    const data = res.data || []; riwayatCache.set(rm, data);
+                    const data = res.data || [];
+                    riwayatCache.set(rm, data);
                     if (!silent && data.length > 0) {
                         const hint = document.getElementById('rmRiwayatHint');
-                        if (hint) { hint.textContent = `🔔 No RM ini punya ${data.length} riwayat kunjungan (klik untuk lihat)`; hint.classList.add('show'); hint.style.cursor = 'pointer'; hint.onclick = () => openRiwayatKunjunganModal(rm); }
+                        if (hint) {
+                            hint.textContent = `🔔 No RM ini punya ${data.length} riwayat kunjungan (klik untuk lihat)`;
+                            hint.classList.add('show');
+                            hint.style.cursor = 'pointer';
+                            hint.onclick = () => openRiwayatKunjunganModal(rm);
+                        }
                     }
                     return data;
                 }
             } catch (e) {}
             return [];
         }
-        function openRiwayatKunjunganModal(noRm) {
-            const rm = String(noRm || '').trim(); const data = riwayatCache.get(rm) || [];
-            let html = `<div class="modal-info"><strong>No RM: ${escapeHtml(rm)}</strong> — ${data.length} kunjungan</div>`;
-            if (data.length === 0) html += `<div class="empty-state"><i class="fa-solid fa-inbox"></i>Belum ada riwayat kunjungan</div>`;
-            else {
-                html += `<div style="overflow-x:auto;"><table class="riwayat-table"><thead><tr><th>No</th><th>Tgl Pulang</th><th>Nama</th><th>Ruangan</th><th>DPJP</th><th>Tgl Setor</th><th>Status Berkas</th><th>Verif PR</th><th>Verif Berkas</th></tr></thead><tbody>`;
-                data.forEach((r, idx) => {
-                    html += `<tr><td class="cell-center">${idx+1}</td><td>${r.tanggalPulang ? formatDate(r.tanggalPulang) : '-'}</td><td>${escapeHtml(r.nama || '-')}</td><td>${escapeHtml(r.ruangan || '-')}</td><td>${escapeHtml(r.dpjp || '-')}</td><td>${r.tanggalSetor ? (String(r.tanggalSetor).toUpperCase() === 'BELUM SETOR' ? 'Belum Setor' : formatDateTime(r.tanggalSetor)) : '-'}</td><td>${escapeHtml(r.statusBerkasSaatIni || r.statusBerkas || '-')}</td><td>${escapeHtml(r.verifikasiPR || '-')}</td><td>${escapeHtml(r.verifikasiBerkas || '-')}</td></tr>`;
-                });
-                html += `</tbody></table></div>`;
+        async function openRiwayatKunjunganModal(noRm) {
+        const rm = String(noRm || '').trim();
+        // Refresh dari server dulu (biar lengkap, tidak cuma 1)
+        try {
+            const res = await fetchJSONP({ noRm: rm }, 'getRiwayatByNoRm');
+            if (res.success) {
+                const data = res.data || [];
+                riwayatCache.set(rm, data);
             }
-            document.getElementById('riwayatKunjunganContent').innerHTML = html;
-            document.getElementById('riwayatKunjunganModal').classList.add('show');
+        } catch (e) {}
+        const data = riwayatCache.get(rm) || [];
+        let html = `<div class="modal-info"><strong>No RM: ${escapeHtml(rm)}</strong> — ${data.length} kunjungan</div>`;
+        if (data.length === 0) html += `<div class="empty-state"><i class="fa-solid fa-inbox"></i>Belum ada riwayat kunjungan</div>`;
+        else {
+            html += `<div style="overflow-x:auto;"><table class="riwayat-table"><thead><tr><th>No</th><th>Tgl Pulang</th><th>Nama</th><th>Ruangan</th><th>DPJP</th><th>Tgl Setor</th><th>Status Berkas</th><th>Verif PR</th><th>Verif Berkas</th></tr></thead><tbody>`;
+            data.forEach((r, idx) => {
+                html += `<tr><td class="cell-center">${idx+1}</td><td>${r.tanggalPulang ? formatDate(r.tanggalPulang) : '-'}</td><td>${escapeHtml(r.nama || '-')}</td><td>${escapeHtml(r.ruangan || '-')}</td><td>${escapeHtml(r.dpjp || '-')}</td><td>${r.tanggalSetor ? (String(r.tanggalSetor).toUpperCase() === 'BELUM SETOR' ? 'Belum Setor' : formatDateTime(r.tanggalSetor)) : '-'}</td><td>${escapeHtml(r.statusBerkasSaatIni || r.statusBerkas || '-')}</td><td>${escapeHtml(r.verifikasiPR || '-')}</td><td>${escapeHtml(r.verifikasiBerkas || '-')}</td></tr>`;
+            });
+            html += `</tbody></table></div>`;
         }
+        document.getElementById('riwayatKunjunganContent').innerHTML = html;
+        document.getElementById('riwayatKunjunganModal').classList.add('show');
+    }
         function closeRiwayatKunjunganModal() { document.getElementById('riwayatKunjunganModal').classList.remove('show'); }
 
         // ==================== RM SUGGEST ====================
